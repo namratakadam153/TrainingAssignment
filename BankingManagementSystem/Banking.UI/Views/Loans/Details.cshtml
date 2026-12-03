@@ -1,0 +1,10 @@
+@model Banking.Models.Loan
+
+@{
+	ViewData["Title"] = "Loan Details";
+}
+
+<h2>Loan Details</h2>
+<hr />
+<dl class="row"><dt class="col-sm-3">Customer</dt><dd class="col-sm-9">@Model.Customer.FirstName @Model.Customer.LastName</dd><dt class="col-sm-3">Loan Type</dt><dd class="col-sm-9">@Model.LoanType</dd><dt class="col-sm-3">Loan Amount</dt><dd class="col-sm-9">@Model.LoanAmount.ToString("C")</dd><dt class="col-sm-3">Interest Rate</dt><dd class="col-sm-9">@Model.InterestRate%</dd><dt class="col-sm-3">Tenure (Months)</dt><dd class="col-sm-9">@Model.LoanTenureMonths</dd><dt class="col-sm-3">Application Date</dt><dd class="col-sm-9">@Model.ApplicationDate.ToShortDateString()</dd><dt class="col-sm-3">Approval Date</dt><dd class="col-sm-9">@(Model.ApprovalDate?.ToShortDateString() ?? "Not approved")</dd><dt class="col-sm-3">Status</dt><dd class="col-sm-9">@Model.LoanStatus</dd><dt class="col-sm-3">Payments</dt><dd class="col-sm-9">@Model.LoanPayments.Count</dd></dl>
+<a asp-action="Edit" asp-route-id="@Model.LoanId" class="btn btn-warning">Edit</a> <a asp-action="Index" class="btn btn-secondary">Back to List</a>

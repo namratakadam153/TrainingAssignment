@@ -1,0 +1,70 @@
+﻿@model Banking.Models.Branch
+
+@{
+    ViewData["Title"] = "Edit Branch";
+}
+
+<h2>Edit Branch</h2>
+
+<hr />
+
+<form asp-action="Edit" asp-route-id="@Model.BranchId" method="post">
+
+    <input type="hidden" asp-for="BranchId" />
+
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="BranchName" class="form-label"></label>
+        <input asp-for="BranchName" class="form-control" />
+        <span asp-validation-for="BranchName" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="IFSCCode" class="form-label"></label>
+        <input asp-for="IFSCCode" class="form-control" />
+        <span asp-validation-for="IFSCCode" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="BranchAddress" class="form-label"></label>
+        <input asp-for="BranchAddress" class="form-control" />
+        <span asp-validation-for="BranchAddress" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="City" class="form-label"></label>
+        <input asp-for="City" class="form-control" />
+        <span asp-validation-for="City" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="State" class="form-label"></label>
+        <input asp-for="State" class="form-control" />
+        <span asp-validation-for="State" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="ContactNumber" class="form-label"></label>
+        <input asp-for="ContactNumber" class="form-control" />
+        <span asp-validation-for="ContactNumber" class="text-danger"></span>
+    </div>
+
+    <div class="form-check mb-3">
+        <input asp-for="IsActive" class="form-check-input" />
+        <label asp-for="IsActive" class="form-check-label"></label>
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Update Branch
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Back
+    </a>
+
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

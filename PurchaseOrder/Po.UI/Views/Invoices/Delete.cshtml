@@ -1,0 +1,3 @@
+@model Entities.Invoice
+@{ ViewData["Title"] = "Delete invoice"; }
+<h1>Delete invoice</h1><div class="alert alert-warning">Are you sure you want to delete invoice #@Model.InvoiceId?</div><p>Order: #@Model.OrderId — Amount: @Model.Amount.ToString("C")</p><form asp-action="Delete" asp-route-id="@Model.InvoiceId" method="post"><button type="submit" class="btn btn-danger">Delete</button> <a asp-action="Index" class="btn btn-secondary">Cancel</a></form>

@@ -1,0 +1,11 @@
+@model Banking.Models.Beneficiary
+
+@{
+	ViewData["Title"] = "Beneficiary Details";
+	var maskedNumber = Model.AccountNumber.Length > 4 ? new string('*', Model.AccountNumber.Length - 4) + Model.AccountNumber[^4..] : "****";
+}
+
+<h2>Beneficiary Details</h2>
+<hr />
+<dl class="row"><dt class="col-sm-3">Name</dt><dd class="col-sm-9">@Model.BeneficiaryName</dd><dt class="col-sm-3">Customer</dt><dd class="col-sm-9">@Model.Customer.FirstName @Model.Customer.LastName</dd><dt class="col-sm-3">Bank</dt><dd class="col-sm-9">@Model.BankName</dd><dt class="col-sm-3">Account Number</dt><dd class="col-sm-9">@maskedNumber</dd><dt class="col-sm-3">IFSC Code</dt><dd class="col-sm-9">@Model.IFSCCode</dd><dt class="col-sm-3">Added</dt><dd class="col-sm-9">@Model.AddedDate.ToShortDateString()</dd><dt class="col-sm-3">Status</dt><dd class="col-sm-9">@(Model.IsActive ? "Active" : "Inactive")</dd></dl>
+<a asp-action="Edit" asp-route-id="@Model.BeneficiaryId" class="btn btn-warning">Edit</a> <a asp-action="Index" class="btn btn-secondary">Back to List</a>

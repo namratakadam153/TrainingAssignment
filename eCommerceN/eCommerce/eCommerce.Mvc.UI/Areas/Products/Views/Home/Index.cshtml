@@ -1,0 +1,302 @@
+@model List<Product>
+
+@{
+    ViewData["Title"] = "Products List";
+
+    decimal[] actualPrices = { 2999, 3499, 2499, 3999, 1999, 4499, 2799, 3299 };
+    decimal[] sellingPrices = { 1799, 2199, 1499, 2799, 1299, 2999, 1899, 2299 };
+
+    string[] dummyImages =
+    {
+        "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1460353581641-37baddab0fa2?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1495555961986-6d4c1ecb7be3?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1514989940723-e8e51635b782?auto=format&fit=crop&w=800&q=80"
+    };
+
+    var productIndex = 0;
+}
+
+<!-- PAGE HERO -->
+<section class="product-hero">
+    <div class="product-hero-content">
+        <span class="product-eyebrow">SOLESTYLE FOOTWEAR COLLECTION</span>
+
+        <h1>
+            Every Step Deserves
+            <span>Great Style.</span>
+        </h1>
+
+        <p>
+            Explore sneakers, sports shoes and everyday footwear
+            designed to keep you comfortable and confident.
+        </p>
+
+        <a href="#all-products" class="product-hero-btn">
+            Explore Shoes →
+        </a>
+    </div>
+
+    <div class="product-hero-image">
+        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=1000"
+             alt="Red sports sneaker" />
+    </div>
+</section>
+
+<!-- CATEGORY SHORTCUTS -->
+<section class="product-category-strip">
+
+    <a asp-area="Categories" asp-controller="Home" asp-action="Index">
+        <span>👟</span>
+        <strong>Sneakers</strong>
+    </a>
+
+    <a asp-area="Categories" asp-controller="Home" asp-action="Index">
+        <span>🏃</span>
+        <strong>Sports Shoes</strong>
+    </a>
+
+    <a asp-area="Categories" asp-controller="Home" asp-action="Index">
+        <span>👞</span>
+        <strong>Formal Shoes</strong>
+    </a>
+
+    <a asp-area="Categories" asp-controller="Home" asp-action="Index">
+        <span>👠</span>
+        <strong>Heels & Sandals</strong>
+    </a>
+
+</section>
+
+<!-- OFFER BANNER -->
+<section class="product-offer-banner">
+    <div>
+        <span>LIMITED TIME OFFER</span>
+        <h2>Upgrade Your Shoe Game!</h2>
+        <p>Find your favourite pair at exciting prices.</p>
+    </div>
+
+    <div class="offer-discount">
+        UP TO 50% OFF
+    </div>
+</section>
+
+<!-- PRODUCT SECTION -->
+<section class="products-main-section"
+         id="all-products"
+         data-search-url="@Url.Action("Search", "Home", new { area = "Products" })"
+         data-details-url="@Url.Action("Details", "Home", new { area = "Products", id = "__id__" })"
+         data-cart-url="@Url.Action("AddToCart", "Home", new { area = "Carts", productId = "__id__" })">
+
+    <div class="products-heading">
+
+        <div>
+            <span class="product-eyebrow">OUR COLLECTION</span>
+            <h2>Find Your Perfect Pair</h2>
+            <p>Step into comfort, quality and style.</p>
+        </div>
+
+        <div class="products-count">
+            👟 <span id="productsCount">@(Model?.Count ?? 0)</span> Products
+        </div>
+
+    </div>
+
+    <!-- PRODUCT FILTERS -->
+    <div class="product-filter-panel">
+
+        <input type="text"
+               id="searchTerm"
+               placeholder="Search product name..." />
+
+        <input type="text"
+               id="shoeType"
+               placeholder="Shoe Type..." />
+
+        <select id="gender" aria-label="Filter by gender">
+            <option value="">All genders</option>
+            @if (Model != null)
+            {
+                var genderOptions = Model
+                    .Select(product => product.Gender?.Trim())
+                    .Where(genderOption => !string.IsNullOrWhiteSpace(genderOption))
+                    .Distinct(StringComparer.OrdinalIgnoreCase)
+                    .OrderBy(genderOption => genderOption);
+
+                foreach (var genderOption in genderOptions)
+                {
+                    <option value="@genderOption">@genderOption</option>
+                }
+            }
+        </select>
+
+        <input type="number"
+               id="minPrice"
+               placeholder="Minimum Price" />
+
+        <input type="number"
+               id="maxPrice"
+               placeholder="Maximum Price" />
+
+        <select id="pageSize">
+            <option value="8">8 Products</option>
+            <option value="12">12 Products</option>
+            <option value="16">16 Products</option>
+        </select>
+
+        <button type="button" id="filterBtn">
+            Apply Filters
+        </button>
+
+        <button type="button" id="clearBtn">
+            Clear
+        </button>
+
+    </div>
+
+    <!-- PRODUCTS CONTAINER -->
+    <div id="productsContainer">
+
+        @if (Model != null && Model.Count > 0)
+        {
+            <div class="shoe-product-grid">
+
+                @foreach (var product in Model)
+                {
+                    var priceIndex = productIndex % actualPrices.Length;
+
+                    var actualPrice = actualPrices[priceIndex];
+                    var sellingPrice = sellingPrices[priceIndex];
+
+                    var discount = (int)Math.Round(
+                        ((actualPrice - sellingPrice) / actualPrice) * 100
+                    );
+
+                    <div class="shoe-product-card">
+
+                        <div class="shoe-product-image">
+
+                            <span class="discount-badge">
+                                @discount% OFF
+                            </span>
+
+                            <img src="@dummyImages[productIndex % dummyImages.Length]"
+                                 alt="@product.ProductName"
+                                 title="@product.ProductName" />
+
+                            <span class="image-label">
+                                SOLESTYLE
+                            </span>
+
+                        </div>
+
+                        <div class="shoe-product-info">
+
+                            <div class="product-rating">
+                                <span>★★★★★</span>
+                                <small>4.5/5</small>
+                            </div>
+
+                            <h3>@product.ProductName</h3>
+
+                            <p class="shoe-product-description">
+                                @product.Description
+                            </p>
+
+                            <div class="product-price">
+
+                                <span class="selling-price">
+                                    ₹@sellingPrice.ToString("N0")
+                                </span>
+
+                                <span class="actual-price">
+                                    ₹@actualPrice.ToString("N0")
+                                </span>
+
+                                <span class="discount-text">
+                                    @discount% OFF
+                                </span>
+
+                            </div>
+
+                            <div class="product-card-buttons">
+
+                                <a class="details-btn"
+                                   asp-area="Products"
+                                   asp-controller="Home"
+                                   asp-action="Details"
+                                   asp-route-id="@product.ProductId">
+                                    View Details
+                                </a>
+
+                                <a class="cart-btn"
+                                   asp-area="Carts"
+                                   asp-controller="Home"
+                                   asp-action="AddToCart"
+                                   asp-route-productId="@product.ProductId">
+                                    🛒 Add To Cart
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    productIndex++;
+                }
+
+            </div>
+        }
+        else
+        {
+            <div class="no-products">
+                <span>👟</span>
+                <h2>No Products Available</h2>
+
+                <p>
+                    We're adding new styles.
+                    Please visit again soon!
+                </p>
+            </div>
+        }
+
+    </div>
+
+    <!-- PAGINATION -->
+    <div id="paginationContainer"></div>
+
+</section>
+
+<!-- BOTTOM PROMOTION -->
+<section class="shoe-bottom-banner">
+
+    <div>
+        <span>YOUR STYLE, YOUR STEPS</span>
+
+        <h2>Life Is Too Short For Boring Shoes.</h2>
+
+        <p>
+            Discover your next favourite pair today.
+        </p>
+    </div>
+
+    <a href="#all-products">
+        Shop Collection →
+    </a>
+
+</section>
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/products.css"
+          asp-append-version="true" />
+}
+
+@section Scripts {
+    <script src="~/js/products.js" asp-append-version="true"></script>
+}

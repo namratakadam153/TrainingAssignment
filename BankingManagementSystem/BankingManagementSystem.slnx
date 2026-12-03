@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Banking.DAL/Banking.DAL.csproj" />
+  <Project Path="Banking.Models/Banking.Models.csproj" />
+  <Project Path="Banking.Repository/Banking.Repository.csproj" />
+  <Project Path="Banking.UI/Banking.UI.csproj" />
+</Solution>

@@ -1,0 +1,279 @@
+﻿@model IEnumerable<Category>
+
+@{
+    ViewData["Title"] = "Our Categories";
+}
+
+<style>
+    .category-page {
+        background: #fffaf7;
+        min-height: 85vh;
+        padding: 35px 0 70px;
+    }
+
+    .category-hero {
+        background: linear-gradient(120deg, #29211f, #51352c);
+        color: white;
+        padding: 65px 45px;
+        border-radius: 22px;
+        margin-bottom: 55px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .category-hero h1 {
+        font-size: 46px;
+        font-weight: 800;
+        margin: 15px 0;
+    }
+
+    .category-hero p {
+        color: #f5dcd2;
+        font-size: 17px;
+        max-width: 550px;
+    }
+
+    .hero-tag {
+        color: #ff9978;
+        font-weight: 700;
+        letter-spacing: 3px;
+        font-size: 12px;
+    }
+
+    .hero-btn {
+        display: inline-block;
+        background: #e65b35;
+        color: white;
+        padding: 13px 27px;
+        border-radius: 30px;
+        text-decoration: none;
+        font-weight: 600;
+        margin-top: 15px;
+    }
+
+    .hero-btn:hover {
+        background: #c94321;
+        color: white;
+    }
+
+    .section-heading {
+        font-size: 32px;
+        font-weight: 800;
+        color: #29211f;
+    }
+
+    .section-subtitle {
+        color: #887b75;
+        margin-bottom: 30px;
+    }
+
+    .category-card {
+        background: white;
+        border: none;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 5px 22px rgba(70, 40, 25, .08);
+        height: 100%;
+        transition: .3s ease;
+    }
+
+    .category-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 12px 30px rgba(70, 40, 25, .15);
+    }
+
+    .category-image {
+        height: 230px;
+        width: 100%;
+        object-fit: cover;
+        background: #f7e8df;
+    }
+
+    .category-content {
+        padding: 24px;
+    }
+
+    .category-content h4 {
+        color: #29211f;
+        font-weight: 750;
+        margin-bottom: 10px;
+    }
+
+    .category-content p {
+        color: #887b75;
+        min-height: 45px;
+    }
+
+    .category-btn {
+        display: inline-block;
+        background: #e65b35;
+        color: white;
+        padding: 10px 20px;
+        border-radius: 25px;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .category-btn:hover {
+        background: #c94321;
+        color: white;
+    }
+
+    .category-number {
+        color: #e65b35;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 1px;
+    }
+
+    @@media(max-width: 768px) {
+        .category-hero {
+            padding: 40px 25px;
+        }
+
+        .category-hero h1 {
+            font-size: 34px;
+        }
+    }
+
+    .category-page {
+        background: #f8f7f5;
+    }
+
+    .category-hero {
+        background: radial-gradient(circle at 85% 20%, rgba(255,255,255,.1), transparent 28%),
+                    linear-gradient(120deg, #252321, #45403b);
+        border-radius: 26px;
+        box-shadow: 0 20px 50px rgba(37, 35, 33, .13);
+    }
+
+    .hero-tag,
+    .category-number {
+        color: #d98b74;
+    }
+
+    .hero-btn,
+    .category-btn {
+        background: #c85b3f;
+        border-radius: 999px;
+        transition: transform .2s ease, background-color .2s ease;
+    }
+
+    .hero-btn:hover,
+    .category-btn:hover {
+        background: #a94630;
+        transform: translateY(-2px);
+    }
+
+    .category-card {
+        border: 1px solid #eeebe7;
+        border-radius: 20px;
+        box-shadow: 0 12px 32px rgba(37, 35, 33, .06);
+    }
+
+    .category-image {
+        object-fit: cover;
+    }
+
+    .category-content {
+        padding: 26px;
+    }
+</style>
+
+<div class="category-page">
+    <div class="container">
+
+        <!-- Hero Section -->
+        <div class="category-hero">
+            <span class="hero-tag">SOLESTYLE FOOTWEAR COLLECTION</span>
+
+            <h1>Find Your Perfect<br />Style & Comfort.</h1>
+
+            <p>
+                Explore our exclusive footwear collections.
+                From everyday essentials to sporty styles,
+                find the perfect pair for every step.
+            </p>
+
+            <a asp-area="Products"
+               asp-controller="Home"
+               asp-action="Index"
+               class="hero-btn">
+                Shop All Products →
+            </a>
+        </div>
+
+        <!-- Categories Section -->
+        <div class="text-center mb-4">
+            <span class="hero-tag">EXPLORE OUR COLLECTION</span>
+            <h2 class="section-heading mt-2">Shop By Category</h2>
+            <p class="section-subtitle">
+                Discover footwear designed for your lifestyle.
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            @{
+                int count = 0;
+            }
+
+            @foreach (var category in Model)
+            {
+                count++;
+
+                var imageUrl = category.CategoryName
+                    .ToLower()
+                    .Contains("sport")
+                    ? "https://images.unsplash.com/photo-1460353581641-37baddab0fa2?auto=format&fit=crop&w=900&q=85"
+                    : "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85";
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="category-card">
+
+                        <img src="@imageUrl"
+                             class="category-image"
+                             alt="@category.CategoryName" />
+
+                        <div class="category-content">
+
+                            <span class="category-number">
+                                CATEGORY @count.ToString("00")
+                            </span>
+
+                            <h4 class="mt-2">
+                                @category.CategoryName
+                            </h4>
+
+                            <p>
+                                @category.Description
+                            </p>
+
+                            <a asp-area="Products"
+                               asp-controller="Home"
+                               asp-action="CatWiseProducts"
+                               asp-route-id="@category.CategoryId"
+                               class="category-btn">
+                                Explore Products →
+                            </a>
+
+                        </div>
+                    </div>
+                </div>
+            }
+
+        </div>
+
+        @if (!Model.Any())
+        {
+            <div class="text-center py-5">
+                <h4>No categories available.</h4>
+                <p class="text-muted">
+                    Please check back later for new collections.
+                </p>
+            </div>
+        }
+
+    </div>
+</div>

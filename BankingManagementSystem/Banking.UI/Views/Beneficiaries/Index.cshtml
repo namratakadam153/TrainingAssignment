@@ -1,0 +1,20 @@
+@model IEnumerable<Banking.Models.Beneficiary>
+
+@{
+	ViewData["Title"] = "Beneficiaries";
+}
+
+<h2>Beneficiary List</h2>
+@if (TempData["SuccessMessage"] != null) { <div class="alert alert-success">@TempData["SuccessMessage"]</div> }
+@if (TempData["ErrorMessage"] != null) { <div class="alert alert-danger">@TempData["ErrorMessage"]</div> }
+<p><a asp-action="Create" class="btn btn-primary">Add Beneficiary</a></p>
+<table class="table table-bordered table-striped">
+	<thead><tr><th>Name</th><th>Customer</th><th>Bank</th><th>Account Number</th><th>Added</th><th>Status</th><th>Actions</th></tr></thead>
+	<tbody>
+		@foreach (var item in Model)
+		{
+			var maskedNumber = item.AccountNumber.Length > 4 ? new string('*', item.AccountNumber.Length - 4) + item.AccountNumber[^4..] : "****";
+			<tr><td>@item.BeneficiaryName</td><td>@item.Customer.FirstName @item.Customer.LastName</td><td>@item.BankName</td><td>@maskedNumber</td><td>@item.AddedDate.ToShortDateString()</td><td>@(item.IsActive ? "Active" : "Inactive")</td><td><a asp-action="Edit" asp-route-id="@item.BeneficiaryId" class="btn btn-warning btn-sm">Edit</a> <a asp-action="Details" asp-route-id="@item.BeneficiaryId" class="btn btn-info btn-sm">Details</a> <a asp-action="Delete" asp-route-id="@item.BeneficiaryId" class="btn btn-danger btn-sm">Deactivate</a></td></tr>
+		}
+	</tbody>
+</table>

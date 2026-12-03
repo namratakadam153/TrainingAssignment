@@ -1,0 +1,731 @@
+﻿
+/* GENERAL */
+html {
+    scroll-behavior: smooth;
+}
+
+.products-main-section {
+    padding: 65px 7%;
+    background: #fafafa;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+/* HERO SECTION */
+.product-hero {
+    min-height: 400px;
+    padding: 55px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 35px;
+    background: linear-gradient(120deg, #fff0e9, #f9d9cb);
+    overflow: hidden;
+}
+
+.product-hero-content {
+    max-width: 550px;
+}
+
+.product-eyebrow {
+    color: #e65b35;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.product-hero h1 {
+    font-size: clamp(38px, 5vw, 60px);
+    line-height: 1.12;
+    font-weight: 800;
+    margin: 18px 0;
+    color: #222;
+}
+
+    .product-hero h1 span {
+        color: #e65b35;
+    }
+
+.product-hero p {
+    color: #666;
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 470px;
+}
+
+.product-hero-btn {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 13px 25px;
+    border-radius: 7px;
+    color: white;
+    background: #e65b35;
+    text-decoration: none;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+    .product-hero-btn:hover {
+        background: #c94321;
+        color: white;
+        transform: translateY(-3px);
+    }
+
+.product-hero-image {
+    width: 43%;
+}
+
+    .product-hero-image img {
+        width: 100%;
+        height: 310px;
+        object-fit: cover;
+        border-radius: 18px;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+    }
+
+/* CATEGORY SHORTCUTS */
+.product-category-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    padding: 25px 7%;
+    background: white;
+    border-bottom: 1px solid #eee;
+}
+
+    .product-category-strip a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        padding: 17px 10px;
+        border: 1px solid #eee;
+        border-radius: 10px;
+        text-decoration: none;
+        color: #333;
+        transition: 0.3s;
+    }
+
+        .product-category-strip a:hover {
+            border-color: #e65b35;
+            color: #e65b35;
+            background: #fff7f3;
+            transform: translateY(-3px);
+        }
+
+    .product-category-strip span {
+        font-size: 25px;
+    }
+
+/* OFFER BANNER */
+.product-offer-banner {
+    margin: 35px 7% 0;
+    padding: 30px 40px;
+    border-radius: 13px;
+    background: linear-gradient(110deg, #242424, #484848);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+    .product-offer-banner span {
+        color: #ffae92;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 2px;
+    }
+
+    .product-offer-banner h2 {
+        font-size: 30px;
+        margin: 10px 0;
+    }
+
+    .product-offer-banner p {
+        color: #ddd;
+        margin: 0;
+    }
+
+.offer-discount {
+    color: #ff9a79;
+    font-size: 28px;
+    font-weight: 900;
+    white-space: nowrap;
+}
+
+/* PRODUCT HEADING */
+.products-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+    .products-heading h2 {
+        font-size: 36px;
+        font-weight: 800;
+        margin: 10px 0;
+        color: #222;
+    }
+
+    .products-heading p {
+        color: #777;
+        margin: 0;
+    }
+
+.products-count {
+    background: #fff0e9;
+    color: #d94e2a;
+    padding: 10px 17px;
+    border-radius: 25px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* PRODUCT GRID */
+.shoe-product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 25px;
+}
+
+/* PRODUCT CARD */
+.shoe-product-card {
+    background: white;
+    border-radius: 13px;
+    overflow: hidden;
+    border: 1px solid #eee;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.045);
+    transition: transform 0.3s, box-shadow 0.3s;
+    min-width: 0;
+}
+
+    .shoe-product-card:hover {
+        transform: translateY(-7px);
+        box-shadow: 0 14px 30px rgba(0,0,0,0.12);
+    }
+
+/* PRODUCT IMAGE */
+.shoe-product-image {
+    height: 230px;
+    position: relative;
+    overflow: hidden;
+    background: #f5f5f5;
+}
+
+    .shoe-product-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.5s ease;
+    }
+
+.shoe-product-card:hover .shoe-product-image img {
+    transform: scale(1.08);
+}
+
+.discount-badge {
+    position: absolute;
+    top: 13px;
+    left: 13px;
+    z-index: 2;
+    background: #e64e35;
+    color: white;
+    padding: 7px 11px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.image-label {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    background: rgba(255,255,255,0.9);
+    color: #333;
+    padding: 5px 9px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+/* PRODUCT INFORMATION */
+.shoe-product-info {
+    padding: 18px;
+}
+
+.product-rating {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 10px;
+}
+
+    .product-rating span {
+        color: #f4a623;
+        letter-spacing: 2px;
+        font-size: 15px;
+    }
+
+    .product-rating small {
+        color: #777;
+        font-size: 12px;
+    }
+
+.shoe-product-info h3 {
+    font-size: 18px;
+    font-weight: 750;
+    color: #222;
+    margin: 0 0 9px;
+    min-height: 25px;
+}
+
+.shoe-product-description {
+    color: #777;
+    font-size: 13px;
+    line-height: 1.6;
+    min-height: 42px;
+    margin-bottom: 13px;
+}
+
+/* PRICE DETAILS */
+.product-price {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 13px 0 17px;
+}
+
+.selling-price {
+    font-size: 22px;
+    font-weight: 800;
+    color: #222;
+}
+
+.actual-price {
+    color: #999;
+    text-decoration: line-through;
+    font-size: 14px;
+}
+
+.discount-text {
+    color: #198754;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+/* BUTTONS */
+.product-card-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.details-btn,
+.cart-btn {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    padding: 10px 8px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.details-btn {
+    color: #333;
+    border: 1px solid #333;
+    background: white;
+}
+
+    .details-btn:hover {
+        background: #333;
+        color: white;
+    }
+
+.cart-btn {
+    color: white;
+    background: #e65b35;
+    border: 1px solid #e65b35;
+}
+
+    .cart-btn:hover {
+        background: #c94321;
+        color: white;
+    }
+
+/* EMPTY PRODUCT MESSAGE */
+.no-products {
+    text-align: center;
+    background: white;
+    padding: 65px 20px;
+    border-radius: 12px;
+}
+
+    .no-products span {
+        font-size: 55px;
+    }
+
+    .no-products h2 {
+        margin: 15px 0 8px;
+    }
+
+    .no-products p {
+        color: #777;
+    }
+
+/* BOTTOM BANNER */
+.shoe-bottom-banner {
+    margin: 0 7% 60px;
+    padding: 35px 40px;
+    background: #fff0e9;
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+    .shoe-bottom-banner span {
+        color: #e65b35;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 2px;
+    }
+
+    .shoe-bottom-banner h2 {
+        font-size: 27px;
+        margin: 10px 0;
+    }
+
+    .shoe-bottom-banner p {
+        color: #777;
+        margin: 0;
+    }
+
+    .shoe-bottom-banner a {
+        display: inline-block;
+        background: #e65b35;
+        color: white;
+        text-decoration: none;
+        padding: 13px 20px;
+        border-radius: 7px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+        .shoe-bottom-banner a:hover {
+            background: #c94321;
+            color: white;
+        }
+
+/* TABLET RESPONSIVE */
+@media (max-width: 1100px) {
+    .shoe-product-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 800px) {
+    .product-hero {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .product-hero-image {
+        width: 100%;
+    }
+
+    .product-category-strip {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .shoe-product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .product-offer-banner,
+    .shoe-bottom-banner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .offer-discount {
+        font-size: 23px;
+    }
+}
+
+/* SMALL MOBILE */
+@media (max-width: 500px) {
+    .products-main-section {
+        padding: 45px 5%;
+    }
+
+    .product-hero {
+        padding: 40px 6%;
+    }
+
+    .product-hero-image img {
+        height: 230px;
+    }
+
+    .product-category-strip {
+        padding: 20px 5%;
+        gap: 9px;
+    }
+
+        .product-category-strip a {
+            font-size: 12px;
+            flex-direction: column;
+        }
+
+    .product-offer-banner {
+        margin: 25px 5% 0;
+        padding: 25px;
+    }
+
+    .products-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+        .products-heading h2 {
+            font-size: 28px;
+        }
+
+    .shoe-product-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .shoe-product-image {
+        height: 260px;
+    }
+
+    .shoe-bottom-banner {
+        margin: 0 5% 40px;
+        padding: 25px;
+    }
+
+        .shoe-bottom-banner h2 {
+            font-size: 23px;
+        }
+}
+
+.product-hero {
+    background: radial-gradient(circle at 82% 20%, #fff 0, transparent 29%),
+                linear-gradient(125deg, #f8f4f0, #f2e8e1);
+}
+
+.product-hero-image img {
+    object-fit: contain;
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.62);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 28px;
+    box-shadow: 0 24px 60px rgba(57, 41, 32, 0.12);
+}
+
+.product-category-strip a {
+    border-color: #efebe7;
+    border-radius: 14px;
+    box-shadow: 0 5px 18px rgba(37, 35, 33, 0.035);
+}
+
+.product-offer-banner {
+    background: linear-gradient(115deg, #252321, #403a35);
+    border-radius: 18px;
+}
+
+.products-main-section {
+    background: #f8f7f5;
+}
+
+.product-filter-panel {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(130px, 1fr)) auto auto;
+    gap: 12px;
+    margin: 0 0 30px;
+    padding: 18px;
+    border: 1px solid #ece8e4;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 12px 30px rgba(37, 35, 33, 0.045);
+}
+
+.product-filter-panel input,
+.product-filter-panel select {
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+    padding: 10px 12px;
+    border: 1px solid #e8e3df;
+    border-radius: 10px;
+    background: #fff;
+    color: #252321;
+    outline: none;
+    transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.product-filter-panel input:focus,
+.product-filter-panel select:focus {
+    border-color: #c85b3f;
+    box-shadow: 0 0 0 3px rgba(200, 91, 63, 0.12);
+}
+
+.product-filter-panel button {
+    min-height: 46px;
+    padding: 10px 17px;
+    border: 1px solid #252321;
+    border-radius: 10px;
+    background: #252321;
+    color: #fff;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.product-filter-panel button:hover {
+    background: #c85b3f;
+    border-color: #c85b3f;
+    transform: translateY(-1px);
+}
+
+#clearBtn {
+    background: #fff;
+    color: #655e59;
+    border-color: #e8e3df;
+}
+
+#clearBtn:hover {
+    background: #fbefeb;
+    color: #a94630;
+    border-color: #e4c2b8;
+}
+
+.shoe-product-card {
+    border-color: #eeebe7;
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(37, 35, 33, 0.05);
+}
+
+.shoe-product-image {
+    height: 250px;
+    padding: 16px;
+    background: linear-gradient(145deg, #f8f7f5, #efedea);
+}
+
+.shoe-product-image img {
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+.discount-badge {
+    border-radius: 999px;
+    background: #c85b3f;
+}
+
+.product-card-buttons {
+    gap: 8px;
+}
+
+.details-btn,
+.cart-btn {
+    border-radius: 999px;
+    padding: 11px;
+}
+
+.details-btn {
+    border-color: #d7d1cb;
+}
+
+.details-btn:hover {
+    background: #252321;
+    border-color: #252321;
+}
+
+.cart-btn {
+    background: #c85b3f;
+    border-color: #c85b3f;
+}
+
+.cart-btn:hover {
+    background: #a94630;
+    border-color: #a94630;
+}
+
+#paginationContainer {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 34px;
+}
+
+.pagination-btn {
+    min-width: 42px;
+    min-height: 42px;
+    padding: 8px 13px;
+    border: 1px solid #e5dfda;
+    border-radius: 12px;
+    background: #fff;
+    color: #393531;
+    font-weight: 650;
+    transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.pagination-btn:hover:not(:disabled),
+.pagination-btn.active {
+    color: #fff;
+    background: #252321;
+    border-color: #252321;
+    transform: translateY(-1px);
+}
+
+.pagination-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.shoe-bottom-banner {
+    border-radius: 18px;
+    background: #f2e8e1;
+}
+
+.shoe-bottom-banner a {
+    border-radius: 999px;
+    background: #252321;
+}
+
+.shoe-bottom-banner a:hover {
+    background: #c85b3f;
+}
+
+@media (max-width: 1000px) {
+    .product-filter-panel {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .product-filter-panel {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding: 13px;
+    }
+
+    .product-filter-panel button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 380px) {
+    .product-filter-panel {
+        grid-template-columns: 1fr;
+    }
+}

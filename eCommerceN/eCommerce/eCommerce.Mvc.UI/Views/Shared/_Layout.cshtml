@@ -1,0 +1,157 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using eCommerce.Mvc.UI.Data
+
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] -  SoleStyle</title>
+
+    <script type="importmap"></script>
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <!-- Common CSS -->
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+
+    <!-- Project CSS -->
+    <link rel="stylesheet" href="~/eCommerce.Mvc.UI.styles.css" asp-append-version="true" />
+
+    <!-- Page-specific CSS -->
+    @await RenderSectionAsync("Styles", required: false)
+
+</head>
+
+<body>
+
+    
+    <!-- HEADER -->
+    <header>
+        <nav class="navbar navbar-expand-lg sole-navbar">
+            <div class="container-fluid px-4">
+
+                <!-- BRAND -->
+                <a class="navbar-brand sole-brand"
+                   asp-area=""
+                   asp-controller="Home"
+                   asp-action="Index">
+                    <span class="brand-icon">S</span>
+                    SoleStyle
+                </a>
+
+                <!-- MOBILE MENU BUTTON -->
+                <button class="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#soleNavbar"
+                        aria-controls="soleNavbar"
+                        aria-expanded="false"
+                        aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="soleNavbar">
+
+                    <!-- MENU OPTIONS -->
+                    <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+
+                        <li class="nav-item">
+                            <a class="nav-link sole-nav-link"
+                               asp-area=""
+                               asp-controller="Home"
+                               asp-action="Index">
+                                Home
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link sole-nav-link"
+                               asp-area=""
+                               asp-controller="Home"
+                               asp-action="Privacy">
+                                Privacy
+                            </a>
+                        </li>
+
+                        @if (SignInManager.IsSignedIn(User) && User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link sole-nav-link"
+                                   asp-area="Customers"
+                                   asp-controller="Home"
+                                   asp-action="Index">
+                                    Customers
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link sole-nav-link"
+                                   asp-area="Categories"
+                                   asp-controller="Home"
+                                   asp-action="Create">
+                                    Register Category
+                                </a>
+                            </li>
+                        }
+
+                    </ul>
+
+                    <!-- LOGIN / REGISTER / LOGOUT -->
+                    <div class="sole-auth-links">
+                        <partial name="_LoginPartial.cshtml" />
+                    </div>
+
+                </div>
+            </div>
+        </nav>
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <div class="container-fluid">
+
+        <main role="main" class="pb-3">
+
+            @RenderBody()
+
+        </main>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="border-top footer text-muted">
+
+        <div class="container">
+
+            &copy; 2026 - eCommerce.Mvc.UI -
+
+            <a asp-area=""
+               asp-controller="Home"
+               asp-action="Privacy">
+                Privacy
+            </a>
+
+        </div>
+
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    <!-- Page-specific JavaScript -->
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+
+</html>

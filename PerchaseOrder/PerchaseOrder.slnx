@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="WebApiPoDb.API/WebApiPoDb.API.csproj" />
+  <Project Path="WebApiPoDb.Application/WebApiPoDb.Application.csproj" />
+  <Project Path="WebApiPoDb.DAL/WebApiPoDb.DAL.csproj" />
+  <Project Path="WebApiPoDb.Models/WebApiPoDb.Models.csproj" />
+  <Project Path="WebApiPoDb.Repository/WebApiPoDb.Repository.csproj" />
+</Solution>

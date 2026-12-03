@@ -1,0 +1,44 @@
+﻿@model Banking.Models.Branch
+
+@{
+    ViewData["Title"] = "Delete Branch";
+}
+
+<h2>Delete Branch</h2>
+
+<div class="alert alert-warning">
+    Are you sure you want to delete this branch?
+</div>
+
+<hr />
+
+<dl class="row">
+
+    <dt class="col-sm-3">Branch ID</dt>
+    <dd class="col-sm-9">@Model.BranchId</dd>
+
+    <dt class="col-sm-3">Branch Name</dt>
+    <dd class="col-sm-9">@Model.BranchName</dd>
+
+    <dt class="col-sm-3">IFSC Code</dt>
+    <dd class="col-sm-9">@Model.IFSCCode</dd>
+
+    <dt class="col-sm-3">City</dt>
+    <dd class="col-sm-9">@Model.City</dd>
+
+    <dt class="col-sm-3">State</dt>
+    <dd class="col-sm-9">@Model.State</dd>
+
+</dl>
+
+<form asp-action="Delete" asp-route-id="@Model.BranchId" method="post">
+
+    <button type="submit" class="btn btn-danger">
+        Confirm Delete
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Cancel
+    </a>
+
+</form>

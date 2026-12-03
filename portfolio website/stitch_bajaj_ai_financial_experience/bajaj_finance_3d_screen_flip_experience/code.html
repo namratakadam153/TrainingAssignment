@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+
+<html class="dark select-none" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BAJAJ FIN-AI — 3D Holographic Screen Flipping Deck</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts: Space Grotesk & Plus Jakarta Sans -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS CDN with plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration matching theme -->
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary-fixed-dim": "#00dbe9",
+            "on-primary-fixed-variant": "#004f54",
+            "tertiary-fixed": "#ffdad9",
+            "surface-container": "#181e36",
+            "tertiary-container": "#ffcecd",
+            "on-surface": "#dce1ff",
+            "on-tertiary-container": "#c0002c",
+            "error-container": "#93000a",
+            "on-secondary-container": "#f9f7ff",
+            "on-error": "#690005",
+            "background": "#0b1229",
+            "surface": "#0b1229",
+            "on-tertiary": "#680013",
+            "on-primary": "#00363a",
+            "primary": "#dbfcff",
+            "on-secondary": "#002b75",
+            "on-primary-container": "#006970",
+            "secondary-container": "#0266ff",
+            "surface-tint": "#00dbe9",
+            "surface-container-low": "#141a32",
+            "surface-container-lowest": "#060d24",
+            "surface-container-high": "#222941",
+            "surface-dim": "#0b1229",
+            "inverse-on-surface": "#292f48",
+            "secondary-fixed": "#dae1ff",
+            "error": "#ffb4ab",
+            "on-tertiary-fixed-variant": "#92001f",
+            "on-background": "#dce1ff",
+            "inverse-surface": "#dce1ff",
+            "outline-variant": "#3b494b",
+            "on-tertiary-fixed": "#410008",
+            "surface-variant": "#2d344c",
+            "tertiary": "#fff4f3",
+            "primary-container": "#00f0ff",
+            "on-error-container": "#ffdad6",
+            "secondary": "#b3c5ff",
+            "surface-bright": "#323851",
+            "on-secondary-fixed": "#001849",
+            "surface-container-highest": "#2d344c",
+            "on-secondary-fixed-variant": "#003fa4",
+            "inverse-primary": "#006970",
+            "primary-fixed": "#7df4ff",
+            "on-surface-variant": "#b9cacb",
+            "tertiary-fixed-dim": "#ffb3b2",
+            "on-primary-fixed": "#002022",
+            "secondary-fixed-dim": "#b3c5ff",
+            "outline": "#849495"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "fontFamily": {
+            "headline-lg": ["Space Grotesk"],
+            "display-sm": ["Space Grotesk"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "label-lg": ["Space Grotesk"],
+            "label-sm": ["Space Grotesk"],
+            "headline-sm": ["Space Grotesk"],
+            "body-md": ["Plus Jakarta Sans"],
+            "display-lg": ["Space Grotesk"],
+            "label-md": ["Space Grotesk"],
+            "body-sm": ["Plus Jakarta Sans"],
+            "display-lg-mobile": ["Space Grotesk"]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    
+    /* Cybernetic Custom Scrollbar for internal panels */
+    ::-webkit-scrollbar {
+      width: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #060d24;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #181e36;
+      border-radius: 9999px;
+      border: 1px solid rgba(0, 240, 255, 0.2);
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #00f0ff;
+    }
+
+    /* Cosmic Void Ambience */
+    .cosmic-void {
+      background-color: #060d24;
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(0, 102, 255, 0.18) 0%, transparent 45%),
+        radial-gradient(circle at 85% 25%, rgba(255, 42, 75, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 50% 75%, rgba(0, 240, 255, 0.08) 0%, transparent 55%);
+    }
+
+    /* Glassmorphism Styles */
+    .glass-tier-1 {
+      background: rgba(10, 17, 40, 0.72);
+      backdrop-filter: blur(16px) saturate(180%);
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.45);
+    }
+
+    .glass-tier-2 {
+      background: rgba(10, 17, 40, 0.88);
+      backdrop-filter: blur(24px) saturate(200%);
+      -webkit-backdrop-filter: blur(24px) saturate(200%);
+      border: 1px solid rgba(0, 240, 255, 0.35);
+      box-shadow: 0 12px 40px -4px rgba(0, 102, 255, 0.25), 0 0 20px 0 rgba(0, 240, 255, 0.15);
+    }
+
+    /* Holographic Orb Pulse */
+    @keyframes orb-pulse {
+      0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.85; filter: drop-shadow(0 0 30px #00f0ff); }
+      50% { transform: scale(1.08) rotate(180deg); opacity: 1; filter: drop-shadow(0 0 50px #ff2a4b); }
+    }
+    .animate-orb {
+      animation: orb-pulse 8s ease-in-out infinite;
+    }
+
+    /* Real-time Ticker */
+    @keyframes marquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee {
+      display: inline-flex;
+      white-space: nowrap;
+      animation: marquee 24s linear infinite;
+    }
+    .animate-marquee:hover {
+      animation-play-state: paused;
+    }
+
+    /* ==============================================
+       3D SCREEN FLIPPING BOOK / DECK ARCHITECTURE
+       ============================================== */
+    .deck-viewport-container {
+      perspective: 2400px;
+      perspective-origin: 50% 50%;
+      transform-style: preserve-3d;
+    }
+
+    .deck-scene {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.9s cubic-bezier(0.25, 1, 0.3, 1);
+    }
+
+    /* Each Page/Screen Layer */
+    .flip-screen {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform-origin: left center;
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      transition: transform 0.95s cubic-bezier(0.25, 0.85, 0.35, 1.05),
+                  opacity 0.75s ease,
+                  visibility 0.95s;
+      overflow: hidden;
+    }
+
+    /* Screen State Styles: Past (Flipped to Left), Current (Active), Next (Stacked Behind) */
+    .flip-screen.screen-past {
+      transform: rotateY(-180deg) translateZ(40px) scale(0.92);
+      opacity: 0;
+      pointer-events: none;
+      visibility: hidden;
+    }
+
+    .flip-screen.screen-active {
+      transform: rotateY(0deg) translateZ(0px) scale(1);
+      opacity: 1;
+      pointer-events: auto;
+      visibility: visible;
+      z-index: 20;
+    }
+
+    .flip-screen.screen-next {
+      transform: rotateY(0deg) translateZ(calc(var(--depth-index, 1) * -70px)) scale(calc(1 - (var(--depth-index, 1) * 0.035)));
+      opacity: 0.15;
+      pointer-events: none;
+      visibility: hidden;
+      filter: blur(2px);
+    }
+
+    /* Dynamic Shadow overlay during 3D flip */
+    .screen-flip-shade {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(6, 13, 36, 0.8) 0%, rgba(0, 0, 0, 0.2) 20%, transparent 60%);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+      z-index: 50;
+    }
+    .screen-past .screen-flip-shade {
+      opacity: 1;
+    }
+
+    /* Inner Micro-cards 3D Flip System */
+    .perspective-card-inner {
+      transform-style: preserve-3d;
+      transition: transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .perspective-card-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+    .card-face-front, .card-face-back {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .card-face-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Spatial Holographic Screen Borders */
+    .hologram-screen-frame {
+      border: 1px solid rgba(0, 240, 255, 0.28);
+      box-shadow: 
+        0 0 35px rgba(0, 102, 255, 0.2),
+        inset 0 0 25px rgba(0, 240, 255, 0.06);
+    }
+
+    /* Animated Screen Flip Page Turn Edge Glow */
+    .page-turn-bevel {
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 4px;
+      background: linear-gradient(to bottom, #00f0ff, #0266ff, #ff2a4b, #00f0ff);
+      box-shadow: 0 0 15px #00f0ff;
+      z-index: 45;
+    }
+  </style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface font-body-md antialiased cosmic-void h-screen w-screen overflow-hidden flex flex-col justify-between select-none">
+<!-- TOP TELEMETRY STREAMER (Market Ticker) -->
+<div class="w-full z-50 bg-surface-container-lowest/95 border-b border-outline-variant/30 backdrop-blur-md text-[11px] font-label-sm tracking-wider text-on-surface-variant overflow-hidden py-1.5 shrink-0">
+<div class="animate-marquee flex items-center gap-12">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container animate-ping"></span>
+<span class="text-primary font-semibold">NIFTY FIN SERVICE:</span> 24,180.40 
+        <span class="text-primary-container font-mono">▲ 1.4%</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-outline">|</span>
+<span class="text-primary font-semibold">AI UNDERWRITING LATENCY:</span>
+<span class="text-primary-fixed-dim font-mono">1.2ms</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-outline">|</span>
+<span class="text-primary font-semibold">INSTANT APPROVAL RATIO:</span>
+<span class="text-on-secondary-container font-mono">99.4%</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-outline">|</span>
+<span class="text-primary font-semibold">CAPITAL DISBURSED 24H:</span>
+<span class="text-primary-container font-mono">₹412.8 Cr</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-outline">|</span>
+<span class="text-primary font-semibold">NEURAL INTEGRITY SCORE:</span>
+<span class="text-primary-container font-mono">99.98% OPTIMAL</span>
+</div>
+<!-- Loop Items -->
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container animate-ping"></span>
+<span class="text-primary font-semibold">NIFTY FIN SERVICE:</span> 24,180.40 
+        <span class="text-primary-container font-mono">▲ 1.4%</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-outline">|</span>
+<span class="text-primary font-semibold">AI UNDERWRITING LATENCY:</span>
+<span class="text-primary-fixed-dim font-mono">1.2ms</span>
+</div>
+</div>
+</div>
+<!-- HUD NAVIGATION DECK HEADER -->
+<header class="w-full z-40 bg-surface-container-lowest/80 backdrop-blur-xl border-b border-outline-variant/30 px-6 lg:px-10 py-2.5 flex items-center justify-between shrink-0 shadow-lg">
+<!-- Brand Emblem -->
+<div class="flex items-center gap-3">
+<div class="relative w-9 h-9 rounded-xl bg-surface-container-high border border-outline-variant/50 flex items-center justify-center overflow-hidden shadow-[0_0_15px_rgba(0,240,255,0.3)]">
+<div class="absolute inset-0 bg-gradient-to-tr from-secondary-container/40 to-primary-container/20"></div>
+<span class="material-symbols-outlined text-primary-container text-xl" data-icon="token">token</span>
+<div class="absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-on-tertiary-container animate-pulse"></div>
+</div>
+<div class="flex flex-col">
+<span class="text-primary font-headline-sm text-sm font-bold tracking-tight">BAJAJ FIN-AI</span>
+<span class="font-label-sm text-[9px] tracking-widest text-primary-container font-mono -mt-0.5">3D FLIP DECK ARCHITECTURE</span>
+</div>
+</div>
+<!-- Screen Tabs (3D Screen Chooser) -->
+<nav class="hidden md:flex items-center gap-1.5 p-1 rounded-xl bg-surface-container-high/60 border border-outline-variant/40" id="screenTabsContainer">
+<button class="screen-tab-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition-all flex items-center gap-1.5 bg-primary-container text-surface-container-lowest font-bold shadow-[0_0_12px_rgba(0,240,255,0.5)]" data-index="0" onclick="goToScreen(0)">
+<span class="text-[10px] opacity-75">01</span><span>Hero Core</span>
+</button>
+<button class="screen-tab-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition-all flex items-center gap-1.5 text-on-surface-variant hover:text-primary hover:bg-surface-container" data-index="1" onclick="goToScreen(1)">
+<span class="text-[10px] opacity-75">02</span><span>Products</span>
+</button>
+<button class="screen-tab-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition-all flex items-center gap-1.5 text-on-surface-variant hover:text-primary hover:bg-surface-container" data-index="2" onclick="goToScreen(2)">
+<span class="text-[10px] opacity-75">03</span><span>EMI Sim</span>
+</button>
+<button class="screen-tab-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition-all flex items-center gap-1.5 text-on-surface-variant hover:text-primary hover:bg-surface-container" data-index="3" onclick="goToScreen(3)">
+<span class="text-[10px] opacity-75">04</span><span>AI Advisor</span>
+</button>
+<button class="screen-tab-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition-all flex items-center gap-1.5 text-on-surface-variant hover:text-primary hover:bg-surface-container" data-index="4" onclick="goToScreen(4)">
+<span class="text-[10px] opacity-75">05</span><span>Journey</span>
+</button>
+</nav>
+<!-- 3D Flip Quick Switchers & HUD Controls -->
+<div class="flex items-center gap-3">
+<!-- Screen Pagination Badge -->
+<div class="px-3 py-1 rounded-lg bg-surface-container-high/90 border border-primary-container/40 flex items-center gap-2 font-mono text-xs text-primary shadow-[0_0_15px_rgba(0,240,255,0.2)]">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container animate-pulse"></span>
+<span class="font-bold tracking-wider" id="screenCounterBadge">SCREEN 01 // 05</span>
+</div>
+<!-- Previous / Next 3D Flip Buttons -->
+<div class="flex items-center gap-1 bg-surface-container-low p-1 rounded-xl border border-outline-variant/40">
+<button class="p-1.5 rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-primary transition-all disabled:opacity-30 disabled:pointer-events-none" id="btnPrevScreen" onclick="flipPrev()" title="Flip Previous Screen (← or Up)">
+<span class="material-symbols-outlined text-lg">chevron_left</span>
+</button>
+<button class="p-1.5 rounded-lg hover:bg-primary-container hover:text-surface-container-lowest text-primary-container transition-all" id="btnNextScreen" onclick="flipNext()" title="Flip Next Screen (→ or Space)">
+<span class="material-symbols-outlined text-lg">chevron_right</span>
+</button>
+</div>
+<button class="hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-primary-container/30 bg-surface-container-low/60 text-primary-fixed-dim hover:border-primary-container hover:shadow-[0_0_15px_rgba(0,240,255,0.25)] font-mono text-xs transition-all" id="tourBtn" onclick="toggleAutoTour()">
+<span class="material-symbols-outlined text-sm" id="tourIcon">play_arrow</span>
+<span id="tourText">3D Tour</span>
+</button>
+<button class="relative group overflow-hidden px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-secondary-container to-primary-container text-surface-container-lowest font-headline-sm text-xs font-bold shadow-[0_0_15px_rgba(0,240,255,0.4)] hover:scale-[1.02] transition-all flex items-center gap-1" onclick="goToScreen(1)">
+<span>Execute Portal</span>
+<span class="material-symbols-outlined text-xs">arrow_forward</span>
+</button>
+</div>
+</header>
+<!-- ==============================================
+       MAIN 3D FLIPPING SCREENS CONTAINER (VIEWPORT)
+       ============================================== -->
+<main class="deck-viewport-container flex-1 relative w-full h-full p-3 lg:p-6 overflow-hidden flex items-center justify-center">
+<div class="deck-scene w-full max-w-7xl h-full relative" id="deckScene">
+<!-- ==============================================
+           SCREEN 01: HERO & LIVE AI CORE
+           ============================================== -->
+<section class="flip-screen screen-active rounded-3xl hologram-screen-frame glass-tier-1 p-6 lg:p-10 flex flex-col justify-between overflow-y-auto" data-page="0" id="screen-0">
+<div class="page-turn-bevel"></div>
+<div class="screen-flip-shade"></div>
+<!-- Ambient glow inside screen -->
+<div class="absolute -top-32 -left-32 w-80 h-80 bg-secondary-container/20 rounded-full blur-[100px] pointer-events-none"></div>
+<div class="absolute -bottom-20 -right-20 w-80 h-80 bg-primary-container/15 rounded-full blur-[100px] pointer-events-none"></div>
+<!-- Top Header Strip inside Screen 1 -->
+<div class="flex items-center justify-between w-full border-b border-outline-variant/30 pb-4">
+<div class="inline-flex items-center gap-2.5 px-3 py-1 rounded-full bg-surface-container-high/80 border border-primary-container/40 shadow-[0_0_15px_rgba(0,240,255,0.2)]">
+<span class="w-2 h-2 rounded-full bg-primary-container animate-ping"></span>
+<span class="font-label-sm text-[10px] tracking-widest text-primary-container uppercase font-mono">GEN 4.0 FIN-AI ARCHITECTURE // NODE 01</span>
+</div>
+<span class="font-mono text-xs text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-sm text-primary-container">swipe</span>
+            Use keyboard <span class="px-1.5 py-0.5 rounded bg-surface-container border border-outline-variant text-primary font-mono text-[10px]">←</span> <span class="px-1.5 py-0.5 rounded bg-surface-container border border-outline-variant text-primary font-mono text-[10px]">→</span> to Flip Screen
+          </span>
+</div>
+<!-- Central Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center my-auto py-4">
+<!-- Left Column -->
+<div class="lg:col-span-6 flex flex-col items-start gap-4">
+<h1 class="font-display-lg text-4xl lg:text-5xl text-primary tracking-tight leading-[1.08]">
+              Your Financial Future. <br/>
+<span class="text-transparent bg-clip-text bg-gradient-to-r from-primary-container via-secondary to-tertiary-fixed">Reimagined.</span>
+</h1>
+<p class="font-body-md text-on-surface-variant text-sm lg:text-base leading-relaxed">
+              Experience hyper-personalized capital allocation, autonomous wealth optimization, and instant collateral-free disbursements governed by predictive neural underwriting matrices.
+            </p>
+<!-- Dual CTA Cluster -->
+<div class="flex flex-wrap items-center gap-3 pt-2">
+<button class="relative px-6 py-3 rounded-xl bg-gradient-to-r from-secondary-container via-primary-container to-primary text-surface-container-lowest font-headline-sm text-xs font-bold shadow-[0_0_25px_rgba(0,240,255,0.45)] hover:shadow-[0_0_40px_rgba(0,240,255,0.7)] hover:scale-[1.02] transition-all flex items-center gap-2" onclick="goToScreen(1)">
+<span>Explore Products</span>
+<span class="material-symbols-outlined text-base">bolt</span>
+</button>
+<button class="px-5 py-3 rounded-xl glass-tier-1 text-on-surface border border-outline-variant hover:border-primary-container/70 hover:shadow-[0_0_20px_rgba(0,240,255,0.2)] font-headline-sm text-xs font-semibold transition-all flex items-center gap-2" onclick="goToScreen(3)">
+<span class="material-symbols-outlined text-on-tertiary-container animate-pulse">psychology</span>
+<span>Talk to AI Assistant</span>
+</button>
+</div>
+<!-- Fast Telemetry HUD Stat Bar -->
+<div class="grid grid-cols-3 gap-4 pt-4 border-t border-outline-variant/30 w-full mt-2">
+<div class="flex flex-col">
+<span class="font-headline-sm text-lg text-primary font-bold">₹1.85 L Cr+</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant font-mono">Disbursed Volume</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-lg text-primary-container font-bold">68.5M+</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant font-mono">Empowered Users</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-lg text-on-tertiary-container font-bold">0.02s</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant font-mono">Instant Eligibility</span>
+</div>
+</div>
+</div>
+<!-- Right Column: 3D Visual Core Container -->
+<div class="lg:col-span-6 relative flex justify-center items-center">
+<div class="w-full h-[360px] lg:h-[400px] rounded-3xl relative overflow-hidden glass-tier-2 shadow-[0_0_50px_rgba(0,102,255,0.2)] border border-primary-container/40 flex items-center justify-center">
+<!-- Radiant Orb Simulation Core -->
+<div class="relative w-48 h-48 flex items-center justify-center">
+<div class="absolute inset-0 rounded-full border border-primary-container/40 border-dashed animate-spin" style="animation-duration: 20s;"></div>
+<div class="absolute -inset-4 rounded-full border border-secondary-container/30 animate-spin" style="animation-duration: 35s; animation-direction: reverse;"></div>
+<div class="w-32 h-32 rounded-full bg-gradient-to-tr from-secondary-container via-primary-container to-on-tertiary-container animate-orb flex items-center justify-center shadow-[0_0_50px_rgba(0,240,255,0.5)]">
+<span class="material-symbols-outlined text-surface-container-lowest text-5xl">neurology</span>
+</div>
+</div>
+<!-- Holographic Telemetry Floating Card 1 -->
+<div class="absolute top-4 left-4 glass-tier-2 p-3 rounded-xl border border-primary-container/40 shadow-xl max-w-[190px]">
+<div class="flex items-center justify-between pb-1">
+<span class="font-label-sm text-[9px] text-primary-container font-mono tracking-widest">NEURAL VERDICT</span>
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+</div>
+<p class="font-headline-sm text-sm text-primary font-bold">99.8% Match</p>
+<p class="font-body-sm text-[10px] text-on-surface-variant">Instant risk calibrated at prime rate</p>
+</div>
+<!-- Holographic Telemetry Floating Card 2 -->
+<div class="absolute bottom-6 right-4 glass-tier-2 p-3 rounded-xl border border-on-tertiary-container/50 shadow-2xl max-w-[210px]">
+<div class="flex items-center gap-1.5 pb-1 text-on-tertiary-container">
+<span class="material-symbols-outlined text-xs">verified_user</span>
+<span class="font-label-sm text-[9px] font-mono tracking-wider">PRE-SANCTIONED</span>
+</div>
+<p class="font-headline-sm text-base text-primary font-bold">₹15,00,000</p>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full overflow-hidden mt-1">
+<div class="bg-gradient-to-r from-secondary-container to-primary-container h-full w-[92%]"></div>
+</div>
+<span class="font-label-sm text-[9px] text-on-surface-variant block mt-1">Disbursal in 90 seconds</span>
+</div>
+<!-- Subtle Live Telemetry Badge -->
+<div class="absolute bottom-3 left-4 flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-surface-container-lowest/80 backdrop-blur-md border border-outline-variant/40">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container animate-pulse"></span>
+<span class="font-label-sm text-[9px] text-on-surface font-mono">SECURE TELEMETRY FEED // 256-BIT</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Flip Prompt Inside Screen -->
+<div class="flex items-center justify-between border-t border-outline-variant/30 pt-3">
+<span class="font-mono text-xs text-on-surface-variant">Screen 01 of 05 • Central Telemetry Core</span>
+<button class="px-4 py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-container-highest border border-primary-container/40 text-primary-container text-xs font-mono font-semibold flex items-center gap-1 transition-all" onclick="flipNext()">
+<span>Flip to Products Screen</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</section>
+<!-- ==============================================
+           SCREEN 02: INTELLIGENT FINANCIAL PRODUCTS
+           ============================================== -->
+<section class="flip-screen screen-next rounded-3xl hologram-screen-frame glass-tier-1 p-6 lg:p-8 flex flex-col justify-between overflow-y-auto" data-page="1" id="screen-1">
+<div class="page-turn-bevel"></div>
+<div class="screen-flip-shade"></div>
+<!-- Header inside Screen 2 -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-outline-variant/30 pb-3 shrink-0">
+<div>
+<div class="inline-flex items-center gap-1.5 text-primary-container font-mono text-[10px] uppercase tracking-widest">
+<span class="material-symbols-outlined text-xs">grid_view</span>
+<span>Autonomous Lending Matrix // SCREEN 02</span>
+</div>
+<h2 class="font-display-sm text-2xl text-primary font-bold">Intelligent Financial Products</h2>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-high/80 border border-primary-container/40 hover:border-primary-container text-primary-container text-[11px] font-mono flex items-center gap-1.5 transition-all" id="toggleAllFlipsBtn" onclick="toggleAllCards()">
+<span class="material-symbols-outlined text-xs">3d_rotation</span>
+<span id="flipMasterText">3D Flip All Specs</span>
+</button>
+<button class="px-3 py-1.5 rounded-lg bg-primary-container/20 border border-primary-container/40 text-primary text-[11px] font-mono flex items-center gap-1" onclick="goToScreen(2)">
+<span>Simulate EMI</span>
+<span class="material-symbols-outlined text-xs">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- 6 Products Grid with 3D Card Flipping inside Screen 2 -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 my-auto py-3">
+<!-- Product Card 1: Personal Loan -->
+<div class="perspective-container h-[270px] group relative">
+<div class="perspective-card-inner h-full w-full relative" id="card-inner-1">
+<!-- Front -->
+<div class="card-face-front absolute inset-0 p-5 rounded-2xl glass-tier-2 border border-outline-variant/40 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-2">
+<div class="w-9 h-9 rounded-lg bg-surface-container-high border border-outline-variant/40 flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-xl">person</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-on-tertiary-container/20 border border-on-tertiary-container/40 text-on-tertiary-container text-[9px] font-mono">90s DISBURSE</span>
+</div>
+<h3 class="font-headline-sm text-base text-primary font-bold">Flexi Personal Loan</h3>
+<p class="font-body-sm text-xs text-on-surface-variant line-clamp-2 mt-1">Collateral-free liquidity up to ₹40 Lakhs with neural-adjusted floating interest rate.</p>
+<div class="mt-3 space-y-1 text-[11px] font-mono">
+<div class="flex justify-between text-on-surface-variant"><span>Limit:</span><span class="text-primary font-bold">₹40,00,000</span></div>
+<div class="flex justify-between text-on-surface-variant"><span>Rate:</span><span class="text-primary-container font-bold">10.49% p.a.</span></div>
+</div>
+</div>
+<div class="flex items-center gap-2 pt-2 border-t border-outline-variant/20">
+<button class="flex-1 py-1.5 rounded-lg bg-surface-container-low border border-primary-container/40 text-primary-container hover:bg-primary-container hover:text-surface-container-lowest text-xs font-mono font-bold transition-all" onclick="prefillEMI(2500000, 36, 11)">Simulate</button>
+<button class="px-2.5 py-1.5 rounded-lg bg-surface-container-high border border-outline-variant/40 hover:text-primary-container text-xs" onclick="toggleCard('card-inner-1')" title="Flip for AI breakdown">
+<span class="material-symbols-outlined text-xs">sync</span>
+</button>
+</div>
+</div>
+<!-- Back -->
+<div class="card-face-back absolute inset-0 p-5 rounded-2xl glass-tier-2 border border-primary-container/60 flex flex-col justify-between text-xs font-mono">
+<div>
+<div class="flex items-center justify-between pb-1 border-b border-outline-variant/30 mb-2">
+<span class="text-primary-container text-[10px] uppercase font-bold">NEURAL SPEC // FLEXI-01</span>
+<button class="text-on-surface-variant hover:text-primary text-xs" onclick="toggleCard('card-inner-1')">✕</button>
+</div>
+<div class="space-y-1.5 text-[11px]">
+<div class="flex justify-between bg-surface-container-lowest/80 p-1.5 rounded"><span>Min CIBIL:</span><span class="text-primary font-bold">680+</span></div>
+<div class="flex justify-between bg-surface-container-lowest/80 p-1.5 rounded"><span>Foreclosure:</span><span class="text-primary-container font-bold">0% Nil</span></div>
+<div class="flex justify-between bg-surface-container-lowest/80 p-1.5 rounded"><span>Disbursal:</span><span class="text-on-tertiary-container font-bold">UPI / IMPS</span></div>
+</div>
+</div>
+<button class="w-full py-1.5 rounded-lg bg-gradient-to-r from-secondary-container to-primary-container text-surface-container-lowest font-mono font-bold text-xs" onclick="goToScreen(2)">Sanction in EMI Sim</button>
+</div>
+</div>
+</div>
+<!-- Product Card 2: Prime Home Capital -->
+<div class="perspective-container h-[270px] group relative">
+<div class="perspective-card-inner h-full w-full relative" id="card-inner-2">
+<div class="card-face-front absolute inset-0 p-5 rounded-2xl glass-tier-2 border border-outline-variant/40 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-2">
+<div class="w-9 h-9 rounded-lg bg-surface-container-high border border-outline-variant/40 flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-xl">home</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-primary-container/20 border border-primary-container/40 text-primary-container text-[9px] font-mono">PRE-APPROVED</span>
+</div>
+<h3 class="font-headline-sm text-base text-primary font-bold">Prime Home Capital</h3>
+<p class="font-body-sm text-xs text-on-surface-variant line-clamp-2 mt-1">Real estate acquisition with digital title verification and transparent tenures.</p>
+<div class="mt-3 space-y-1 text-[11px] font-mono">
+<div class="flex justify-between text-on-surface-variant"><span>Interest:</span><span class="text-primary-container font-bold">8.50% p.a.</span></div>
+<div class="flex justify-between text-on-surface-variant"><span>Tenure:</span><span class="text-primary font-bold">Up to 30 Yrs</span></div>
+</div>
+</div>
+<div class="flex items-center gap-2 pt-2 border-t border-outline-variant/20">
+<button class="flex-1 py-1.5 rounded-lg bg-surface-container-low border border-primary-container/40 text-primary-container hover:bg-primary-container hover:text-surface-container-lowest text-xs font-mono font-bold transition-all" onclick="prefillEMI(4500000, 84, 8.5)">Simulate</button>
+<button class="px-2.5 py-1.5 rounded-lg bg-surface-container-high border border-outline-variant/40 hover:text-primary-container text-xs" onclick="toggleCard('card-inner-2')">
+<span class="material-symbols-outlined text-xs">sync</span>
+</button>
+</div>
+</div>
+<div class="card-face-back absolute inset-0 p-5 rounded-2xl glass-tier-2 border border-primary-container/60 flex flex-col justify-between text-xs font-mono">
+<div>
+<div class="flex items-center justify-between pb-1 border-b border-outline-variant/30 mb-2">
+<span class="text-primary-container text-[10px] uppercase font-bold">NEURAL SPEC // HOME-02</span>
+<button class="text-on-surface-variant hover:text-primary text-xs" onclick="toggleCard('card-inner-2')">✕</button>
+</div>
+<div class="space-y-1.5 text-[11px]">
+<div class="flex justify-between bg-surface-container-lowest/80 p-1.5 rounded"><span>LTV Max:</span><span class="text-primary font-bold">Up to 80%</span></div>
+<div class="flex justify-between bg-surface-container-lowest/80 p-1.5 rounded"><span>Top-Up:</span><span class="text-primary-container font-bold">₹1 Cr</span></div>
+<div class="flex justify-between bg-surface-container-lowest/80 p-1.5 rounded"><span>Sanction:</span><span class="text-on-tertiary-container font-bold">10-Min Letter</span></div>
+</div>
+</div>
+<button class="w-full py-1.5 rounded-lg bg-gradient-to-r from-secondary-container to-primary-container text-surface-container-lowest font-mono font-bold text-xs" onclick="goToScreen(2)">Verify Property</button>
+</div>
+</div>
+</div>
+<!-- Product Card 3: Enterprise Line -->
+<div class="perspective-container h-[270px] group relative">
+<div class="perspective-card-inner h-full w-full relative" id="card-inner-3">
+<div class="card-face-front absolute inset-0 p-5 rounded-2xl glass-tier-2 border border-outline-variant/40 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-2">
+<div class="w-9 h-9 rounded-lg bg-surface-container-high border border-outline-variant/40 flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-xl">domain</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container/20 border border-secondary-container/40 text-secondary text-[9px] font-mono">UNCAPPED</span>
+</div>
+<h3 class="font-headline-sm text-base text-primary font-bold">Enterprise Growth Line</h3>
+<p class="font-body-sm text-xs text-on-surface-variant line-clamp-2 mt-1">Predictive working capital lines synchronized with GST cashflow and vendor billing.</p>
+<div class="mt-3 space-y-1 text-[11px] font-mono">
+<div class="flex justify-between text-on-surface-variant"><span>Credit:</span><span class="text-primary font-bold">₹75 Lakhs</span></div>
+<div class="flex justify-between text-on-surface-variant"><span>Drawdown:</span><span class="text-primary-container font-bold">Pay-Per-Use</span></div>
+</div>
+</div>
+<div class="flex items-center gap-2 pt-2 border-t border-outline-variant/20">
+<button class="flex-1 py-1.5 rounded-lg bg-surface-container-low border border-primary-container/40 text-primary-container hover:bg-primary-container hover:text-surface-container-lowest text-xs font-mono font-bold transition-all" onclick="prefillEMI(3500000, 48, 13.5)">Simulate</button>
+<button class="px-2.5 py-1.5 rounded-lg bg-surface-container-high border border-outline-variant/40 hover:text-primary-container text-xs" onclick="toggleCard('card-inner-3')">
+<span class="material-symbols-outlined text-xs">sync</span>
+</button>
+</div>
+</div>
+<div class="card-face-back absolute inset-0 p-5 rounded-2xl glass-tier-2 border border-primary-container/60 flex flex-col justify-between text-xs font-mono">
+<div>
+<div class="flex items-center justify-between pb-1 border-b border-outline-variant/30 mb-2">
+<span class="text-primary-container text-[10px] uppercase font-bold">NEURAL SPEC // ENTERPRISE-03</span>
+<button class="text-on-surface-variant hover:text-primary text-xs" onclick="toggleCard('card-inner-3')">✕</button>
+</div>
+<div class="space-y-1.5 text-[11px]">
+<div class="flex justify-between bg-surface-container-lowest/80 p-1.5 rounded"><span>Min Turnover:</span><span class="text-primary font-bold">₹15L GST</span></div>
+<div class="flex justify-between bg-surface-container-lowest/80 p-1.5 rounded"><span>Drawdown:</span><span class="text-primary-container font-bold">Revolving OD</span></div>
+<div class="flex justify-between bg-surface-container-lowest/80 p-1.5 rounded"><span>Collateral:</span><span class="text-on-tertiary-container font-bold">Zero</span></div>
+</div>
+</div>
+<button class="w-full py-1.5 rounded-lg bg-gradient-to-r from-secondary-container to-primary-container text-surface-container-lowest font-mono font-bold text-xs" onclick="goToScreen(3)">Consult AI</button>
+</div>
+</div>
+</div>
+<!-- Product Card 4: Insta EMI Card -->
+<div class="perspective-container h-[270px] group relative">
+<div class="perspective-card-inner h-full w-full relative" id="card-inner-4">
+<div class="card-face-front absolute inset-0 p-5 rounded-2xl glass-tier-2 border border-outline-variant/40 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-2">
+<div class="w-9 h-9 rounded-lg bg-surface-container-high border border-outline-variant/40 flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-xl">credit_card</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-primary-container/20 border border-primary-container/40 text-primary-container text-[9px] font-mono">NO COST EMI</span>
+</div>
+<h3 class="font-headline-sm text-base text-primary font-bold">Insta EMI Card 4.0</h3>
+<p class="font-body-sm text-xs text-on-surface-variant line-clamp-2 mt-1">Pre-approved ₹2,00,000 spend limit across 1.5M+ partner e-commerce portals.</p>
+<div class="mt-3 space-y-1 text-[11px] font-mono">
+<div class="flex justify-between text-on-surface-variant"><span>Pre-approved:</span><span class="text-primary font-bold">₹2,00,000</span></div>
+<div class="flex justify-between text-on-surface-variant"><span>Down Payment:</span><span class="text-primary-container font-bold">₹0 Zero</span></div>
+</div>
+</div>
+<div class="flex items-center gap-2 pt-2 border-t border-outline-variant/20">
+<button class="flex-1 py-1.5 rounded-lg bg-surface-container-low border border-primary-container/40 text-primary-container hover:bg-primary-container hover:text-surface-container-lowest text-xs font-mono font-bold transition-all" onclick="prefillEMI(150000, 12, 10)">Simulate</button>
+<button class="px-2.5 py-1.5 rounded-lg bg-surface-container-high border border-outline-variant/40 hover:text-primary-container text-xs" onclick="toggleCard('card-inner-4')">
+<span class="material-symbols-outlined text-xs">sync</span>
+</button>
+</div>
+</div>
+<div class="card-face-back absolute inset-0 p-5 rounded-2xl glass-tier-2 border border-primary-container/60 flex flex-col justify-between text-xs font-mono">
+<div>
+<div class="flex items-center justify-between pb-1 border-b border-outline-variant/30 mb-2">
+<span class="text-primary-container text-[10px] uppercase font-bold">NEURAL SPEC // INSTA-04</span>
+<button class="text-on-surface-variant hover:text-primary text-xs" onclick="toggleCard('card-inner-4')">✕</button>
+</div>
+<div class="space-y-1.5 text-[11px]">
+<div class="flex justify-between bg-surface-container-lowest/80 p-1.5 rounded"><span>Annual Fee:</span><span class="text-primary font-bold">₹0 First Year</span></div>
+<div class="flex justify-between bg-surface-container-lowest/80 p-1.5 rounded"><span>Tenures:</span><span class="text-primary-container font-bold">3 - 24 Mo</span></div>
+<div class="flex justify-between bg-surface-container-lowest/80 p-1.5 rounded"><span>Activation:</span><span class="text-on-tertiary-container font-bold">Instant OTP</span></div>
+</div>
+</div>
+<button class="w-full py-1.5 rounded-lg bg-gradient-to-r from-secondary-container to-primary-container text-surface-container-lowest font-mono font-bold text-xs" onclick="goToScreen(3)">Query Card AI</button>
+</div>
+</div>
+</div>
+<!-- Product Card 5: Digital Gold -->
+<div class="perspective-container h-[270px] group relative">
+<div class="perspective-card-inner h-full w-full relative" id="card-inner-5">
+<div class="card-face-front absolute inset-0 p-5 rounded-2xl glass-tier-2 border border-outline-variant/40 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-2">
+<div class="w-9 h-9 rounded-lg bg-surface-container-high border border-outline-variant/40 flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-xl">savings</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container/20 border border-secondary-container/40 text-secondary text-[9px] font-mono">24K 99.9%</span>
+</div>
+<h3 class="font-headline-sm text-base text-primary font-bold">Digital Gold &amp; Yield</h3>
+<p class="font-body-sm text-xs text-on-surface-variant line-clamp-2 mt-1">Vault-backed gold with automated micro-hedging and systemic capital yield.</p>
+<div class="mt-3 space-y-1 text-[11px] font-mono">
+<div class="flex justify-between text-on-surface-variant"><span>Starting:</span><span class="text-primary font-bold">₹100 Ingot</span></div>
+<div class="flex justify-between text-on-surface-variant"><span>Trustee:</span><span class="text-primary-container font-bold">IDBI Backed</span></div>
+</div>
+</div>
+<div class="flex items-center gap-2 pt-2 border-t border-outline-variant/20">
+<button class="flex-1 py-1.5 rounded-lg bg-surface-container-low border border-primary-container/40 text-primary-container hover:bg-primary-container hover:text-surface-container-lowest text-xs font-mono font-bold transition-all" onclick="prefillEMI(500000, 24, 12)">Simulate</button>
+<button class="px-2.5 py-1.5 rounded-lg bg-surface-container-high border border-outline-variant/40 hover:text-primary-container text-xs" onclick="toggleCard('card-inner-5')">
+<span class="material-symbols-outlined text-xs">sync</span>
+</button>
+</div>
+</div>
+<div class="card-face-back absolute inset-0 p-5 rounded-2xl glass-tier-2 border border-primary-container/60 flex flex-col justify-between text-xs font-mono">
+<div>
+<div class="flex items-center justify-between pb-1 border-b border-outline-variant/30 mb-2">
+<span class="text-primary-container text-[10px] uppercase font-bold">NEURAL SPEC // VAULT-05</span>
+<button class="text-on-surface-variant hover:text-primary text-xs" onclick="toggleCard('card-inner-5')">✕</button>
+</div>
+<div class="space-y-1.5 text-[11px]">
+<div class="flex justify-between bg-surface-container-lowest/80 p-1.5 rounded"><span>Insurance:</span><span class="text-primary font-bold">100% Lloyd's</span></div>
+<div class="flex justify-between bg-surface-container-lowest/80 p-1.5 rounded"><span>Micro SIP:</span><span class="text-primary-container font-bold">Daily Auto</span></div>
+<div class="flex justify-between bg-surface-container-lowest/80 p-1.5 rounded"><span>Liquidation:</span><span class="text-on-tertiary-container font-bold">0.05s UPI</span></div>
+</div>
+</div>
+<button class="w-full py-1.5 rounded-lg bg-gradient-to-r from-secondary-container to-primary-container text-surface-container-lowest font-mono font-bold text-xs" onclick="goToScreen(4)">View Journey</button>
+</div>
+</div>
+</div>
+<!-- Product Card 6: Quantum Asset Shield -->
+<div class="perspective-container h-[270px] group relative">
+<div class="perspective-card-inner h-full w-full relative" id="card-inner-6">
+<div class="card-face-front absolute inset-0 p-5 rounded-2xl glass-tier-2 border border-outline-variant/40 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-2">
+<div class="w-9 h-9 rounded-lg bg-surface-container-high border border-outline-variant/40 flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-xl">security</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-on-tertiary-container/20 border border-on-tertiary-container/40 text-on-tertiary-container text-[9px] font-mono">120s CLAIMS</span>
+</div>
+<h3 class="font-headline-sm text-base text-primary font-bold">Quantum Asset Shield</h3>
+<p class="font-body-sm text-xs text-on-surface-variant line-clamp-2 mt-1">Parametric smart insurance with instantaneous claim resolution for asset health.</p>
+<div class="mt-3 space-y-1 text-[11px] font-mono">
+<div class="flex justify-between text-on-surface-variant"><span>Max Cover:</span><span class="text-primary font-bold">₹1 Crore</span></div>
+<div class="flex justify-between text-on-surface-variant"><span>Cashless Grid:</span><span class="text-primary-container font-bold">12,000+ Hosps</span></div>
+</div>
+</div>
+<div class="flex items-center gap-2 pt-2 border-t border-outline-variant/20">
+<button class="flex-1 py-1.5 rounded-lg bg-surface-container-low border border-primary-container/40 text-primary-container hover:bg-primary-container hover:text-surface-container-lowest text-xs font-mono font-bold transition-all" onclick="prefillEMI(1000000, 12, 10)">Simulate</button>
+<button class="px-2.5 py-1.5 rounded-lg bg-surface-container-high border border-outline-variant/40 hover:text-primary-container text-xs" onclick="toggleCard('card-inner-6')">
+<span class="material-symbols-outlined text-xs">sync</span>
+</button>
+</div>
+</div>
+<div class="card-face-back absolute inset-0 p-5 rounded-2xl glass-tier-2 border border-primary-container/60 flex flex-col justify-between text-xs font-mono">
+<div>
+<div class="flex items-center justify-between pb-1 border-b border-outline-variant/30 mb-2">
+<span class="text-primary-container text-[10px] uppercase font-bold">NEURAL SPEC // SHIELD-06</span>
+<button class="text-on-surface-variant hover:text-primary text-xs" onclick="toggleCard('card-inner-6')">✕</button>
+</div>
+<div class="space-y-1.5 text-[11px]">
+<div class="flex justify-between bg-surface-container-lowest/80 p-1.5 rounded"><span>Resolution:</span><span class="text-primary font-bold">120s Zero-Touch</span></div>
+<div class="flex justify-between bg-surface-container-lowest/80 p-1.5 rounded"><span>Cover:</span><span class="text-primary-container font-bold">OPD + IPD</span></div>
+<div class="flex justify-between bg-surface-container-lowest/80 p-1.5 rounded"><span>Deductible:</span><span class="text-on-tertiary-container font-bold">Zero</span></div>
+</div>
+</div>
+<button class="w-full py-1.5 rounded-lg bg-gradient-to-r from-secondary-container to-primary-container text-surface-container-lowest font-mono font-bold text-xs" onclick="goToScreen(4)">Explore Rails</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Navigation bottom controls inside Screen 2 -->
+<div class="flex items-center justify-between border-t border-outline-variant/30 pt-3 shrink-0">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-container text-xs font-mono flex items-center gap-1" onclick="flipPrev()">
+<span class="material-symbols-outlined text-sm">arrow_back</span>
+<span>Prev: Hero</span>
+</button>
+<span class="font-mono text-xs text-on-surface-variant">Screen 02 // 05</span>
+<button class="px-3 py-1.5 rounded-lg bg-primary-container hover:bg-primary-fixed-dim text-surface-container-lowest font-bold text-xs font-mono flex items-center gap-1" onclick="flipNext()">
+<span>Next: EMI Sim</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</section>
+<!-- ==============================================
+           SCREEN 03: SIMULATE DYNAMIC EMI
+           ============================================== -->
+<section class="flip-screen screen-next rounded-3xl hologram-screen-frame glass-tier-1 p-6 lg:p-10 flex flex-col justify-between overflow-y-auto" data-page="2" id="screen-2">
+<div class="page-turn-bevel"></div>
+<div class="screen-flip-shade"></div>
+<!-- Top Header Strip inside Screen 3 -->
+<div class="flex items-center justify-between border-b border-outline-variant/30 pb-3 shrink-0">
+<div>
+<div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-primary-container/10 border border-primary-container/30 text-primary-container font-mono text-[10px] uppercase tracking-widest">
+<span class="material-symbols-outlined text-xs">calculate</span>
+<span>Predictive Telemetry Engine // SCREEN 03</span>
+</div>
+<h2 class="font-display-sm text-2xl text-primary font-bold">Simulate Dynamic EMI</h2>
+</div>
+<span class="font-mono text-xs text-on-surface-variant hidden sm:block">Real-time parametric cashflow allocation</span>
+</div>
+<!-- Calculator Dashboard Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center my-auto py-4">
+<!-- Sliders Form (Left 7 Cols) -->
+<div class="lg:col-span-7 space-y-6">
+<!-- Loan Amount -->
+<div class="space-y-2">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-xs text-on-surface flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary-container text-sm">account_balance</span>
+                  Loan Amount
+                </label>
+<div class="px-3 py-1 rounded bg-surface-container-high border border-outline-variant/40 font-mono text-primary font-bold text-base" id="amountDisplay">
+                  ₹ 15,00,000
+                </div>
+</div>
+<input class="w-full h-2 bg-surface-container-high rounded-lg appearance-none cursor-pointer accent-primary-container" id="loanAmount" max="5000000" min="100000" step="50000" type="range" value="1500000"/>
+<div class="flex justify-between font-label-sm text-[10px] text-on-surface-variant font-mono">
+<span>₹ 1 Lakh</span>
+<span>₹ 25 Lakhs</span>
+<span>₹ 50 Lakhs</span>
+</div>
+</div>
+<!-- Tenure Slider -->
+<div class="space-y-2">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-xs text-on-surface flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary-container text-sm">calendar_month</span>
+                  Tenure Horizon
+                </label>
+<div class="px-3 py-1 rounded bg-surface-container-high border border-outline-variant/40 font-mono text-primary font-bold text-base" id="tenureDisplay">
+                  36 Months
+                </div>
+</div>
+<input class="w-full h-2 bg-surface-container-high rounded-lg appearance-none cursor-pointer accent-primary-container" id="loanTenure" max="84" min="12" step="6" type="range" value="36"/>
+<div class="flex justify-between font-label-sm text-[10px] text-on-surface-variant font-mono">
+<span>12 Months (1 Yr)</span>
+<span>48 Months (4 Yrs)</span>
+<span>84 Months (7 Yrs)</span>
+</div>
+</div>
+<!-- Interest Rate Slider -->
+<div class="space-y-2">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-xs text-on-surface flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary-container text-sm">percent</span>
+                  Annual Interest Rate
+                </label>
+<div class="px-3 py-1 rounded bg-surface-container-high border border-outline-variant/40 font-mono text-primary-container font-bold text-base" id="rateDisplay">
+                  11.5% p.a.
+                </div>
+</div>
+<input class="w-full h-2 bg-surface-container-high rounded-lg appearance-none cursor-pointer accent-primary-container" id="loanRate" max="18.5" min="8.5" step="0.25" type="range" value="11.5"/>
+<div class="flex justify-between font-label-sm text-[10px] text-on-surface-variant font-mono">
+<span>8.5% (Prime)</span>
+<span>13.5%</span>
+<span>18.5%</span>
+</div>
+</div>
+<!-- Quick Profiles -->
+<div class="pt-2 flex flex-wrap items-center gap-2 font-label-sm">
+<span class="text-on-surface-variant text-[11px] font-mono">Presets:</span>
+<button class="px-2 py-1 rounded bg-surface-container-high hover:bg-surface-container-highest text-on-surface text-[11px] border border-outline-variant/30 font-mono" onclick="setProfile(500000, 24, 12.0)">Emergency</button>
+<button class="px-2 py-1 rounded bg-surface-container-high hover:bg-surface-container-highest text-on-surface text-[11px] border border-outline-variant/30 font-mono" onclick="setProfile(2000000, 48, 10.5)">Auto Capital</button>
+<button class="px-2 py-1 rounded bg-surface-container-high hover:bg-surface-container-highest text-on-surface text-[11px] border border-outline-variant/30 font-mono" onclick="setProfile(4000000, 72, 8.5)">Home Prime</button>
+</div>
+</div>
+<!-- Dynamic Results Donut (Right 5 Cols) -->
+<div class="lg:col-span-5 flex flex-col items-center justify-center p-6 rounded-2xl bg-surface-container-low/90 border border-outline-variant/40">
+<div class="text-center mb-4">
+<span class="font-label-sm text-[10px] text-primary-container uppercase font-mono tracking-widest block mb-0.5">CALCULATED MONTHLY EMI</span>
+<div class="font-display-sm text-3xl lg:text-4xl text-primary font-bold font-mono" id="monthlyEMIResult">
+                ₹ 49,461
+              </div>
+</div>
+<!-- Interactive Donut Chart -->
+<div class="relative w-40 h-40 flex items-center justify-center my-1">
+<svg class="w-full h-full -rotate-90 transform" viewbox="0 0 100 100">
+<circle cx="50" cy="50" fill="transparent" r="38" stroke="#181e36" stroke-width="12"></circle>
+<circle class="transition-all duration-500" cx="50" cy="50" fill="transparent" id="donutPrincipal" r="38" stroke="#00f0ff" stroke-dasharray="238.76" stroke-dashoffset="60" stroke-linecap="round" stroke-width="12"></circle>
+<circle class="transition-all duration-500" cx="50" cy="50" fill="transparent" id="donutInterest" r="38" stroke="#ff2a4b" stroke-dasharray="238.76" stroke-dashoffset="180" stroke-linecap="round" stroke-width="12"></circle>
+</svg>
+<div class="absolute flex flex-col items-center justify-center text-center">
+<span class="font-label-sm text-[9px] text-on-surface-variant font-mono">SPLIT</span>
+<span class="font-headline-sm text-xs font-bold text-primary font-mono" id="splitRatio">84% / 16%</span>
+</div>
+</div>
+<!-- Breakdown Legends -->
+<div class="w-full space-y-1.5 mt-3 font-mono text-[11px]">
+<div class="flex items-center justify-between p-1.5 rounded bg-surface-container-lowest/80 border border-outline-variant/20">
+<div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-primary-container"></span><span class="text-on-surface-variant">Principal</span></div>
+<span class="text-primary font-bold" id="totalPrincipal">₹ 15,00,000</span>
+</div>
+<div class="flex items-center justify-between p-1.5 rounded bg-surface-container-lowest/80 border border-outline-variant/20">
+<div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-on-tertiary-container"></span><span class="text-on-surface-variant">Interest</span></div>
+<span class="text-on-tertiary-container font-bold" id="totalInterest">₹ 2,80,596</span>
+</div>
+<div class="flex items-center justify-between p-1.5 rounded bg-surface-container-lowest/80 border border-outline-variant/20">
+<div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-primary"></span><span class="text-on-surface-variant">Total</span></div>
+<span class="text-primary font-bold" id="totalPayable">₹ 17,80,596</span>
+</div>
+</div>
+<!-- Apply CTA -->
+<button class="w-full mt-4 py-2.5 rounded-xl bg-gradient-to-r from-secondary-container to-primary-container text-surface-container-lowest font-headline-sm text-xs font-bold shadow-[0_0_15px_rgba(0,240,255,0.4)] flex items-center justify-center gap-1.5" onclick="goToScreen(3)">
+<span>Apply Instantly via AI Chat</span>
+<span class="material-symbols-outlined text-sm">electric_bolt</span>
+</button>
+</div>
+</div>
+<!-- Footer Strip inside Screen 3 -->
+<div class="flex items-center justify-between border-t border-outline-variant/30 pt-3 shrink-0">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-container text-xs font-mono flex items-center gap-1" onclick="flipPrev()">
+<span class="material-symbols-outlined text-sm">arrow_back</span>
+<span>Prev: Products</span>
+</button>
+<span class="font-mono text-xs text-on-surface-variant">Screen 03 // 05</span>
+<button class="px-3 py-1.5 rounded-lg bg-primary-container hover:bg-primary-fixed-dim text-surface-container-lowest font-bold text-xs font-mono flex items-center gap-1" onclick="flipNext()">
+<span>Next: AI Advisor</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</section>
+<!-- ==============================================
+           SCREEN 04: COGNITIVE FINANCIAL UNDERWRITER (AI CHAT)
+           ============================================== -->
+<section class="flip-screen screen-next rounded-3xl hologram-screen-frame glass-tier-1 p-6 lg:p-10 flex flex-col justify-between overflow-y-auto" data-page="3" id="screen-3">
+<div class="page-turn-bevel"></div>
+<div class="screen-flip-shade"></div>
+<!-- Header inside Screen 4 -->
+<div class="flex items-center justify-between border-b border-outline-variant/30 pb-3 shrink-0">
+<div class="flex items-center gap-2">
+<div class="w-2.5 h-2.5 rounded-full bg-primary-container animate-ping"></div>
+<span class="font-mono text-xs text-primary-container uppercase tracking-widest font-bold">NEURAL ENGINE TELEMETRY // SCREEN 04</span>
+</div>
+<span class="font-mono text-xs text-on-surface-variant">LATENCY: 0.8ms • ZK ENCRYPTION ACTIVE</span>
+</div>
+<!-- Conversational Interface -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center my-auto py-3">
+<!-- Left: Diagnostic Core -->
+<div class="lg:col-span-5 flex flex-col items-center text-center">
+<div class="relative w-48 h-48 flex items-center justify-center mb-4">
+<div class="absolute inset-0 rounded-full border border-primary-container/30 border-dashed animate-spin" style="animation-duration: 25s;"></div>
+<div class="absolute -inset-3 rounded-full border border-secondary/20 animate-spin" style="animation-duration: 40s; animation-direction: reverse;"></div>
+<div class="w-32 h-32 rounded-full bg-gradient-to-tr from-secondary-container via-primary-container to-on-tertiary-container animate-orb flex items-center justify-center shadow-[0_0_40px_rgba(0,240,255,0.5)]">
+<span class="material-symbols-outlined text-surface-container-lowest text-4xl">psychology</span>
+</div>
+</div>
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-high border border-primary-container/40 mb-2 shadow-[0_0_15px_rgba(0,240,255,0.2)]">
+<span class="w-2 h-2 rounded-full bg-primary-container animate-ping"></span>
+<span class="font-mono text-[11px] text-primary tracking-widest">COGNITIVE ADVISOR 4.0</span>
+</div>
+<h3 class="font-headline-sm text-xl text-primary font-bold mb-1">Autonomous Underwriter</h3>
+<p class="font-body-sm text-on-surface-variant text-xs max-w-xs">
+              Query our autonomous risk matrix for custom loan structures, pre-qualification criteria, or rate optimization advice.
+            </p>
+</div>
+<!-- Right: Interactive Holographic Chat Terminal -->
+<div class="lg:col-span-7 glass-tier-2 rounded-2xl p-5 border border-primary-container/30 flex flex-col h-[380px]">
+<!-- Terminal Header -->
+<div class="flex items-center justify-between pb-2 border-b border-outline-variant/30 mb-2">
+<span class="font-mono text-xs text-primary font-semibold">FIN-AI CHAT TELEMETRY // SESSION #891</span>
+<span class="font-mono text-[10px] text-primary-container">NODE: MUMBAI-CORE-01</span>
+</div>
+<!-- Messages Thread -->
+<div class="flex-1 overflow-y-auto space-y-3 pr-2 text-xs" id="chatMessages">
+<div class="flex items-start gap-2.5">
+<div class="w-7 h-7 rounded-lg bg-surface-container-high border border-primary-container/50 flex items-center justify-center text-primary-container shrink-0">
+<span class="material-symbols-outlined text-sm">smart_toy</span>
+</div>
+<div class="p-3 rounded-2xl rounded-tl-none bg-surface-container-high/90 border border-outline-variant/40 text-on-surface max-w-sm leading-relaxed">
+                  Greetings. I am calibrated to analyze your creditworthiness across 1,400 non-traditional behavioral telemetry nodes. How can I optimize your capital structure today?
+                </div>
+</div>
+</div>
+<!-- Suggested Prompt Chips -->
+<div class="py-2 flex flex-wrap gap-1.5">
+<button class="text-[11px] px-2.5 py-1 rounded-full bg-surface-container-high hover:bg-surface-container text-primary-container border border-primary-container/30 transition-all font-mono" onclick="sendPrompt('What is my personal loan eligibility?')">
+                "Personal loan eligibility?"
+              </button>
+<button class="text-[11px] px-2.5 py-1 rounded-full bg-surface-container-high hover:bg-surface-container text-on-surface border border-outline-variant/40 transition-all font-mono" onclick="sendPrompt('How to reduce my home loan EMI?')">
+                "Reduce home loan EMI?"
+              </button>
+<button class="text-[11px] px-2.5 py-1 rounded-full bg-surface-container-high hover:bg-surface-container text-on-surface border border-outline-variant/40 transition-all font-mono" onclick="sendPrompt('Check Bajaj Insta EMI card limit')">
+                "Check EMI card limit"
+              </button>
+</div>
+<!-- Input Bar -->
+<form class="flex items-center gap-2 pt-2 border-t border-outline-variant/30" id="chatForm">
+<input class="flex-1 bg-surface-container-lowest/80 border border-outline-variant/50 rounded-xl px-3.5 py-2 text-xs text-primary placeholder-outline focus:outline-none focus:border-primary-container transition-all" id="userInput" placeholder="Ask anything regarding loans, interest shifts, or pre-approvals..." type="text"/>
+<button class="px-4 py-2 rounded-xl bg-gradient-to-r from-secondary-container to-primary-container text-surface-container-lowest font-headline-sm text-xs font-bold transition-all flex items-center justify-center" type="submit">
+<span class="material-symbols-outlined text-sm">send</span>
+</button>
+</form>
+</div>
+</div>
+<!-- Footer Strip inside Screen 4 -->
+<div class="flex items-center justify-between border-t border-outline-variant/30 pt-3 shrink-0">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-container text-xs font-mono flex items-center gap-1" onclick="flipPrev()">
+<span class="material-symbols-outlined text-sm">arrow_back</span>
+<span>Prev: EMI Sim</span>
+</button>
+<span class="font-mono text-xs text-on-surface-variant">Screen 04 // 05</span>
+<button class="px-3 py-1.5 rounded-lg bg-primary-container hover:bg-primary-fixed-dim text-surface-container-lowest font-bold text-xs font-mono flex items-center gap-1" onclick="flipNext()">
+<span>Next: Journey &amp; Telemetry</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</section>
+<!-- ==============================================
+           SCREEN 05: SMART FINANCIAL JOURNEY & SCALE TELEMETRY
+           ============================================== -->
+<section class="flip-screen screen-next rounded-3xl hologram-screen-frame glass-tier-1 p-6 lg:p-8 flex flex-col justify-between overflow-y-auto" data-page="4" id="screen-4">
+<div class="page-turn-bevel"></div>
+<div class="screen-flip-shade"></div>
+<!-- Header inside Screen 5 -->
+<div class="flex items-center justify-between border-b border-outline-variant/30 pb-3 shrink-0">
+<div>
+<div class="inline-flex items-center gap-1.5 text-secondary font-mono text-[10px] uppercase tracking-widest">
+<span class="material-symbols-outlined text-xs">route</span>
+<span>Zero-Friction Capital Rail // SCREEN 05</span>
+</div>
+<h2 class="font-display-sm text-2xl text-primary font-bold">Smart Financial Journey &amp; Scale</h2>
+</div>
+<span class="font-mono text-xs text-on-surface-variant hidden sm:block">4-Step Algorithmic Pipeline</span>
+</div>
+<!-- Journey 4-Stage Flip Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 my-2">
+<!-- Step 1 -->
+<div class="glass-tier-2 p-4 rounded-xl border border-outline-variant/40 flex flex-col justify-between h-[180px]">
+<div>
+<div class="w-8 h-8 rounded-lg bg-surface-container-high border border-primary-container/40 flex items-center justify-center text-primary-container font-mono font-bold text-xs mb-2">01</div>
+<span class="font-mono text-[9px] text-primary-container tracking-widest block uppercase">DIGITAL IDENTITY</span>
+<h4 class="font-headline-sm text-sm text-primary font-bold">Biometrics &amp; KYC</h4>
+<p class="text-[11px] text-on-surface-variant mt-1">DigiLocker credential handshake and 3D facial liveness verification.</p>
+</div>
+<span class="font-mono text-[9px] text-on-surface-variant border-t border-outline-variant/20 pt-1">LATENCY: 15 SECONDS</span>
+</div>
+<!-- Step 2 -->
+<div class="glass-tier-2 p-4 rounded-xl border border-outline-variant/40 flex flex-col justify-between h-[180px]">
+<div>
+<div class="w-8 h-8 rounded-lg bg-surface-container-high border border-primary-container/40 flex items-center justify-center text-primary-container font-mono font-bold text-xs mb-2">02</div>
+<span class="font-mono text-[9px] text-primary-container tracking-widest block uppercase">DATA SYNTHESIS</span>
+<h4 class="font-headline-sm text-sm text-primary font-bold">AI Credit Scoring</h4>
+<p class="text-[11px] text-on-surface-variant mt-1">Cross-examination of cashflow telemetry, utility velocity, and stability.</p>
+</div>
+<span class="font-mono text-[9px] text-on-surface-variant border-t border-outline-variant/20 pt-1">LATENCY: 0.8 SECONDS</span>
+</div>
+<!-- Step 3 -->
+<div class="glass-tier-2 p-4 rounded-xl border border-outline-variant/40 flex flex-col justify-between h-[180px]">
+<div>
+<div class="w-8 h-8 rounded-lg bg-surface-container-high border border-primary-container/40 flex items-center justify-center text-primary-container font-mono font-bold text-xs mb-2">03</div>
+<span class="font-mono text-[9px] text-primary-container tracking-widest block uppercase">UNDERWRITING</span>
+<h4 class="font-headline-sm text-sm text-primary font-bold">0.02s Decision Engine</h4>
+<p class="text-[11px] text-on-surface-variant mt-1">Zero human intervention. Instant risk-weighted terms and sanction letter.</p>
+</div>
+<span class="font-mono text-[9px] text-on-surface-variant border-t border-outline-variant/20 pt-1">LATENCY: 0.02 SECONDS</span>
+</div>
+<!-- Step 4 -->
+<div class="glass-tier-2 p-4 rounded-xl border border-on-tertiary-container/40 flex flex-col justify-between h-[180px]">
+<div>
+<div class="w-8 h-8 rounded-lg bg-surface-container-high border border-on-tertiary-container/50 flex items-center justify-center text-on-tertiary-container font-mono font-bold text-xs mb-2">04</div>
+<span class="font-mono text-[9px] text-on-tertiary-container tracking-widest block uppercase">CAPITAL DISPERSAL</span>
+<h4 class="font-headline-sm text-sm text-primary font-bold">Instant Disbursal</h4>
+<p class="text-[11px] text-on-surface-variant mt-1">Direct liquidity dispatched to designated bank via high-frequency UPI rails.</p>
+</div>
+<span class="font-mono text-[9px] text-on-tertiary-container border-t border-outline-variant/20 pt-1">LATENCY: 45 SECONDS</span>
+</div>
+</div>
+<!-- Velocity Stat Metrics Strip -->
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-3 my-2">
+<div class="p-3 rounded-xl bg-surface-container-lowest/70 border border-outline-variant/30 text-center">
+<span class="font-headline-sm text-lg text-primary font-bold font-mono">₹185K Cr+</span>
+<span class="font-mono text-[10px] text-on-surface-variant block">Assets Under Management</span>
+</div>
+<div class="p-3 rounded-xl bg-surface-container-lowest/70 border border-outline-variant/30 text-center">
+<span class="font-headline-sm text-lg text-primary font-bold font-mono">68.5M+</span>
+<span class="font-mono text-[10px] text-on-surface-variant block">Empowered Customers</span>
+</div>
+<div class="p-3 rounded-xl bg-surface-container-lowest/70 border border-outline-variant/30 text-center">
+<span class="font-headline-sm text-lg text-primary-container font-bold font-mono">99.85%</span>
+<span class="font-mono text-[10px] text-on-surface-variant block">Algorithmic Precision</span>
+</div>
+<div class="p-3 rounded-xl bg-surface-container-lowest/70 border border-outline-variant/30 text-center">
+<span class="font-headline-sm text-lg text-on-tertiary-container font-bold font-mono">&lt; 90s</span>
+<span class="font-mono text-[10px] text-on-surface-variant block">Approval to Disbursal</span>
+</div>
+</div>
+<!-- Integrated Compact Enterprise Deck Footer -->
+<div class="flex flex-col sm:flex-row items-center justify-between border-t border-outline-variant/30 pt-3 text-[11px] font-mono text-on-surface-variant shrink-0 gap-2">
+<div class="flex items-center gap-2">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-container text-xs font-mono flex items-center gap-1" onclick="flipPrev()">
+<span class="material-symbols-outlined text-sm">arrow_back</span>
+<span>Prev: AI Advisor</span>
+</button>
+<span>© 2025 Bajaj Finance AI Core Systems.</span>
+</div>
+<div class="flex items-center gap-3">
+<button class="text-primary-container hover:underline" onclick="goToScreen(0)">Return to Screen 01 (Hero)</button>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-container border border-outline-variant/40 text-primary flex items-center gap-1" onclick="goToScreen(0)">
+<span>FIRST SCREEN</span>
+<span class="material-symbols-outlined text-xs">first_page</span>
+</button>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- BOTTOM FLOATING HUD CONTROLLER BAR -->
+<footer class="w-full z-40 bg-surface-container-lowest/90 backdrop-blur-xl border-t border-outline-variant/30 px-6 py-2 flex items-center justify-between shrink-0">
+<div class="flex items-center gap-3 font-mono text-xs text-on-surface-variant">
+<span class="inline-flex items-center gap-1.5 text-primary-container">
+<span class="material-symbols-outlined text-sm">3d_rotation</span>
+<span>SPATIAL 3D FLIP MODE</span>
+</span>
+<span class="hidden md:inline text-outline">•</span>
+<span class="hidden md:inline">Swipe or use <kbd class="px-1.5 py-0.5 rounded bg-surface-container border border-outline-variant text-primary text-[10px]">←</kbd> <kbd class="px-1.5 py-0.5 rounded bg-surface-container border border-outline-variant text-primary text-[10px]">→</kbd> to cycle screens</span>
+</div>
+<!-- Screen Thumb Dots Indicator -->
+<div class="flex items-center gap-2" id="screenDotsContainer">
+<button class="w-3 h-3 rounded-full bg-primary-container shadow-[0_0_8px_#00f0ff] transition-all" onclick="goToScreen(0)" title="Screen 1: Hero"></button>
+<button class="w-2.5 h-2.5 rounded-full bg-surface-container-highest hover:bg-outline transition-all" onclick="goToScreen(1)" title="Screen 2: Products"></button>
+<button class="w-2.5 h-2.5 rounded-full bg-surface-container-highest hover:bg-outline transition-all" onclick="goToScreen(2)" title="Screen 3: EMI Calculator"></button>
+<button class="w-2.5 h-2.5 rounded-full bg-surface-container-highest hover:bg-outline transition-all" onclick="goToScreen(3)" title="Screen 4: AI Advisor"></button>
+<button class="w-2.5 h-2.5 rounded-full bg-surface-container-highest hover:bg-outline transition-all" onclick="goToScreen(4)" title="Screen 5: Journey &amp; Stats"></button>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-2.5 py-1 rounded bg-surface-container hover:bg-surface-container-high border border-outline-variant/40 font-mono text-xs text-on-surface" onclick="flipPrev()">◂ Flip Prev</button>
+<button class="px-2.5 py-1 rounded bg-primary-container hover:bg-primary-fixed-dim font-mono text-xs text-surface-container-lowest font-bold shadow-[0_0_10px_rgba(0,240,255,0.4)]" onclick="flipNext()">Flip Next ▸</button>
+</div>
+</footer>
+<!-- ==============================================
+       INTERACTIVE JAVASCRIPT LOGIC
+       ============================================== -->
+<script>
+    // ----------------------------------------------
+    // 1. 3D SCREEN FLIPPING DECK STATE MACHINE
+    // ----------------------------------------------
+    let currentScreenIndex = 0;
+    const totalScreens = 5;
+    const screens = [
+      document.getElementById('screen-0'),
+      document.getElementById('screen-1'),
+      document.getElementById('screen-2'),
+      document.getElementById('screen-3'),
+      document.getElementById('screen-4')
+    ];
+    const counterBadge = document.getElementById('screenCounterBadge');
+    const prevBtn = document.getElementById('btnPrevScreen');
+    const nextBtn = document.getElementById('btnNextScreen');
+    const tabButtons = document.querySelectorAll('.screen-tab-btn');
+    const dotsContainer = document.getElementById('screenDotsContainer');
+
+    function updateDeckTransforms() {
+      screens.forEach((screen, index) => {
+        if (!screen) return;
+        screen.classList.remove('screen-past', 'screen-active', 'screen-next');
+
+        if (index < currentScreenIndex) {
+          // Screen has flipped away to the left in 3D
+          screen.classList.add('screen-past');
+        } else if (index === currentScreenIndex) {
+          // Currently active facing screen
+          screen.classList.add('screen-active');
+        } else {
+          // Upcoming stacked screen in 3D depth
+          screen.classList.add('screen-next');
+          const depthOffset = index - currentScreenIndex;
+          screen.style.setProperty('--depth-index', depthOffset);
+        }
+      });
+
+      // Update Screen Counter Badge
+      if (counterBadge) {
+        counterBadge.textContent = `SCREEN 0${currentScreenIndex + 1} // 0${totalScreens}`;
+      }
+
+      // Update Nav Tab Buttons
+      tabButtons.forEach((tab, idx) => {
+        if (idx === currentScreenIndex) {
+          tab.className = "screen-tab-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition-all flex items-center gap-1.5 bg-primary-container text-surface-container-lowest font-bold shadow-[0_0_12px_rgba(0,240,255,0.5)]";
+        } else {
+          tab.className = "screen-tab-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition-all flex items-center gap-1.5 text-on-surface-variant hover:text-primary hover:bg-surface-container";
+        }
+      });
+
+      // Update Screen Indicator Dots
+      if (dotsContainer) {
+        const dots = dotsContainer.children;
+        for (let i = 0; i < dots.length; i++) {
+          if (i === currentScreenIndex) {
+            dots[i].className = "w-3 h-3 rounded-full bg-primary-container shadow-[0_0_8px_#00f0ff] transition-all";
+          } else {
+            dots[i].className = "w-2.5 h-2.5 rounded-full bg-surface-container-highest hover:bg-outline transition-all";
+          }
+        }
+      }
+
+      // Update Prev / Next Buttons enabled states
+      if (prevBtn) prevBtn.disabled = currentScreenIndex === 0;
+      if (nextBtn) nextBtn.disabled = currentScreenIndex === totalScreens - 1;
+    }
+
+    window.goToScreen = function(index) {
+      if (index >= 0 && index < totalScreens) {
+        currentScreenIndex = index;
+        updateDeckTransforms();
+      }
+    };
+
+    window.flipNext = function() {
+      if (currentScreenIndex < totalScreens - 1) {
+        currentScreenIndex++;
+        updateDeckTransforms();
+      } else {
+        // Loop back to screen 0 if at the end
+        currentScreenIndex = 0;
+        updateDeckTransforms();
+      }
+    };
+
+    window.flipPrev = function() {
+      if (currentScreenIndex > 0) {
+        currentScreenIndex--;
+        updateDeckTransforms();
+      }
+    };
+
+    // Keyboard Navigation for 3D Flipping
+    window.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+        e.preventDefault();
+        flipNext();
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault();
+        flipPrev();
+      }
+    });
+
+    // Touch Swipe Detection for 3D Flip
+    let touchStartX = 0;
+    let touchEndX = 0;
+    const scene = document.getElementById('deckScene');
+    if (scene) {
+      scene.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+
+      scene.addEventListener('touchend', (e) => {
+        touchEndX = e.changedTouches[0].screenX;
+        handleSwipe();
+      }, { passive: true });
+    }
+
+    function handleSwipe() {
+      const threshold = 60;
+      if (touchEndX < touchStartX - threshold) {
+        flipNext(); // Swiped left -> Next Screen
+      }
+      if (touchEndX > touchStartX + threshold) {
+        flipPrev(); // Swiped right -> Prev Screen
+      }
+    }
+
+    // Auto 3D Tour Mode
+    let tourInterval = null;
+    window.toggleAutoTour = function() {
+      const tourBtn = document.getElementById('tourBtn');
+      const tourIcon = document.getElementById('tourIcon');
+      const tourText = document.getElementById('tourText');
+
+      if (tourInterval) {
+        clearInterval(tourInterval);
+        tourInterval = null;
+        if (tourIcon) tourIcon.textContent = 'play_arrow';
+        if (tourText) tourText.textContent = '3D Tour';
+        if (tourBtn) tourBtn.classList.remove('border-primary-container', 'bg-primary-container/20');
+      } else {
+        flipNext();
+        tourInterval = setInterval(() => {
+          flipNext();
+        }, 5000);
+        if (tourIcon) tourIcon.textContent = 'pause';
+        if (tourText) tourText.textContent = 'Pause Tour';
+        if (tourBtn) tourBtn.classList.add('border-primary-container', 'bg-primary-container/20');
+      }
+    };
+
+    // ----------------------------------------------
+    // 2. PRODUCT CARDS SPEC FLIP
+    // ----------------------------------------------
+    window.toggleCard = function(cardId) {
+      const card = document.getElementById(cardId);
+      if (card) {
+        card.classList.toggle('is-flipped');
+      }
+    };
+
+    let allFlipped = false;
+    window.toggleAllCards = function() {
+      allFlipped = !allFlipped;
+      for (let i = 1; i <= 6; i++) {
+        const card = document.getElementById(`card-inner-${i}`);
+        if (card) {
+          if (allFlipped) card.classList.add('is-flipped');
+          else card.classList.remove('is-flipped');
+        }
+      }
+      const txt = document.getElementById('flipMasterText');
+      if (txt) {
+        txt.textContent = allFlipped ? 'Return Front' : '3D Flip All Specs';
+      }
+    };
+
+    // ----------------------------------------------
+    // 3. EMI CALCULATOR TELEMETRY ENGINE
+    // ----------------------------------------------
+    const loanAmountInput = document.getElementById('loanAmount');
+    const loanTenureInput = document.getElementById('loanTenure');
+    const loanRateInput = document.getElementById('loanRate');
+
+    const amountDisplay = document.getElementById('amountDisplay');
+    const tenureDisplay = document.getElementById('tenureDisplay');
+    const rateDisplay = document.getElementById('rateDisplay');
+
+    const monthlyEMIResult = document.getElementById('monthlyEMIResult');
+    const totalPrincipal = document.getElementById('totalPrincipal');
+    const totalInterest = document.getElementById('totalInterest');
+    const totalPayable = document.getElementById('totalPayable');
+    const donutPrincipal = document.getElementById('donutPrincipal');
+    const donutInterest = document.getElementById('donutInterest');
+    const splitRatio = document.getElementById('splitRatio');
+
+    function calculateEMI() {
+      if (!loanAmountInput || !loanTenureInput || !loanRateInput) return;
+
+      const P = parseFloat(loanAmountInput.value);
+      const N = parseFloat(loanTenureInput.value);
+      const R = parseFloat(loanRateInput.value) / (12 * 100);
+
+      // EMI Formula
+      const emi = (P * R * Math.pow(1 + R, N)) / (Math.pow(1 + R, N) - 1);
+      const totalAmount = emi * N;
+      const totalInt = totalAmount - P;
+
+      // Update Displays
+      if (amountDisplay) amountDisplay.textContent = '₹ ' + P.toLocaleString('en-IN');
+      if (tenureDisplay) tenureDisplay.textContent = N + ' Months';
+      if (rateDisplay) rateDisplay.textContent = parseFloat(loanRateInput.value).toFixed(1) + '% p.a.';
+
+      if (monthlyEMIResult) monthlyEMIResult.textContent = '₹ ' + Math.round(emi).toLocaleString('en-IN');
+      if (totalPrincipal) totalPrincipal.textContent = '₹ ' + P.toLocaleString('en-IN');
+      if (totalInterest) totalInterest.textContent = '₹ ' + Math.round(totalInt).toLocaleString('en-IN');
+      if (totalPayable) totalPayable.textContent = '₹ ' + Math.round(totalAmount).toLocaleString('en-IN');
+
+      // Update SVG Donut (Circumference ~ 238.76)
+      const circumference = 238.76;
+      const principalRatio = P / totalAmount;
+      const interestRatio = totalInt / totalAmount;
+
+      if (donutPrincipal) {
+        const pOffset = circumference * (1 - principalRatio);
+        donutPrincipal.style.strokeDashoffset = pOffset;
+      }
+      if (donutInterest) {
+        const intOffset = circumference * (1 - interestRatio);
+        donutInterest.style.strokeDashoffset = intOffset;
+      }
+      if (splitRatio) {
+        splitRatio.textContent = Math.round(principalRatio * 100) + '% / ' + Math.round(interestRatio * 100) + '%';
+      }
+    }
+
+    [loanAmountInput, loanTenureInput, loanRateInput].forEach(slider => {
+      if (slider) slider.addEventListener('input', calculateEMI);
+    });
+
+    window.setProfile = function(amount, tenure, rate) {
+      if (loanAmountInput) loanAmountInput.value = amount;
+      if (loanTenureInput) loanTenureInput.value = tenure;
+      if (loanRateInput) loanRateInput.value = rate;
+      calculateEMI();
+    };
+
+    window.prefillEMI = function(amount, tenure, rate) {
+      setProfile(amount, tenure, rate);
+      // Flip automatically to Screen 3 (EMI Simulator)
+      goToScreen(2);
+    };
+
+    // ----------------------------------------------
+    // 4. AI CHAT ASSISTANT
+    // ----------------------------------------------
+    const chatForm = document.getElementById('chatForm');
+    const userInput = document.getElementById('userInput');
+    const chatMessages = document.getElementById('chatMessages');
+
+    const cannedResponses = {
+      "What is my personal loan eligibility?": "Based on algorithmic telemetry evaluation, you qualify for an instant pre-approved unsecured capital line up to ₹18,50,000 at 10.49% p.a. with zero physical paperwork.",
+      "How to reduce my home loan EMI?": "You can optimize your home loan tenure from 20 to 25 years or initiate our autonomous Balance Transfer facility to slash your APR from current market rates to a calibrated 8.50% p.a.",
+      "Check Bajaj Insta EMI card limit": "Your Insta EMI Card shows an active digital spending limit of ₹2,00,000 ready for immediate zero-downpayment activation across 150,000+ verified merchants."
+    };
+
+    function addMessage(sender, text) {
+      if (!chatMessages) return;
+      const msgDiv = document.createElement('div');
+      msgDiv.className = 'flex items-start gap-2.5';
+
+      if (sender === 'user') {
+        msgDiv.innerHTML = `
+          <div class="p-3 rounded-2xl rounded-tr-none bg-surface-container-high/60 border border-primary-container/30 text-on-surface ml-auto max-w-sm leading-relaxed">
+            ${text}
+          </div>
+          <div class="w-7 h-7 rounded-lg bg-surface-container-high border border-outline flex items-center justify-center text-primary shrink-0">
+            <span class="material-symbols-outlined text-sm">person</span>
+          </div>
+        `;
+      } else {
+        msgDiv.innerHTML = `
+          <div class="w-7 h-7 rounded-lg bg-surface-container-high border border-primary-container/50 flex items-center justify-center text-primary-container shrink-0">
+            <span class="material-symbols-outlined text-sm">smart_toy</span>
+          </div>
+          <div class="p-3 rounded-2xl rounded-tl-none bg-surface-container-high/90 border border-outline-variant/40 text-on-surface max-w-sm leading-relaxed">
+            ${text}
+          </div>
+        `;
+      }
+      chatMessages.appendChild(msgDiv);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    window.sendPrompt = function(promptText) {
+      addMessage('user', promptText);
+      setTimeout(() => {
+        const reply = cannedResponses[promptText] || "Neural evaluation complete: Query calibrated against Tier-1 capital reserves. Pre-sanctioned parameters are unlocked.";
+        addMessage('ai', reply);
+      }, 400);
+    };
+
+    if (chatForm) {
+      chatForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const text = userInput.value.trim();
+        if (!text) return;
+        addMessage('user', text);
+        userInput.value = '';
+        setTimeout(() => {
+          addMessage('ai', "Diagnostic complete: Underwriting matrix reports optimal qualification path with 99.85% probability score.");
+        }, 500);
+      });
+    }
+
+    // Initialize Deck
+    updateDeckTransforms();
+    calculateEMI();
+  </script>
+</body></html>

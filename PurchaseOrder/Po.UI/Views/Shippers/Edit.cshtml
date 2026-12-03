@@ -1,0 +1,4 @@
+@model Entities.Shipper
+@{ ViewData["Title"] = "Edit shipper"; }
+<h1>Edit shipper</h1><hr /><div class="row"><div class="col-md-6"><form asp-action="Edit" asp-route-id="@Model.ShipperId" method="post"><div asp-validation-summary="ModelOnly" class="text-danger"></div><input type="hidden" asp-for="ShipperId" /><div class="mb-3"><label asp-for="CompanyName" class="form-label"></label><input asp-for="CompanyName" class="form-control" /><span asp-validation-for="CompanyName" class="text-danger"></span></div><div class="mb-3"><label asp-for="Phone" class="form-label"></label><input asp-for="Phone" class="form-control" /><span asp-validation-for="Phone" class="text-danger"></span></div><button type="submit" class="btn btn-primary">Save</button> <a asp-action="Index" class="btn btn-secondary">Back to list</a></form></div></div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

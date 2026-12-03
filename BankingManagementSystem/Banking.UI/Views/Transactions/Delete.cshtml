@@ -1,0 +1,10 @@
+@model Banking.Models.Transaction
+
+@{
+	ViewData["Title"] = "Delete Transaction";
+}
+
+<h2>Delete Transaction</h2>
+<div class="alert alert-warning">Are you sure you want to delete this transaction record?</div>
+<dl class="row"><dt class="col-sm-3">Reference</dt><dd class="col-sm-9">@Model.TransactionReference</dd><dt class="col-sm-3">Account Holder</dt><dd class="col-sm-9">@Model.Account.Customer.FirstName @Model.Account.Customer.LastName</dd><dt class="col-sm-3">Amount</dt><dd class="col-sm-9">@Model.Amount.ToString("C")</dd><dt class="col-sm-3">Date</dt><dd class="col-sm-9">@Model.TransactionDate</dd></dl>
+<form asp-action="Delete" asp-route-id="@Model.TransactionId" method="post" onsubmit="return confirm('Delete this transaction?');"><input type="hidden" asp-for="TransactionId" /><button type="submit" class="btn btn-danger">Delete</button> <a asp-action="Index" class="btn btn-secondary">Cancel</a></form>

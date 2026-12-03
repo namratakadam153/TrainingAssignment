@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #000;
+    }
+  </style>
+</head>
+<body>
+<!-- STITCH_THREEJS_START:ANIMATION_2 class="fixed inset-0 w-full h-full bg-transparent" -->
+<div class="fixed inset-0 w-full h-full bg-transparent" style="display:block;">
+<script src="https://ajax.googleapis.com/ajax/libs/threejs/r125/three.min.js"></script>
+<div id="threejs-container-ANIMATION_2" style="width:100%;height:100%"></div>
+<script>
+(function() {
+  const container = document.getElementById('threejs-container-ANIMATION_2');
+  const devicePixelRatio = window.devicePixelRatio || 1;
+  // Three.js 3D Floating Bajaj Financial Orb & Digital Rings Scene
+const container = document.getElementById('hero-3d-canvas-container') || document.body;
+const width = container.clientWidth || window.innerWidth;
+const height = container.clientHeight || (window.innerHeight * 0.85);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
+camera.position.z = 24;
+
+const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: "high-performance" });
+renderer.setSize(width, height);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+container.appendChild(renderer.domElement);
+
+// Lighting
+const ambientLight = new THREE.AmbientLight(0xffffff, 0.8);
+scene.add(ambientLight);
+
+const pointLightBlue = new THREE.PointLight(0x00d2ff, 4, 50);
+pointLightBlue.position.set(10, 10, 15);
+scene.add(pointLightBlue);
+
+const pointLightRed = new THREE.PointLight(0xe60000, 3.5, 40);
+pointLightRed.position.set(-12, -8, 10);
+scene.add(pointLightRed);
+
+const centerGroup = new THREE.Group();
+scene.add(centerGroup);
+
+// Central Holographic Financial Core
+const coreGeo = new THREE.IcosahedronGeometry(4.2, 3);
+const coreMat = new THREE.MeshPhongMaterial({
+  color: 0x0066ff,
+  emissive: 0x001d4a,
+  specular: 0x00ffff,
+  shininess: 90,
+  wireframe: false,
+  transparent: true,
+  opacity: 0.85
+});
+const coreMesh = new THREE.Mesh(coreGeo, coreMat);
+centerGroup.add(coreMesh);
+
+// Outer Wireframe Lattice Cage
+const cageGeo = new THREE.IcosahedronGeometry(5.2, 1);
+const cageMat = new THREE.MeshBasicMaterial({
+  color: 0x00f0ff,
+  wireframe: true,
+  transparent: true,
+  opacity: 0.45
+});
+const cageMesh = new THREE.Mesh(cageGeo, cageMat);
+centerGroup.add(cageMesh);
+
+// Concentric Quantum Financial Rings (Bajaj Blue and Crimson Red)
+const createRing = (radius, tube, color, opacity) => {
+  const ringGeo = new THREE.TorusGeometry(radius, tube, 16, 100);
+  const ringMat = new THREE.MeshStandardMaterial({
+    color: color,
+    emissive: color,
+    emissiveIntensity: 0.6,
+    roughness: 0.2,
+    metalness: 0.8,
+    transparent: true,
+    opacity: opacity
+  });
+  return new THREE.Mesh(ringGeo, ringMat);
+};
+
+const ring1 = createRing(6.8, 0.12, 0x00d2ff, 0.85);
+ring1.rotation.x = Math.PI / 3;
+centerGroup.add(ring1);
+
+const ring2 = createRing(8.2, 0.09, 0xe60000, 0.8);
+ring2.rotation.y = Math.PI / 4;
+centerGroup.add(ring2);
+
+const ring3 = createRing(9.5, 0.07, 0xffffff, 0.65);
+ring3.rotation.x = -Math.PI / 5;
+ring3.rotation.z = Math.PI / 6;
+centerGroup.add(ring3);
+
+// Orbiting Financial Data Nodes (Digital Coin Satellites)
+const coinGroup = new THREE.Group();
+centerGroup.add(coinGroup);
+
+const coinGeo = new THREE.CylinderGeometry(0.7, 0.7, 0.18, 32);
+const coinMat = new THREE.MeshStandardMaterial({
+  color: 0xffd700,
+  emissive: 0xffaa00,
+  emissiveIntensity: 0.4,
+  metalness: 0.9,
+  roughness: 0.2
+});
+
+const numCoins = 6;
+const coins = [];
+for (let i = 0; i < numCoins; i++) {
+  const angle = (i / numCoins) * Math.PI * 2;
+  const radius = 7.5;
+  const coin = new THREE.Mesh(coinGeo, coinMat);
+  coin.position.set(Math.cos(angle) * radius, (Math.sin(i * 1.5) * 2), Math.sin(angle) * radius);
+  coin.rotation.x = Math.PI / 2;
+  coinGroup.add(coin);
+  coins.push(coin);
+}
+
+// Background Ambient Star / Digital Particle Swarm
+const particleCount = 700;
+const particleGeo = new THREE.BufferGeometry();
+const positions = new Float32Array(particleCount * 3);
+for (let i = 0; i < particleCount * 3; i += 3) {
+  positions[i] = (Math.random() - 0.5) * 70;
+  positions[i + 1] = (Math.random() - 0.5) * 60;
+  positions[i + 2] = (Math.random() - 0.5) * 40 - 5;
+}
+particleGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+const particleMat = new THREE.PointsMaterial({
+  color: 0x00f0ff,
+  size: 0.18,
+  transparent: true,
+  opacity: 0.75
+});
+const particles = new THREE.Points(particleGeo, particleMat);
+scene.add(particles);
+
+// Mouse parallax tracking
+let mouseX = 0;
+let mouseY = 0;
+let targetX = 0;
+let targetY = 0;
+window.addEventListener('mousemove', (e) => {
+  mouseX = (e.clientX - window.innerWidth / 2) * 0.0012;
+  mouseY = (e.clientY - window.innerHeight / 2) * 0.0012;
+});
+
+// Render Loop
+let clock = new THREE.Clock();
+function animate() {
+  requestAnimationFrame(animate);
+  const elapsedTime = clock.getElapsedTime();
+
+  // Smooth mouse interpolation
+  targetX += (mouseX - targetX) * 0.05;
+  targetY += (mouseY - targetY) * 0.05;
+
+  centerGroup.rotation.y = elapsedTime * 0.22 + targetX * 1.5;
+  centerGroup.rotation.x = Math.sin(elapsedTime * 0.3) * 0.15 + targetY * 1.5;
+
+  cageMesh.rotation.y = -elapsedTime * 0.35;
+  cageMesh.rotation.z = elapsedTime * 0.15;
+
+  ring1.rotation.z = elapsedTime * 0.4;
+  ring2.rotation.x = elapsedTime * 0.3;
+  ring3.rotation.y = -elapsedTime * 0.25;
+
+  coinGroup.rotation.y = -elapsedTime * 0.45;
+  coins.forEach((coin, idx) => {
+    coin.rotation.z += 0.02;
+    coin.position.y += Math.sin(elapsedTime * 2 + idx) * 0.015;
+  });
+
+  particles.rotation.y = elapsedTime * 0.03;
+  particles.rotation.x = elapsedTime * 0.01;
+
+  renderer.render(scene, camera);
+}
+animate();
+
+window.addEventListener('resize', () => {
+  const newWidth = container.clientWidth || window.innerWidth;
+  const newHeight = container.clientHeight || (window.innerHeight * 0.85);
+  camera.aspect = newWidth / newHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(newWidth, newHeight);
+});
+
+})();
+</script>
+</div>
+<!-- STITCH_THREEJS_END:ANIMATION_2 -->
+</body>
+</html>

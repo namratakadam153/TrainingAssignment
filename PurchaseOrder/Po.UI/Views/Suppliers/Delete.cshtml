@@ -1,0 +1,3 @@
+@model Entities.Supplier
+@{ ViewData["Title"] = "Delete supplier"; }
+<h1>Delete supplier</h1><div class="alert alert-warning">Confirm deletion of <strong>@Model.CompanyName</strong>. @if (Model.Products.Count > 0) { <span>This supplier has products and cannot be deleted while they exist.</span> }</div><p>Contact: @Model.ContactName</p><form asp-action="Delete" asp-route-id="@Model.SupplierId" method="post"><button type="submit" class="btn btn-danger" disabled="@(Model.Products.Count > 0)">Delete</button> <a asp-action="Index" class="btn btn-secondary">Cancel</a></form>

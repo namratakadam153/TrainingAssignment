@@ -1,0 +1,16 @@
+@model IEnumerable<Banking.Models.LoanPayment>
+
+@{
+	ViewData["Title"] = "Loan Payments";
+}
+
+<h2>Loan Payment List</h2>
+@if (TempData["SuccessMessage"] != null) { <div class="alert alert-success">@TempData["SuccessMessage"]</div> }
+@if (TempData["ErrorMessage"] != null) { <div class="alert alert-danger">@TempData["ErrorMessage"]</div> }
+<p><a asp-action="Create" class="btn btn-primary">Add Loan Payment</a></p>
+<table class="table table-bordered table-striped"><thead><tr><th>Customer / Loan</th><th>Amount</th><th>Payment Date</th><th>Due Date</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+@foreach (var item in Model)
+{
+	<tr><td>@item.Loan.Customer.FirstName @item.Loan.Customer.LastName - @item.Loan.LoanType</td><td>@item.PaymentAmount.ToString("C")</td><td>@item.PaymentDate.ToShortDateString()</td><td>@item.DueDate.ToShortDateString()</td><td>@item.PaymentStatus</td><td><a asp-action="Edit" asp-route-id="@item.LoanPaymentId" class="btn btn-warning btn-sm">Edit</a> <a asp-action="Details" asp-route-id="@item.LoanPaymentId" class="btn btn-info btn-sm">Details</a> <a asp-action="Delete" asp-route-id="@item.LoanPaymentId" class="btn btn-danger btn-sm">Delete</a></td></tr>
+}
+</tbody></table>

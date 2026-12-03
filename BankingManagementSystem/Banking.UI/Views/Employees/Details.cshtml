@@ -1,0 +1,50 @@
+﻿@model Banking.Models.Employee
+
+@{
+    ViewData["Title"] = "Employee Details";
+}
+
+<h2>Employee Details</h2>
+<hr />
+
+<dl class="row">
+    <dt class="col-sm-3">Employee ID</dt>
+    <dd class="col-sm-9">@Model.EmployeeId</dd>
+
+    <dt class="col-sm-3">First Name</dt>
+    <dd class="col-sm-9">@Model.FirstName</dd>
+
+    <dt class="col-sm-3">Last Name</dt>
+    <dd class="col-sm-9">@Model.LastName</dd>
+
+    <dt class="col-sm-3">Email</dt>
+    <dd class="col-sm-9">@Model.Email</dd>
+
+    <dt class="col-sm-3">Phone Number</dt>
+    <dd class="col-sm-9">@Model.PhoneNumber</dd>
+
+    <dt class="col-sm-3">Designation</dt>
+    <dd class="col-sm-9">@Model.Designation</dd>
+
+    <dt class="col-sm-3">Joining Date</dt>
+    <dd class="col-sm-9">@Model.JoiningDate.ToShortDateString()</dd>
+
+    <dt class="col-sm-3">Salary</dt>
+    <dd class="col-sm-9">@Model.Salary</dd>
+
+    <dt class="col-sm-3">Branch</dt>
+    <dd class="col-sm-9">@Model.Branch?.BranchName</dd>
+
+    <dt class="col-sm-3">Status</dt>
+    <dd class="col-sm-9">@(Model.IsActive ? "Active" : "Inactive")</dd>
+</dl>
+
+<a asp-action="Edit"
+   asp-route-id="@Model.EmployeeId"
+   class="btn btn-warning">
+    Edit
+</a>
+
+<a asp-action="Index" class="btn btn-secondary">
+    Back to List
+</a>

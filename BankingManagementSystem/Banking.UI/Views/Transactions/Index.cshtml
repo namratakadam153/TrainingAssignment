@@ -1,0 +1,19 @@
+@model IEnumerable<Banking.Models.Transaction>
+
+@{
+	ViewData["Title"] = "Transactions";
+}
+
+<h2>Transaction List</h2>
+@if (TempData["SuccessMessage"] != null) { <div class="alert alert-success">@TempData["SuccessMessage"]</div> }
+@if (TempData["ErrorMessage"] != null) { <div class="alert alert-danger">@TempData["ErrorMessage"]</div> }
+<p><a asp-action="Create" class="btn btn-primary">Add Transaction</a></p>
+<table class="table table-bordered table-striped">
+	<thead><tr><th>Reference</th><th>Account Holder</th><th>Transaction Type</th><th>Amount</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead>
+	<tbody>
+		@foreach (var item in Model)
+		{
+			<tr><td>@item.TransactionReference</td><td>@item.Account.Customer.FirstName @item.Account.Customer.LastName</td><td>@item.TransactionType</td><td>@item.Amount.ToString("C")</td><td>@item.TransactionDate</td><td>@item.Status</td><td><a asp-action="Edit" asp-route-id="@item.TransactionId" class="btn btn-warning btn-sm">Edit</a> <a asp-action="Details" asp-route-id="@item.TransactionId" class="btn btn-info btn-sm">Details</a> <a asp-action="Delete" asp-route-id="@item.TransactionId" class="btn btn-danger btn-sm">Delete</a></td></tr>
+		}
+	</tbody>
+</table>

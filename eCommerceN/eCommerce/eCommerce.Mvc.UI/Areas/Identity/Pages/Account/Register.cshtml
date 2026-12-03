@@ -1,0 +1,228 @@
+@page
+@model RegisterModel
+
+@{
+    ViewData["Title"] = "Register";
+}
+
+@section Styles {
+    <style>
+        .register-page {
+            min-height: 75vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 45px 15px;
+            background: #f8f6f4;
+        }
+
+        .register-card {
+            width: 100%;
+            max-width: 950px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: #fff;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.09);
+        }
+
+        .register-info {
+            background: #252525;
+            color: white;
+            padding: 55px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+            .register-info span {
+                color: #E65B35;
+                font-weight: 700;
+                letter-spacing: 2px;
+                margin-bottom: 18px;
+            }
+
+            .register-info h2 {
+                font-size: 34px;
+                font-weight: 700;
+                margin-bottom: 18px;
+            }
+
+            .register-info p {
+                color: #dedede;
+                line-height: 1.8;
+            }
+
+        .register-form {
+            padding: 45px 40px;
+        }
+
+            .register-form h2 {
+                color: #252525;
+                font-weight: 700;
+                margin-bottom: 8px;
+            }
+
+            .register-form .subtitle {
+                color: #777;
+                margin-bottom: 25px;
+            }
+
+            .register-form .form-control {
+                min-height: 50px;
+                border-radius: 8px;
+                border: 1px solid #ddd;
+            }
+
+                .register-form .form-control:focus {
+                    border-color: #E65B35;
+                    box-shadow: 0 0 0 0.2rem rgba(230,91,53,0.15);
+                }
+
+        .register-btn {
+            background: #E65B35;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 12px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+            .register-btn:hover {
+                background: #c94727;
+                color: white;
+            }
+
+        .external-register-btn {
+            background: #252525;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 16px;
+        }
+
+            .external-register-btn:hover {
+                background: #E65B35;
+                color: white;
+            }
+
+        @@media (max-width: 767px) {
+            .register-card {
+                grid-template-columns: 1fr;
+            }
+
+            .register-info {
+                padding: 35px 25px;
+            }
+
+            .register-form {
+                padding: 35px 25px;
+            }
+        }
+    </style>
+}
+
+<div class="register-page">
+    <div class="register-card">
+
+        <div class="register-info">
+            <span>SOLESTYLE COLLECTION</span>
+            <h2>Join the SoleStyle Family!</h2>
+            <p>
+                Create your account and discover footwear
+                that matches your personality. Enjoy a stylish
+                and convenient shopping experience with us.
+            </p>
+        </div>
+
+        <div class="register-form">
+
+            <h2>Create Account</h2>
+            <p class="subtitle">Fill in your details to get started.</p>
+
+            <form id="registerForm"
+                  asp-route-returnUrl="@Model.ReturnUrl"
+                  method="post">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3"
+                     role="alert">
+                </div>
+
+                <div class="form-floating mb-3">
+                    <input asp-for="Input.Email"
+                           class="form-control"
+                           autocomplete="username"
+                           aria-required="true"
+                           placeholder="name@example.com" />
+                    <label asp-for="Input.Email">Email Address</label>
+                    <span asp-validation-for="Input.Email"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="form-floating mb-3">
+                    <input asp-for="Input.Password"
+                           class="form-control"
+                           autocomplete="new-password"
+                           aria-required="true"
+                           placeholder="Password" />
+                    <label asp-for="Input.Password">Password</label>
+                    <span asp-validation-for="Input.Password"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="form-floating mb-3">
+                    <input asp-for="Input.ConfirmPassword"
+                           class="form-control"
+                           autocomplete="new-password"
+                           aria-required="true"
+                           placeholder="Confirm Password" />
+                    <label asp-for="Input.ConfirmPassword">
+                        Confirm Password
+                    </label>
+                    <span asp-validation-for="Input.ConfirmPassword"
+                          class="text-danger"></span>
+                </div>
+
+                <button id="registerSubmit"
+                        type="submit"
+                        class="btn register-btn w-100">
+                    Create Account
+                </button>
+
+            </form>
+
+            @if (Model.ExternalLogins?.Count > 0)
+            {
+                <hr class="my-4" />
+
+                <h6 class="mb-3">Or register using</h6>
+
+                <form id="external-account"
+                      asp-page="./ExternalLogin"
+                      asp-route-returnUrl="@Model.ReturnUrl"
+                      method="post">
+
+                    @foreach (var provider in Model.ExternalLogins!)
+                    {
+                        <button type="submit"
+                                class="external-register-btn"
+                                name="provider"
+                                value="@provider.Name"
+                                title="Register using your @provider.DisplayName account">
+                            @provider.DisplayName
+                        </button>
+                    }
+
+                </form>
+            }
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

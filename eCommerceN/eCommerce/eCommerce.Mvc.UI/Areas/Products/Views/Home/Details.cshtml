@@ -1,0 +1,304 @@
+﻿@model Product
+
+@using System.Collections.Generic
+
+@{
+    ViewData["Title"] = "Details - " + Model.ProductName;
+
+    // Dummy shoe images for demonstration
+    string[] shoeImages =
+    {
+        "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1000&q=85",
+        "https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=1000&q=85",
+        "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=1000&q=85",
+        "https://images.unsplash.com/photo-1460353581641-37baddab0fa2?auto=format&fit=crop&w=1000&q=85"
+    };
+
+    decimal[] actualPrices = { 2999, 3499, 2499, 3999, 1999, 4499, 2799, 3299 };
+    decimal[] sellingPrices = { 1799, 2199, 1499, 2799, 1299, 2999, 1899, 2299 };
+
+    int priceIndex = Math.Abs(Model.ProductId) % actualPrices.Length;
+    int imageIndex = Math.Abs(Model.ProductId) % shoeImages.Length;
+
+    decimal actualPrice = actualPrices[priceIndex];
+    decimal sellingPrice = sellingPrices[priceIndex];
+
+    int discount = (int)Math.Round(
+        ((actualPrice - sellingPrice) / actualPrice) * 100
+    );
+
+    var relatedProducts = ViewBag.RelatedProducts as List<Product>;
+}
+
+<!-- BREADCRUMB -->
+<div class="shoe-breadcrumb">
+    <a asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+    <span>/</span>
+    <a asp-area="Products" asp-controller="Home" asp-action="Index">Products</a>
+    <span>/</span>
+    <span>@Model.ProductName</span>
+</div>
+
+<!-- PRODUCT DETAILS -->
+<section class="single-product-section">
+
+    <!-- LEFT SIDE: PRODUCT IMAGE -->
+    <div class="single-product-gallery">
+
+        <div class="main-product-image">
+            <span class="detail-discount-badge">@discount% OFF</span>
+
+            <img id="mainShoeImage"
+                 src="@shoeImages[imageIndex]"
+                 alt="@Model.ProductName" />
+        </div>
+
+        <div class="product-thumbnails">
+
+            @for (int i = 0; i < shoeImages.Length; i++)
+            {
+                <button type="button"
+                        class="thumbnail-button @(i == imageIndex ? "active" : "")"
+                        onclick="changeShoeImage('@shoeImages[i]', this)">
+
+                    <img src="@shoeImages[i]" alt="Shoe image @(i + 1)" />
+
+                </button>
+            }
+
+        </div>
+
+    </div>
+
+    <!-- RIGHT SIDE: PRODUCT INFORMATION -->
+    <div class="single-product-info">
+
+        <span class="detail-category">SOLESTYLE PREMIUM COLLECTION</span>
+
+        <h1>@Model.ProductName</h1>
+
+        <div class="detail-rating">
+            <span class="detail-stars">★★★★★</span>
+            <span>4.5 / 5</span>
+            <span class="rating-separator">|</span>
+            <span class="rating-reviews">Customer favourite</span>
+        </div>
+
+        <p class="detail-description">
+            @Model.Description
+        </p>
+
+        <div class="detail-price-section">
+
+            <span class="detail-selling-price">
+                ₹@sellingPrice.ToString("N0")
+            </span>
+
+            <span class="detail-actual-price">
+                ₹@actualPrice.ToString("N0")
+            </span>
+
+            <span class="detail-save-badge">
+                @discount% OFF
+            </span>
+
+        </div>
+
+        <p class="tax-info">Inclusive of all applicable taxes</p>
+
+        <hr class="detail-divider" />
+
+        <!-- PRODUCT HIGHLIGHTS -->
+        <h3 class="detail-subheading">Product Highlights</h3>
+
+        <div class="product-highlights">
+
+            <div class="highlight-item">
+                <span>👟</span>
+                <div>
+                    <strong>Stylish Design</strong>
+                    <small>Modern everyday look</small>
+                </div>
+            </div>
+
+            <div class="highlight-item">
+                <span>☁️</span>
+                <div>
+                    <strong>Comfortable Fit</strong>
+                    <small>Designed for daily comfort</small>
+                </div>
+            </div>
+
+            <div class="highlight-item">
+                <span>✨</span>
+                <div>
+                    <strong>Premium Look</strong>
+                    <small>Style for every occasion</small>
+                </div>
+            </div>
+
+            <div class="highlight-item">
+                <span>🚚</span>
+                <div>
+                    <strong>Fast Delivery</strong>
+                    <small>Delivered to your doorstep</small>
+                </div>
+            </div>
+
+        </div>
+
+        <hr class="detail-divider" />
+
+        <!-- SIZE OPTIONS: DISPLAY ONLY -->
+        <h3 class="detail-subheading">Available Sizes</h3>
+
+        <div class="shoe-size-options">
+            <button type="button">6</button>
+            <button type="button">7</button>
+            <button type="button" class="selected">8</button>
+            <button type="button">9</button>
+            <button type="button">10</button>
+        </div>
+
+        <!-- ACTION BUTTONS -->
+        <div class="detail-action-buttons">
+
+            <a class="detail-add-cart"
+               asp-area="Carts"
+               asp-controller="Home"
+               asp-action="AddToCart"
+               asp-route-productId="@Model.ProductId">
+                🛒 Add To Cart
+            </a>
+
+            <a class="detail-continue-shopping"
+               asp-area="Products"
+               asp-controller="Home"
+               asp-action="Index">
+                Continue Shopping
+            </a>
+
+        </div>
+
+        <div class="detail-delivery-info">
+            <p>🚚 Free delivery on orders above ₹999</p>
+            <p>↩️ Easy returns and customer support</p>
+            <p>🔒 Secure shopping experience</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PRODUCT DESCRIPTION SECTION -->
+<section class="product-extra-section">
+
+    <div class="extra-heading">
+        <span>MORE ABOUT THE PRODUCT</span>
+        <h2>Designed For Your Every Step</h2>
+    </div>
+
+    <div class="extra-description">
+        <p>
+            Discover your perfect footwear with SoleStyle.
+            This shoe combines modern styling with everyday comfort.
+            Whether you are heading out with friends, going to work
+            or enjoying your daily activities, find a look that matches
+            your personality.
+        </p>
+    </div>
+
+</section>
+
+<!-- RELATED PRODUCTS -->
+<section class="related-products-section">
+
+    <div class="related-heading">
+        <div>
+            <span>YOU MAY ALSO LIKE</span>
+            <h2>Related Products</h2>
+            <p>Explore more styles from our footwear collection.</p>
+        </div>
+
+        <a asp-area="Products"
+           asp-controller="Home"
+           asp-action="Index">
+            View All Products →
+        </a>
+    </div>
+
+    @if (relatedProducts != null && relatedProducts.Count > 0)
+    {
+        <div class="related-product-grid">
+
+            @{
+                int relatedIndex = 0;
+            }
+
+            @foreach (var item in relatedProducts)
+            {
+                int relatedPriceIndex = Math.Abs(item.ProductId) % actualPrices.Length;
+                int relatedImageIndex = (relatedIndex + 1) % shoeImages.Length;
+
+                decimal relatedActualPrice = actualPrices[relatedPriceIndex];
+                decimal relatedSellingPrice = sellingPrices[relatedPriceIndex];
+
+                int relatedDiscount = (int)Math.Round(
+                    ((relatedActualPrice - relatedSellingPrice) / relatedActualPrice) * 100
+                );
+
+                <div class="related-product-card">
+
+                    <div class="related-image">
+                        <span class="related-discount">
+                            @relatedDiscount% OFF
+                        </span>
+
+                        <img src="@shoeImages[relatedImageIndex]"
+                             alt="@item.ProductName" />
+                    </div>
+
+                    <div class="related-product-info">
+
+                        <div class="related-stars">★★★★★ <small>4.5/5</small></div>
+
+                        <h3>@item.ProductName</h3>
+
+                        <p>@item.Description</p>
+
+                        <div class="related-price">
+                            <strong>₹@relatedSellingPrice.ToString("N0")</strong>
+                            <del>₹@relatedActualPrice.ToString("N0")</del>
+                        </div>
+
+                        <a asp-area="Products"
+                           asp-controller="Home"
+                           asp-action="Details"
+                           asp-route-id="@item.ProductId">
+                            View Details →
+                        </a>
+
+                    </div>
+
+                </div>
+
+                relatedIndex++;
+            }
+
+        </div>
+    }
+    else
+    {
+        <p class="related-empty">
+            No related products available right now.
+        </p>
+    }
+
+</section>
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/details.css"
+          asp-append-version="true" />
+}
+

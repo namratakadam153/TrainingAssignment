@@ -1,0 +1,5 @@
+@model Entities.Customer
+@{ ViewData["Title"] = "Delete customer"; }
+<h1>Delete customer</h1><div class="alert alert-warning">Confirm deletion of <strong>@Model.FirstName @Model.LastName</strong>. @if (Model.Orders.Count > 0) { <span>This customer has orders and cannot be deleted while they exist.</span> }</div>
+<dl class="row"><dt class="col-sm-2">Email</dt><dd class="col-sm-10">@Model.Email</dd><dt class="col-sm-2">Phone</dt><dd class="col-sm-10">@Model.Phone</dd></dl>
+<form asp-action="Delete" asp-route-id="@Model.CustomerId" method="post"><button type="submit" class="btn btn-danger" disabled="@(Model.Orders.Count > 0)">Delete</button> <a asp-action="Index" class="btn btn-secondary">Cancel</a></form>

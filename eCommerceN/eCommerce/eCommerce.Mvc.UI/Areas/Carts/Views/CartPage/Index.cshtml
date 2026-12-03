@@ -1,0 +1,215 @@
+﻿@model eCommerce.Mvc.UI.Models.CartPageVm
+
+@{
+    ViewData["Title"] = "My Shopping Cart";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/cart.css" asp-append-version="true" />
+}
+
+<div class="cart-page">
+
+    <div class="cart-heading">
+        <span class="cart-tag">SOLESTYLE COLLECTION</span>
+        <h1>My Shopping Cart</h1>
+        <p>Review your favourite pairs before checkout.</p>
+    </div>
+
+    @if (Model.Items == null || !Model.Items.Any())
+    {
+        <div class="empty-cart">
+            <div class="empty-cart-icon">🛒</div>
+            <h2>No items in your cart</h2>
+            <p>Your favourite shoes are waiting for you.</p>
+
+            <a asp-area="" asp-controller="Products"
+               asp-action="Index" class="shop-btn">
+                Continue Shopping
+            </a>
+        </div>
+    }
+    else
+    {
+        <div class="cart-layout">
+
+            <div class="cart-products">
+
+                @foreach (var item in Model.Items)
+                {
+                    <div class="cart-product-card">
+
+                        <div class="cart-product-image">
+                            @if (!string.IsNullOrEmpty(item.Picture))
+                            {
+                                <img src="@Url.Content(item.Picture)"
+                                     alt="@item.ProductName" />
+                            }
+                            else
+                            {
+                                <div class="image-placeholder">👟</div>
+                            }
+                        </div>
+
+                        <div class="cart-product-info">
+
+                            <span class="category-name">
+                                @item.CategoryName
+                            </span>
+
+                            <h3>@item.ProductName</h3>
+
+                            <p>Size: @item.Size</p>
+
+                            <div class="price-details">
+                                @if (item.Discount > 0)
+                                {
+                                    <span class="old-price">
+                                        ₹@item.UnitPrice.ToString("N2")
+                                    </span>
+                                }
+
+                                <span class="current-price">
+                                    ₹@item.SellingPrice.ToString("N2")
+                                </span>
+                            </div>
+
+                            <div class="quantity-control">
+
+                                <form asp-area="Carts"
+                                      asp-controller="CartPage"
+                                      asp-action="UpdateQuantity"
+                                      method="post">
+
+                                    <input type="hidden"
+                                           name="cartItemId"
+                                           value="@item.CartItemId" />
+
+                                    <input type="hidden"
+                                           name="quantity"
+                                           value="@(item.Quantity - 1)" />
+
+                                    <button type="submit"
+                                            class="quantity-btn"
+                                            disabled="@(item.Quantity <= 1)">
+                                        −
+                                    </button>
+                                </form>
+
+                                <span class="quantity-value">
+                                    @item.Quantity
+                                </span>
+
+                                <form asp-area="Carts"
+                                      asp-controller="CartPage"
+                                      asp-action="UpdateQuantity"
+                                      method="post">
+
+                                    <input type="hidden"
+                                           name="cartItemId"
+                                           value="@item.CartItemId" />
+
+                                    <input type="hidden"
+                                           name="quantity"
+                                           value="@(item.Quantity + 1)" />
+
+                                    <button type="submit"
+                                            class="quantity-btn"
+                                            disabled="@(item.Quantity >= 2)">
+                                        +
+                                    </button>
+                                </form>
+
+                            </div>
+
+                        </div>
+
+                        <div class="cart-product-right">
+
+                            <strong>
+                                ₹@item.LineTotal.ToString("N2")
+                            </strong>
+
+                            <form asp-area="Carts"
+                                  asp-controller="CartPage"
+                                  asp-action="RemoveItem"
+                                  method="post"
+                                  onsubmit="return confirm('Remove this product from your cart?');">
+
+                                <input type="hidden"
+                                       name="cartItemId"
+                                       value="@item.CartItemId" />
+
+                                <button type="submit" class="delete-btn">
+                                    🗑 Remove
+                                </button>
+                            </form>
+
+                        </div>
+
+                    </div>
+                }
+
+                <div class="cart-actions">
+                    <a asp-area="" asp-controller="Products"
+                       asp-action="Index" class="continue-btn">
+                        ← Continue Shopping
+                    </a>
+
+                    <form asp-area="Carts"
+                          asp-controller="CartPage"
+                          asp-action="EmptyCart"
+                          method="post"
+                          onsubmit="return confirm('Are you sure you want to empty your cart?');">
+
+                        <button type="submit" class="empty-btn">
+                            Empty My Cart
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+
+            <div class="order-summary">
+
+                <h2>Order Summary</h2>
+
+                <div class="summary-row">
+                    <span>Total Items</span>
+                    <span>@Model.TotalItems</span>
+                </div>
+
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span>₹@Model.SubTotal.ToString("N2")</span>
+                </div>
+
+                <div class="summary-row">
+                    <span>Delivery</span>
+                    <span class="free-delivery">FREE</span>
+                </div>
+
+                <hr />
+
+                <div class="summary-total">
+                    <span>Total Amount</span>
+                    <strong>₹@Model.SubTotal.ToString("N2")</strong>
+                </div>
+
+                <a asp-area="Carts"
+                   asp-controller="CartPage"
+                   asp-action="Checkout"
+                   class="checkout-btn">
+                    Proceed to Checkout →
+                </a>
+
+                <p class="secure-message">
+                    🔒 Secure Shopping Experience
+                </p>
+
+            </div>
+
+        </div>
+    }
+
+</div>

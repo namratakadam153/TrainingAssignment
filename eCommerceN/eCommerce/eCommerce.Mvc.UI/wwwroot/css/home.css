@@ -1,0 +1,574 @@
+﻿
+/* GENERAL */
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #202124;
+}
+
+.shoe-hero,
+.shoe-benefits,
+.shoe-section,
+.shoe-sale-banner,
+.shoe-why-section,
+.shoe-newsletter {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.shoe-section {
+    padding: 75px 7%;
+}
+
+.shoe-tag,
+.shoe-section-tag {
+    color: #e65b35;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+/* HERO */
+.shoe-hero {
+    min-height: 570px;
+    padding: 65px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 45px;
+    background: linear-gradient(120deg, #fff5ef, #fce4d9);
+    overflow: hidden;
+}
+
+.shoe-hero-content {
+    flex: 1;
+    max-width: 550px;
+}
+
+    .shoe-hero-content h1 {
+        font-size: clamp(42px, 5vw, 68px);
+        line-height: 1.12;
+        margin: 20px 0;
+        font-weight: 800;
+        color: #202124;
+    }
+
+        .shoe-hero-content h1 span {
+            color: #e65b35;
+        }
+
+    .shoe-hero-content p {
+        color: #686868;
+        font-size: 17px;
+        line-height: 1.8;
+        max-width: 480px;
+    }
+
+.shoe-hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.shoe-btn,
+.shoe-outline-btn {
+    display: inline-block;
+    padding: 14px 25px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.shoe-btn {
+    background: #e65b35;
+    color: white;
+    border: 2px solid #e65b35;
+}
+
+    .shoe-btn:hover {
+        background: #c94321;
+        border-color: #c94321;
+        color: white;
+        transform: translateY(-3px);
+    }
+
+.shoe-outline-btn {
+    color: #222;
+    border: 2px solid #222;
+}
+
+    .shoe-outline-btn:hover {
+        background: #222;
+        color: white;
+    }
+
+.shoe-trust {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 35px;
+}
+
+    .shoe-trust span {
+        color: #f5a623;
+        letter-spacing: 2px;
+    }
+
+    .shoe-trust small {
+        color: #686868;
+    }
+
+.shoe-hero-image {
+    flex: 1;
+    max-width: 530px;
+    position: relative;
+}
+
+    .shoe-hero-image img {
+        width: 100%;
+        height: 420px;
+        object-fit: cover;
+        border-radius: 20px;
+        box-shadow: 0 20px 45px rgba(0,0,0,0.15);
+    }
+
+.shoe-floating-card {
+    position: absolute;
+    left: -30px;
+    bottom: 25px;
+    background: white;
+    padding: 18px 22px;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.13);
+}
+
+    .shoe-floating-card span {
+        color: #e65b35;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    .shoe-floating-card h3 {
+        margin: 8px 0 0;
+        font-size: 17px;
+    }
+
+/* BENEFITS */
+.shoe-benefits {
+    padding: 30px 7%;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    background: white;
+    border-bottom: 1px solid #eee;
+}
+
+.shoe-benefit {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+    .shoe-benefit > span {
+        font-size: 30px;
+    }
+
+    .shoe-benefit h4 {
+        margin: 0 0 5px;
+        font-size: 15px;
+    }
+
+    .shoe-benefit p {
+        margin: 0;
+        color: #777;
+        font-size: 13px;
+    }
+
+/* SECTION HEADINGS */
+.shoe-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+    .shoe-section-heading h2,
+    .shoe-centered-heading h2 {
+        font-size: 36px;
+        margin: 10px 0;
+        font-weight: 800;
+    }
+
+    .shoe-section-heading p,
+    .shoe-centered-heading p {
+        color: #777;
+        margin: 0;
+    }
+
+.shoe-view-link {
+    color: #e65b35;
+    text-decoration: none;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+    .shoe-view-link:hover {
+        color: #bd3e1e;
+    }
+
+/* CATEGORY CARDS */
+.shoe-category-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.shoe-category-card {
+    height: 330px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 14px;
+    display: block;
+    text-decoration: none;
+    background: #eee;
+}
+
+    .shoe-category-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s;
+    }
+
+    .shoe-category-card:hover img {
+        transform: scale(1.1);
+    }
+
+.shoe-category-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+    padding: 25px;
+    color: white;
+    background: linear-gradient(transparent 35%, rgba(0,0,0,0.8));
+}
+
+    .shoe-category-overlay h3 {
+        font-size: 23px;
+        margin: 0 0 8px;
+    }
+
+    .shoe-category-overlay span {
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+/* SALE BANNER */
+.shoe-sale-banner {
+    min-height: 330px;
+    padding: 55px 8%;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(90deg, rgba(20,20,20,0.88), rgba(20,20,20,0.25)), url('https://images.unsplash.com/photo-1552346154-21d32810aba3?w=1600') center/cover;
+    color: white;
+}
+
+.shoe-sale-content span {
+    color: #ffb49e;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.shoe-sale-content h2 {
+    font-size: clamp(32px, 4vw, 48px);
+    margin: 12px 0;
+}
+
+.shoe-sale-content h3 {
+    color: #ff9879;
+    font-size: 30px;
+    margin: 0 0 12px;
+}
+
+.shoe-sale-content p {
+    margin-bottom: 25px;
+}
+
+/* WHY CHOOSE US */
+.shoe-why-section {
+    padding: 75px 7%;
+    background: #fff7f3;
+}
+
+.shoe-centered-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.shoe-why-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.shoe-why-card {
+    background: white;
+    padding: 30px 20px;
+    text-align: center;
+    border-radius: 13px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+    transition: 0.3s;
+}
+
+    .shoe-why-card:hover {
+        transform: translateY(-7px);
+        box-shadow: 0 12px 25px rgba(0,0,0,0.09);
+    }
+
+    .shoe-why-card span {
+        font-size: 36px;
+    }
+
+    .shoe-why-card h3 {
+        font-size: 18px;
+        margin: 15px 0 10px;
+    }
+
+    .shoe-why-card p {
+        color: #777;
+        font-size: 14px;
+        line-height: 1.6;
+        margin: 0;
+    }
+
+/* REVIEWS */
+.shoe-reviews {
+    background: white;
+}
+
+.shoe-review-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.shoe-review-card {
+    padding: 28px;
+    border: 1px solid #eee;
+    border-radius: 13px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+}
+
+.shoe-stars {
+    color: #f5a623;
+    letter-spacing: 3px;
+    font-size: 19px;
+}
+
+.shoe-review-card p {
+    color: #666;
+    line-height: 1.7;
+    min-height: 75px;
+}
+
+.shoe-review-card h4 {
+    margin: 15px 0 4px;
+}
+
+.shoe-review-card small {
+    color: #888;
+}
+
+/* NEWSLETTER */
+.shoe-newsletter {
+    padding: 55px 8%;
+    background: #202124;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+}
+
+    .shoe-newsletter h2 {
+        font-size: 32px;
+        margin: 10px 0;
+    }
+
+    .shoe-newsletter p {
+        color: #ccc;
+        margin: 0;
+    }
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 1000px) {
+    .shoe-hero {
+        padding: 55px 5%;
+    }
+
+    .shoe-category-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .shoe-benefits,
+    .shoe-why-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+    .shoe-hero {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 45px 6%;
+    }
+
+    .shoe-hero-image {
+        max-width: 100%;
+    }
+
+        .shoe-hero-image img {
+            height: 300px;
+        }
+
+    .shoe-floating-card {
+        left: 10px;
+    }
+
+    .shoe-benefits {
+        grid-template-columns: 1fr 1fr;
+        padding: 25px 6%;
+    }
+
+    .shoe-section {
+        padding: 50px 6%;
+    }
+
+    .shoe-section-heading {
+        align-items: start;
+        flex-direction: column;
+    }
+
+        .shoe-section-heading h2,
+        .shoe-centered-heading h2 {
+            font-size: 29px;
+        }
+
+    .shoe-category-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .shoe-category-card {
+        height: 230px;
+    }
+
+    .shoe-category-overlay {
+        padding: 14px;
+    }
+
+        .shoe-category-overlay h3 {
+            font-size: 17px;
+        }
+
+    .shoe-why-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .shoe-review-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .shoe-newsletter {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 45px 6%;
+    }
+}
+
+@media (max-width: 420px) {
+    .shoe-benefits,
+    .shoe-category-grid,
+    .shoe-why-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .shoe-category-card {
+        height: 280px;
+    }
+
+    .shoe-hero-content h1 {
+        font-size: 40px;
+    }
+}
+
+.shoe-hero {
+    position: relative;
+    background: radial-gradient(circle at 85% 15%, #fff 0, transparent 30%),
+                linear-gradient(125deg, #f8f4f0, #f2e8e1);
+}
+
+.shoe-hero-image img {
+    object-fit: contain;
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.62);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 28px;
+    box-shadow: 0 24px 60px rgba(57, 41, 32, 0.12);
+}
+
+.shoe-floating-card,
+.shoe-benefit,
+.shoe-review-card,
+.shoe-why-card {
+    border: 1px solid rgba(37, 35, 33, 0.06);
+    box-shadow: 0 12px 35px rgba(37, 35, 33, 0.06);
+}
+
+.shoe-floating-card {
+    border-radius: 16px;
+}
+
+.shoe-benefit {
+    padding: 17px;
+    border-radius: 14px;
+    background: #fff;
+}
+
+.shoe-category-card {
+    border-radius: 20px;
+    box-shadow: 0 12px 28px rgba(37, 35, 33, 0.09);
+}
+
+.shoe-why-section {
+    background: #f8f6f3;
+}
+
+.shoe-why-card,
+.shoe-review-card {
+    border-radius: 18px;
+}
+
+.shoe-sale-banner {
+    background-position: center;
+    border-radius: 22px;
+    margin: 0 4%;
+}
+
+.shoe-newsletter {
+    background: #252321;
+}
+
+@media (max-width: 700px) {
+    .shoe-sale-banner {
+        margin: 0 4%;
+        border-radius: 18px;
+        background-position: 62% center;
+    }
+}

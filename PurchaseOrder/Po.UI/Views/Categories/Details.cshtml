@@ -1,0 +1,35 @@
+@model Entities.Category
+
+@{
+	ViewData["Title"] = "Category details";
+}
+
+<h1>Category details</h1>
+<div class="card mb-3">
+	<div class="card-body">
+		<dl class="row mb-0">
+			<dt class="col-sm-3">@Html.DisplayNameFor(model => model.CategoryName)</dt>
+			<dd class="col-sm-9">@Model.CategoryName</dd>
+			<dt class="col-sm-3">@Html.DisplayNameFor(model => model.Description)</dt>
+			<dd class="col-sm-9">@Model.Description</dd>
+		</dl>
+	</div>
+</div>
+
+<h2>Products</h2>
+@if (Model.Products.Count == 0)
+{
+	<p>No products belong to this category.</p>
+}
+else
+{
+	<ul class="list-group mb-3">
+	@foreach (var product in Model.Products)
+	{
+		<li class="list-group-item">@product.ProductName</li>
+	}
+	</ul>
+}
+
+<a asp-action="Edit" asp-route-id="@Model.CategoryId" class="btn btn-primary">Edit</a>
+<a asp-action="Index" class="btn btn-secondary">Back to list</a>

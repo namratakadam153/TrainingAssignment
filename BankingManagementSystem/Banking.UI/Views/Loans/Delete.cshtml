@@ -1,0 +1,11 @@
+@model Banking.Models.Loan
+
+@{
+	ViewData["Title"] = "Delete Loan";
+	var hasPayments = Model.LoanPayments.Count > 0;
+}
+
+<h2>Delete Loan</h2>
+<div class="alert alert-warning">@(hasPayments ? "This loan has payment history and cannot be deleted. Update its status instead." : "Are you sure you want to delete this loan?")</div>
+<dl class="row"><dt class="col-sm-3">Customer</dt><dd class="col-sm-9">@Model.Customer.FirstName @Model.Customer.LastName</dd><dt class="col-sm-3">Loan Type</dt><dd class="col-sm-9">@Model.LoanType</dd><dt class="col-sm-3">Amount</dt><dd class="col-sm-9">@Model.LoanAmount.ToString("C")</dd><dt class="col-sm-3">Payments</dt><dd class="col-sm-9">@Model.LoanPayments.Count</dd></dl>
+<form asp-action="Delete" asp-route-id="@Model.LoanId" method="post" onsubmit="return confirm('Delete this loan?');"><input type="hidden" asp-for="LoanId" /><button type="submit" class="btn btn-danger" disabled="@hasPayments">Delete</button> <a asp-action="Index" class="btn btn-secondary">Cancel</a></form>

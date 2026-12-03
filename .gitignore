@@ -1,0 +1,30 @@
+
+# Ignore all bin folders
+**/bin/
+
+# Ignore all obj folders
+**/obj/
+
+# Ignore Visual Studio temporary files
+.vs/
+*.user
+*.suo
+
+# Ignore build outputs
+[Bb]uild/
+[Dd]ebug/
+[Rr]elease/
+
+# Ignore temporary files
+*.tmp
+*.log
+
+# Ignore OS files
+.DS_Store
+Thumbs.db
+# Ignore ZIP files
+*.zip
+
+# Ignore build folders
+**/bin/
+**/obj/

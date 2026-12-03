@@ -1,0 +1,11 @@
+@model Banking.Models.DebitCard
+
+@{
+	ViewData["Title"] = "Deactivate Debit Card";
+	var maskedNumber = Model.CardNumber.Length > 4 ? new string('*', Model.CardNumber.Length - 4) + Model.CardNumber[^4..] : "****";
+}
+
+<h2>Deactivate Debit Card</h2>
+<div class="alert alert-warning">This will deactivate the debit card without removing the card record. Confirm to continue.</div>
+<dl class="row"><dt class="col-sm-3">Card Number</dt><dd class="col-sm-9">@maskedNumber</dd><dt class="col-sm-3">Card Holder</dt><dd class="col-sm-9">@Model.CardHolderName</dd><dt class="col-sm-3">Account Holder</dt><dd class="col-sm-9">@Model.Account.Customer.FirstName @Model.Account.Customer.LastName</dd><dt class="col-sm-3">Status</dt><dd class="col-sm-9">@(Model.IsActive ? Model.CardStatus : "Inactive")</dd></dl>
+<form asp-action="Delete" asp-route-id="@Model.DebitCardId" method="post" onsubmit="return confirm('Deactivate this card?');"><input type="hidden" asp-for="DebitCardId" /><button type="submit" class="btn btn-danger" disabled="@(!Model.IsActive)">Deactivate</button> <a asp-action="Index" class="btn btn-secondary">Cancel</a></form>

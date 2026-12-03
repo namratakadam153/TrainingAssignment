@@ -1,0 +1,50 @@
+﻿@model Banking.Models.Branch
+
+@{
+    ViewData["Title"] = "Branch Details";
+}
+
+<h2>Branch Details</h2>
+
+<hr />
+
+<dl class="row">
+
+    <dt class="col-sm-3">Branch ID</dt>
+    <dd class="col-sm-9">@Model.BranchId</dd>
+
+    <dt class="col-sm-3">Branch Name</dt>
+    <dd class="col-sm-9">@Model.BranchName</dd>
+
+    <dt class="col-sm-3">IFSC Code</dt>
+    <dd class="col-sm-9">@Model.IFSCCode</dd>
+
+    <dt class="col-sm-3">Branch Address</dt>
+    <dd class="col-sm-9">@Model.BranchAddress</dd>
+
+    <dt class="col-sm-3">City</dt>
+    <dd class="col-sm-9">@Model.City</dd>
+
+    <dt class="col-sm-3">State</dt>
+    <dd class="col-sm-9">@Model.State</dd>
+
+    <dt class="col-sm-3">Contact Number</dt>
+    <dd class="col-sm-9">@Model.ContactNumber</dd>
+
+    <dt class="col-sm-3">Created Date</dt>
+    <dd class="col-sm-9">@Model.CreatedDate.ToString("dd-MM-yyyy")</dd>
+
+    <dt class="col-sm-3">Status</dt>
+    <dd class="col-sm-9">@(Model.IsActive ? "Active" : "Inactive")</dd>
+
+</dl>
+
+<a asp-action="Edit"
+   asp-route-id="@Model.BranchId"
+   class="btn btn-warning">
+    Edit
+</a>
+
+<a asp-action="Index" class="btn btn-secondary">
+    Back to List
+</a>

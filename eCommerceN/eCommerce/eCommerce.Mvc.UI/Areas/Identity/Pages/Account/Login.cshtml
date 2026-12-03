@@ -1,0 +1,258 @@
+@page
+@model LoginModel
+
+@{
+    ViewData["Title"] = "Log in";
+}
+
+@section Styles {
+    <style>
+        .login-page {
+            min-height: 75vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 45px 15px;
+            background: #f8f6f4;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 950px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: #fff;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.09);
+        }
+
+        .login-info {
+            background: #252525;
+            color: white;
+            padding: 55px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+            .login-info h2 {
+                font-size: 34px;
+                font-weight: 700;
+                margin-bottom: 18px;
+            }
+
+            .login-info p {
+                color: #dedede;
+                line-height: 1.8;
+            }
+
+            .login-info span {
+                color: #E65B35;
+                font-weight: 700;
+                letter-spacing: 2px;
+                margin-bottom: 18px;
+            }
+
+        .login-form {
+            padding: 45px 40px;
+        }
+
+            .login-form h2 {
+                color: #252525;
+                font-weight: 700;
+                margin-bottom: 8px;
+            }
+
+            .login-form .subtitle {
+                color: #777;
+                margin-bottom: 25px;
+            }
+
+            .login-form .form-control {
+                min-height: 50px;
+                border-radius: 8px;
+                border: 1px solid #ddd;
+            }
+
+                .login-form .form-control:focus {
+                    border-color: #E65B35;
+                    box-shadow: 0 0 0 0.2rem rgba(230,91,53,0.15);
+                }
+
+        .login-btn {
+            background: #E65B35;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 12px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+            .login-btn:hover {
+                background: #c94727;
+                color: white;
+            }
+
+        .login-links a {
+            color: #E65B35;
+            text-decoration: none;
+        }
+
+            .login-links a:hover {
+                text-decoration: underline;
+            }
+
+        .login-divider {
+            border-top: 1px solid #eee;
+            margin: 22px 0;
+        }
+
+        .external-login-btn {
+            background: #252525;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 16px;
+        }
+
+            .external-login-btn:hover {
+                background: #E65B35;
+                color: white;
+            }
+
+        @@media (max-width: 767px) {
+            .login-card {
+                grid-template-columns: 1fr;
+            }
+
+            .login-info {
+                padding: 35px 25px;
+            }
+
+            .login-form {
+                padding: 35px 25px;
+            }
+        }
+    </style>
+}
+
+<div class="login-page">
+    <div class="login-card">
+
+        <div class="login-info">
+            <span>SOLESTYLE COLLECTION</span>
+            <h2>Welcome Back!</h2>
+            <p>
+                Step into style with SoleStyle. Log in to explore
+                our latest footwear collection and manage your orders.
+            </p>
+        </div>
+
+        <div class="login-form">
+            <h2>Login to Your Account</h2>
+            <p class="subtitle">Enter your details to continue.</p>
+
+            <form id="account" method="post">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3"
+                     role="alert">
+                </div>
+
+                <div class="form-floating mb-3">
+                    <input asp-for="Input.Email"
+                           class="form-control"
+                           autocomplete="username"
+                           aria-required="true"
+                           placeholder="name@example.com" />
+                    <label asp-for="Input.Email">Email Address</label>
+                    <span asp-validation-for="Input.Email"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="form-floating mb-3">
+                    <input asp-for="Input.Password"
+                           class="form-control"
+                           autocomplete="current-password"
+                           aria-required="true"
+                           placeholder="Password" />
+                    <label asp-for="Input.Password">Password</label>
+                    <span asp-validation-for="Input.Password"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="form-check mb-3">
+                    <input class="form-check-input"
+                           asp-for="Input.RememberMe" />
+                    <label asp-for="Input.RememberMe"
+                           class="form-check-label">
+                        Remember me
+                    </label>
+                </div>
+
+                <button id="login-submit"
+                        type="submit"
+                        class="btn login-btn w-100">
+                    Login
+                </button>
+
+                <div class="login-links mt-4">
+                    <p>
+                        <a id="forgot-password"
+                           asp-page="./ForgotPassword">
+                            Forgot your password?
+                        </a>
+                    </p>
+
+                    <p>
+                        New to SoleStyle?
+                        <a asp-page="./Register"
+                           asp-route-returnUrl="@Model.ReturnUrl">
+                            Create an account
+                        </a>
+                    </p>
+
+                    <p>
+                        <a id="resend-confirmation"
+                           asp-page="./ResendEmailConfirmation">
+                            Resend email confirmation
+                        </a>
+                    </p>
+                </div>
+
+            </form>
+
+            @if (Model.ExternalLogins?.Count > 0)
+            {
+                <hr class="login-divider" />
+
+                <h6 class="mb-3">Or login using</h6>
+
+                <form id="external-account"
+                      asp-page="./ExternalLogin"
+                      asp-route-returnUrl="@Model.ReturnUrl"
+                      method="post">
+
+                    @foreach (var provider in Model.ExternalLogins!)
+                    {
+                        <button type="submit"
+                                class="external-login-btn"
+                                name="provider"
+                                value="@provider.Name"
+                                title="Log in using your @provider.DisplayName account">
+                            @provider.DisplayName
+                        </button>
+                    }
+
+                </form>
+            }
+        </div>
+
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

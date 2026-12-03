@@ -1,0 +1,228 @@
+﻿
+@{
+    ViewData["Title"] = "Home";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- HERO SECTION -->
+<section class="shoe-hero">
+    <div class="shoe-hero-content">
+        <span class="shoe-tag">STEP INTO SOMETHING AMAZING</span>
+        <h1>Find Your Perfect <span>Pair.</span></h1>
+        <p>
+            Discover stylish sneakers, comfortable everyday shoes
+            and premium footwear for every occasion.
+        </p>
+
+        <div class="shoe-hero-buttons">
+            <a asp-controller="Products" asp-action="Index" class="shoe-btn">
+                Shop Now →
+            </a>
+            <a asp-controller="Categories" asp-action="Index" class="shoe-outline-btn">
+                Explore Categories
+            </a>
+        </div>
+
+        <div class="shoe-trust">
+            <span>⭐⭐⭐⭐⭐</span>
+            <small>Loved by thousands of happy customers</small>
+        </div>
+    </div>
+
+    <div class="shoe-hero-image">
+        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=1000"
+             alt="Stylish red sports sneaker" />
+        <div class="shoe-floating-card">
+            <span>🔥 Trending Now</span>
+            <h3>Walk With Confidence</h3>
+        </div>
+    </div>
+</section>
+
+<!-- DISPLAY SESSION ID -->
+<h1 class="display-4">Welcome - @Context.Session.Id</h1>
+
+<!-- BENEFITS -->
+<section class="shoe-benefits">
+    <div class="shoe-benefit">
+        <span>🚚</span>
+        <div>
+            <h4>Free Delivery</h4>
+            <p>On orders above ₹999</p>
+        </div>
+    </div>
+
+    <div class="shoe-benefit">
+        <span>↩️</span>
+        <div>
+            <h4>Easy Returns</h4>
+            <p>Hassle-free returns</p>
+        </div>
+    </div>
+
+    <div class="shoe-benefit">
+        <span>💳</span>
+        <div>
+            <h4>Secure Payment</h4>
+            <p>Safe online shopping</p>
+        </div>
+    </div>
+
+    <div class="shoe-benefit">
+        <span>🎧</span>
+        <div>
+            <h4>24/7 Support</h4>
+            <p>We're here to help</p>
+        </div>
+    </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="shoe-section">
+    <div class="shoe-section-heading">
+        <div>
+            <span class="shoe-section-tag">FIND YOUR FIT</span>
+            <h2>Shop By Category</h2>
+            <p>Explore footwear made for your every step.</p>
+        </div>
+
+        <a asp-controller="Categories" asp-action="Index" class="shoe-view-link">
+            View All →
+        </a>
+    </div>
+
+    <div class="shoe-category-grid">
+        <a asp-controller="Categories" asp-action="Index" class="shoe-category-card">
+            <img src="https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=700"
+                 alt="Sports shoes" />
+            <div class="shoe-category-overlay">
+                <h3>Sports Shoes</h3>
+                <span>Explore Collection →</span>
+            </div>
+        </a>
+
+        <a asp-controller="Categories" asp-action="Index" class="shoe-category-card">
+            <img src="https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=700"
+                 alt="Casual sneakers" />
+            <div class="shoe-category-overlay">
+                <h3>Sneakers</h3>
+                <span>Explore Collection →</span>
+            </div>
+        </a>
+
+        <a asp-controller="Categories" asp-action="Index" class="shoe-category-card">
+            <img src="https://images.unsplash.com/photo-1614252369475-531eba835eb1?w=700"
+                 alt="Formal shoes" />
+            <div class="shoe-category-overlay">
+                <h3>Formal Shoes</h3>
+                <span>Explore Collection →</span>
+            </div>
+        </a>
+
+        <a asp-controller="Categories" asp-action="Index" class="shoe-category-card">
+            <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=700"
+                 alt="Women's heels" />
+            <div class="shoe-category-overlay">
+                <h3>Heels & Sandals</h3>
+                <span>Explore Collection →</span>
+            </div>
+        </a>
+    </div>
+</section>
+
+<!-- SALE BANNER -->
+<section class="shoe-sale-banner">
+    <div class="shoe-sale-content">
+        <span>BIGGEST FOOTWEAR SALE</span>
+        <h2>Make Every Step Count.</h2>
+        <h3>UP TO 50% OFF</h3>
+        <p>Find your favourite pair at an amazing price.</p>
+        <a asp-controller="Products" asp-action="Index" class="shoe-btn">
+            Grab The Deal →
+        </a>
+    </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="shoe-why-section">
+    <div class="shoe-centered-heading">
+        <span class="shoe-section-tag">THE SOLESTYLE PROMISE</span>
+        <h2>Why Shop With Us?</h2>
+        <p>Comfort, quality and style in every step.</p>
+    </div>
+
+    <div class="shoe-why-grid">
+        <div class="shoe-why-card">
+            <span>👟</span>
+            <h3>Latest Styles</h3>
+            <p>Discover footwear inspired by the latest trends.</p>
+        </div>
+
+        <div class="shoe-why-card">
+            <span>✨</span>
+            <h3>Premium Quality</h3>
+            <p>Quality footwear selected for everyday comfort.</p>
+        </div>
+
+        <div class="shoe-why-card">
+            <span>💰</span>
+            <h3>Best Prices</h3>
+            <p>Find your favourite styles at affordable prices.</p>
+        </div>
+
+        <div class="shoe-why-card">
+            <span>❤️</span>
+            <h3>Customer First</h3>
+            <p>Your comfort and satisfaction matter to us.</p>
+        </div>
+    </div>
+</section>
+
+<!-- CUSTOMER REVIEWS -->
+<section class="shoe-section shoe-reviews">
+    <div class="shoe-centered-heading">
+        <span class="shoe-section-tag">HAPPY FEET, HAPPY CUSTOMERS</span>
+        <h2>What Our Customers Say</h2>
+        <p>Here's what shoppers think about SoleStyle.</p>
+    </div>
+
+    <div class="shoe-review-grid">
+        <div class="shoe-review-card">
+            <div class="shoe-stars">★★★★★</div>
+            <p>"Super comfortable sneakers and the quality is amazing. Definitely worth buying!"</p>
+            <h4>Rahul M.</h4>
+            <small>Verified Customer</small>
+        </div>
+
+        <div class="shoe-review-card">
+            <div class="shoe-stars">★★★★★</div>
+            <p>"Loved the collection! I found the perfect pair for my everyday outfits."</p>
+            <h4>Priya S.</h4>
+            <small>Verified Customer</small>
+        </div>
+
+        <div class="shoe-review-card">
+            <div class="shoe-stars">★★★★★</div>
+            <p>"Quick delivery, great packaging and stylish shoes. I'll shop again!"</p>
+            <h4>Akash P.</h4>
+            <small>Verified Customer</small>
+        </div>
+    </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="shoe-newsletter">
+    <div>
+        <span class="shoe-section-tag">JOIN THE SOLESTYLE CLUB</span>
+        <h2>Good Shoes. Great Offers.</h2>
+        <p>Stay updated with new arrivals, exclusive deals and latest trends.</p>
+    </div>
+
+    <a asp-controller="Products" asp-action="Index" class="shoe-btn">
+        Start Shopping →
+    </a>
+</section>
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/home.css" asp-append-version="true" />
+}

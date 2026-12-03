@@ -1,0 +1,77 @@
+﻿@model IEnumerable<Banking.Models.Branch>
+
+@{
+    ViewData["Title"] = "Branches";
+}
+
+<h2>Branch List</h2>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["SuccessMessage"]
+    </div>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["ErrorMessage"]
+    </div>
+}
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">
+        Add New Branch
+    </a>
+</p>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Branch ID</th>
+            <th>Branch Name</th>
+            <th>IFSC Code</th>
+            <th>City</th>
+            <th>State</th>
+            <th>Contact Number</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var branch in Model)
+        {
+            <tr>
+                <td>@branch.BranchId</td>
+                <td>@branch.BranchName</td>
+                <td>@branch.IFSCCode</td>
+                <td>@branch.City</td>
+                <td>@branch.State</td>
+                <td>@branch.ContactNumber</td>
+                <td>@(branch.IsActive ? "Active" : "Inactive")</td>
+
+                <td>
+                    <a asp-action="Edit"
+                       asp-route-id="@branch.BranchId"
+                       class="btn btn-warning btn-sm">
+                        Edit
+                    </a>
+
+                    <a asp-action="Details"
+                       asp-route-id="@branch.BranchId"
+                       class="btn btn-info btn-sm">
+                        Details
+                    </a>
+
+                    <a asp-action="Delete"
+                       asp-route-id="@branch.BranchId"
+                       class="btn btn-danger btn-sm">
+                        Delete
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

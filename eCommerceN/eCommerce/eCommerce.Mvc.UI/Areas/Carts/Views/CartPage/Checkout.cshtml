@@ -1,0 +1,252 @@
+﻿@model eCommerce.Mvc.UI.Models.CartPageVm
+
+@{
+    ViewData["Title"] = "Checkout";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/cart.css" asp-append-version="true" />
+}
+
+<div class="cart-page">
+
+    <div class="cart-heading">
+        <span class="cart-tag">SOLESTYLE COLLECTION</span>
+        <h1>Checkout</h1>
+        <p>Review your order before continuing.</p>
+    </div>
+
+    @if (Model.Items == null || !Model.Items.Any())
+    {
+        <div class="empty-cart">
+            <h2>Your cart is empty</h2>
+            <p>Please add products before checkout.</p>
+
+            <a asp-area="Carts"
+               asp-controller="CartPage"
+               asp-action="Index"
+               class="shop-btn">
+                Back to Cart
+            </a>
+        </div>
+    }
+    else
+    {
+        <div class="cart-layout">
+
+            <div class="cart-products">
+                <div class="order-summary">
+                    <h2>Order Details</h2>
+
+                    @foreach (var item in Model.Items)
+                    {
+                        <div class="summary-row">
+                            <span>@item.ProductName (Qty: @item.Quantity)</span>
+                            <strong>₹@item.LineTotal.ToString("N2")</strong>
+                        </div>
+                    }
+
+                    <hr />
+
+                    <div class="summary-row">
+                        <span>Total Items</span>
+                        <strong>@Model.TotalItems</strong>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <strong>₹@Model.SubTotal.ToString("N2")</strong>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Delivery Charges</span>
+                        <strong class="free-delivery">FREE</strong>
+                    </div>
+
+                    <hr />
+
+                    <div class="summary-total">
+                        <span>Grand Total</span>
+                        <strong>₹@Model.SubTotal.ToString("N2")</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="order-summary">
+                <h2>Payment Information</h2>
+
+                <p>
+                    Complete your purchase securely using Razorpay.
+                    You can pay using UPI, cards, net banking and more.
+                </p>
+
+                <div class="summary-row">
+                    <span>Payment Status</span>
+                    <strong id="paymentStatus">Not Paid</strong>
+                </div>
+
+                <button type="button"
+                        id="payNowBtn"
+                        class="checkout-btn">
+                    Pay Now ₹@Model.SubTotal.ToString("N2")
+                </button>
+
+                <p id="paymentMessage" style="margin-top:15px;"></p>
+
+                <a asp-area="Carts"
+                   asp-controller="CartPage"
+                   asp-action="Index"
+                   class="shop-btn">
+                    ← Back to Cart
+                </a>
+            </div>
+
+        </div>
+    }
+</div>
+
+@if (Model.Items != null && Model.Items.Any())
+{
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+    <script>
+        const payNowButton = document.getElementById("payNowBtn");
+        const paymentStatus = document.getElementById("paymentStatus");
+        const paymentMessage = document.getElementById("paymentMessage");
+
+        // Check element types before using them
+        if (
+            payNowButton instanceof HTMLButtonElement &&
+            paymentStatus instanceof HTMLElement &&
+            paymentMessage instanceof HTMLElement
+        ) {
+
+            payNowButton.addEventListener("click", async function () {
+
+                payNowButton.disabled = true;
+                payNowButton.innerText = "Please wait...";
+                paymentMessage.innerText = "";
+
+                try {
+                    // Create Razorpay order
+                    const response = await fetch(
+                        '@Url.Action("CreateOrder", "Payment", new { area = "Carts" })',
+                        { method: "POST" }
+                    );
+
+                    const data = await response.json();
+
+                    if (!response.ok || !data.success) {
+                        throw new Error(data.message || "Unable to create payment order.");
+                    }
+
+                    const options = {
+                        key: data.key,
+                        amount: data.amount,
+                        currency: data.currency,
+                        name: "SoleStyle",
+                        description: "SoleStyle Footwear Purchase",
+                        order_id: data.orderId,
+
+                        prefill: {
+                            name: data.customerName,
+                            email: data.email,
+                            contact: data.phone
+                        },
+
+                        theme: {
+                            color: "#172554"
+                        },
+
+                        // Handle successful payment
+                        handler: async function () {
+
+                            const paymentResponse = arguments[0];
+
+                            try {
+                                const verifyResponse = await fetch(
+                                    '@Url.Action("VerifyPayment", "Payment", new { area = "Carts" })',
+                                    {
+                                        method: "POST",
+                                        headers: {
+                                            "Content-Type": "application/x-www-form-urlencoded"
+                                        },
+                                        body: new URLSearchParams({
+                                            razorpay_order_id: paymentResponse.razorpay_order_id,
+                                            razorpay_payment_id: paymentResponse.razorpay_payment_id,
+                                            razorpay_signature: paymentResponse.razorpay_signature
+                                        })
+                                    }
+                                );
+
+                                const result = await verifyResponse.json();
+
+                                if (!verifyResponse.ok || !result.success) {
+                                    throw new Error(result.message || "Payment verification failed.");
+                                }
+
+                                paymentStatus.innerText = "Paid";
+                                paymentStatus.style.color = "green";
+
+                                paymentMessage.style.color = "green";
+                                paymentMessage.innerText =
+                                    "Payment successful! Redirecting to invoice...";
+
+                                payNowButton.innerText = "Payment Successful";
+
+                                // Redirect to invoice
+                                window.location.href =
+                                    '@Url.Action("Details", "Invoice", new { area = "Carts" })?id='
+                                    + result.orderId;
+
+                            }
+                            catch (error) {
+                                paymentMessage.style.color = "red";
+                                paymentMessage.innerText = String(error);
+
+                                payNowButton.disabled = false;
+                                payNowButton.innerText = "Try Again";
+                            }
+                        },
+
+                        modal: {
+                            ondismiss: function () {
+                                payNowButton.disabled = false;
+                                payNowButton.innerText =
+                                    "Pay Now ₹@Model.SubTotal.ToString("N2")";
+                            }
+                        }
+                    };
+
+                    // Get Razorpay constructor
+                    const RazorpayConstructor = Reflect.get(window, "Razorpay");
+                    const razorpay = new RazorpayConstructor(options);
+
+                    razorpay.on("payment.failed", function () {
+
+                        const paymentResponse = arguments[0];
+
+                        paymentMessage.style.color = "red";
+                        paymentMessage.innerText =
+                            paymentResponse.error.description || "Payment failed.";
+
+                        payNowButton.disabled = false;
+                        payNowButton.innerText = "Try Again";
+                    });
+
+                    razorpay.open();
+
+                }
+                catch (error) {
+                    paymentMessage.style.color = "red";
+                    paymentMessage.innerText = String(error);
+
+                    payNowButton.disabled = false;
+                    payNowButton.innerText = "Try Again";
+                }
+            });
+        }
+    </script>
+}

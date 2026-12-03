@@ -1,0 +1,16 @@
+@model IEnumerable<Banking.Models.Address>
+
+@{
+	ViewData["Title"] = "Addresses";
+}
+
+<h2>Address List</h2>
+@if (TempData["SuccessMessage"] != null) { <div class="alert alert-success">@TempData["SuccessMessage"]</div> }
+@if (TempData["ErrorMessage"] != null) { <div class="alert alert-danger">@TempData["ErrorMessage"]</div> }
+<p><a asp-action="Create" class="btn btn-primary">Add Address</a></p>
+<table class="table table-bordered table-striped"><thead><tr><th>Customer</th><th>Address</th><th>City</th><th>State</th><th>Type</th><th>Primary</th><th>Actions</th></tr></thead><tbody>
+@foreach (var item in Model)
+{
+	<tr><td>@item.Customer.FirstName @item.Customer.LastName</td><td>@item.AddressLine</td><td>@item.City</td><td>@item.State</td><td>@item.AddressType</td><td>@(item.IsPrimary ? "Yes" : "No")</td><td><a asp-action="Edit" asp-route-id="@item.AddressId" class="btn btn-warning btn-sm">Edit</a> <a asp-action="Details" asp-route-id="@item.AddressId" class="btn btn-info btn-sm">Details</a> <a asp-action="Delete" asp-route-id="@item.AddressId" class="btn btn-danger btn-sm">Delete</a></td></tr>
+}
+</tbody></table>

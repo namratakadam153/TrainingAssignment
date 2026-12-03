@@ -1,0 +1,10 @@
+@model Banking.Models.LoanPayment
+
+@{
+	ViewData["Title"] = "Delete Loan Payment";
+}
+
+<h2>Delete Loan Payment</h2>
+<div class="alert alert-warning">Are you sure you want to delete this loan payment record?</div>
+<dl class="row"><dt class="col-sm-3">Customer</dt><dd class="col-sm-9">@Model.Loan.Customer.FirstName @Model.Loan.Customer.LastName</dd><dt class="col-sm-3">Loan Type</dt><dd class="col-sm-9">@Model.Loan.LoanType</dd><dt class="col-sm-3">Amount</dt><dd class="col-sm-9">@Model.PaymentAmount.ToString("C")</dd><dt class="col-sm-3">Payment Date</dt><dd class="col-sm-9">@Model.PaymentDate.ToShortDateString()</dd></dl>
+<form asp-action="Delete" asp-route-id="@Model.LoanPaymentId" method="post" onsubmit="return confirm('Delete this loan payment?');"><input type="hidden" asp-for="LoanPaymentId" /><button type="submit" class="btn btn-danger">Delete</button> <a asp-action="Index" class="btn btn-secondary">Cancel</a></form>

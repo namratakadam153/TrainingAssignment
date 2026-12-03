@@ -1,0 +1,10 @@
+@model Banking.Models.Address
+
+@{
+	ViewData["Title"] = "Address Details";
+}
+
+<h2>Address Details</h2>
+<hr />
+<dl class="row"><dt class="col-sm-3">Customer</dt><dd class="col-sm-9">@Model.Customer.FirstName @Model.Customer.LastName</dd><dt class="col-sm-3">Address</dt><dd class="col-sm-9">@Model.AddressLine</dd><dt class="col-sm-3">City</dt><dd class="col-sm-9">@Model.City</dd><dt class="col-sm-3">State</dt><dd class="col-sm-9">@Model.State</dd><dt class="col-sm-3">Country</dt><dd class="col-sm-9">@Model.Country</dd><dt class="col-sm-3">Postal Code</dt><dd class="col-sm-9">@Model.PostalCode</dd><dt class="col-sm-3">Address Type</dt><dd class="col-sm-9">@Model.AddressType</dd><dt class="col-sm-3">Primary</dt><dd class="col-sm-9">@(Model.IsPrimary ? "Yes" : "No")</dd></dl>
+<a asp-action="Edit" asp-route-id="@Model.AddressId" class="btn btn-warning">Edit</a> <a asp-action="Index" class="btn btn-secondary">Back to List</a>

@@ -1,0 +1,26 @@
+@model Entities.Category
+
+@{
+	ViewData["Title"] = "Delete category";
+}
+
+<h1>Delete category</h1>
+<div class="alert alert-warning" role="alert">
+	Are you sure you want to delete <strong>@Model.CategoryName</strong>?
+	@if (Model.Products.Count > 0)
+	{
+		<span>This category has @Model.Products.Count product(s) and cannot be deleted until they are reassigned or removed.</span>
+	}
+</div>
+
+<dl class="row">
+	<dt class="col-sm-2">@Html.DisplayNameFor(model => model.CategoryName)</dt>
+	<dd class="col-sm-10">@Model.CategoryName</dd>
+	<dt class="col-sm-2">@Html.DisplayNameFor(model => model.Description)</dt>
+	<dd class="col-sm-10">@Model.Description</dd>
+</dl>
+
+<form asp-action="Delete" asp-route-id="@Model.CategoryId" method="post">
+	<button type="submit" class="btn btn-danger" disabled="@(Model.Products.Count > 0)">Delete</button>
+	<a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/Src/">
+    <Project Path="Po.Dal/Po.Dal.csproj" />
+    <Project Path="Po.Entities/Po.Entities.csproj" />
+    <Project Path="Po.Repository/Po.Repository.csproj" />
+    <Project Path="Po.UI/Po.UI.csproj" />
+  </Folder>
+</Solution>

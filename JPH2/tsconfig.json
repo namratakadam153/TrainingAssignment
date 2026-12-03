@@ -1,0 +1,13 @@
+
+{
+    "compilerOptions": {
+        "outDir": "Src",
+        "rootDir": ".",
+        "sourceMap": true,
+        "noEmitOnError": true,
+        "target": "ES2025",
+        "strictPropertyInitialization": false,
+        "module": "NodeNext",
+        "moduleResolution": "NodeNext"
+    }
+}

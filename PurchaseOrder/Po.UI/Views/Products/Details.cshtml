@@ -1,0 +1,3 @@
+@model Entities.Product
+@{ ViewData["Title"] = "Product details"; }
+<h1>Product details</h1><dl class="row"><dt class="col-sm-3">Product</dt><dd class="col-sm-9">@Model.ProductName</dd><dt class="col-sm-3">Price</dt><dd class="col-sm-9">@Model.Price.ToString("C")</dd><dt class="col-sm-3">Stock quantity</dt><dd class="col-sm-9">@Model.StockQuantity</dd><dt class="col-sm-3">Category</dt><dd class="col-sm-9">@Model.Category.CategoryName</dd><dt class="col-sm-3">Supplier</dt><dd class="col-sm-9">@Model.Supplier.CompanyName</dd></dl><a asp-action="Edit" asp-route-id="@Model.ProductId" class="btn btn-primary">Edit</a> <a asp-action="Index" class="btn btn-secondary">Back to list</a>

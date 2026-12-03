@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="BajajConferenceApp/BajajConferenceApp.csproj" />
+  <Project Path="BajajConferenceWithAsyncAwait/BajajConferenceWithAsyncAwait.csproj" />
+  <Project Path="SimpleThreadExample/SimpleThreadExample.csproj" />
+  <Project Path="TaskParallelLibraryExample/TaskParallelLibraryExample.csproj" />
+</Solution>

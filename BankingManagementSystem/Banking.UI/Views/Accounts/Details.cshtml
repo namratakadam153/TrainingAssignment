@@ -1,0 +1,21 @@
+@model Banking.Models.Account
+
+@{
+	ViewData["Title"] = "Account Details";
+	var maskedNumber = Model.AccountNumber.Length > 4 ? new string('*', Model.AccountNumber.Length - 4) + Model.AccountNumber[^4..] : "****";
+}
+
+<h2>Account Details</h2>
+<hr />
+<dl class="row">
+	<dt class="col-sm-3">Account Number</dt><dd class="col-sm-9">@maskedNumber</dd>
+	<dt class="col-sm-3">Customer</dt><dd class="col-sm-9">@Model.Customer.FirstName @Model.Customer.LastName</dd>
+	<dt class="col-sm-3">Branch</dt><dd class="col-sm-9">@Model.Branch.BranchName</dd>
+	<dt class="col-sm-3">Account Type</dt><dd class="col-sm-9">@Model.AccountType.TypeName</dd>
+	<dt class="col-sm-3">Opening Date</dt><dd class="col-sm-9">@Model.OpeningDate.ToShortDateString()</dd>
+	<dt class="col-sm-3">Account Status</dt><dd class="col-sm-9">@Model.AccountStatus</dd>
+	<dt class="col-sm-3">Active</dt><dd class="col-sm-9">@(Model.IsActive ? "Yes" : "No")</dd>
+	<dt class="col-sm-3">Transactions</dt><dd class="col-sm-9">@Model.Transactions.Count</dd>
+	<dt class="col-sm-3">Debit Cards</dt><dd class="col-sm-9">@Model.DebitCards.Count</dd>
+</dl>
+<a asp-action="Edit" asp-route-id="@Model.AccountId" class="btn btn-warning">Edit</a> <a asp-action="Index" class="btn btn-secondary">Back to List</a>

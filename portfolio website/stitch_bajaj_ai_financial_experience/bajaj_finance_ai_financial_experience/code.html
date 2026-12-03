@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+
+<html class="dark scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BAJAJ FIN-AI — Generation 4.0 Financial Intelligence Architecture</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts: Space Grotesk & Plus Jakarta Sans -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS CDN with plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration matching theme -->
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary-fixed-dim": "#00dbe9",
+            "on-primary-fixed-variant": "#004f54",
+            "tertiary-fixed": "#ffdad9",
+            "surface-container": "#181e36",
+            "tertiary-container": "#ffcecd",
+            "on-surface": "#dce1ff",
+            "on-tertiary-container": "#c0002c",
+            "error-container": "#93000a",
+            "on-secondary-container": "#f9f7ff",
+            "on-error": "#690005",
+            "background": "#0b1229",
+            "surface": "#0b1229",
+            "on-tertiary": "#680013",
+            "on-primary": "#00363a",
+            "primary": "#dbfcff",
+            "on-secondary": "#002b75",
+            "on-primary-container": "#006970",
+            "secondary-container": "#0266ff",
+            "surface-tint": "#00dbe9",
+            "surface-container-low": "#141a32",
+            "surface-container-lowest": "#060d24",
+            "surface-container-high": "#222941",
+            "surface-dim": "#0b1229",
+            "inverse-on-surface": "#292f48",
+            "secondary-fixed": "#dae1ff",
+            "error": "#ffb4ab",
+            "on-tertiary-fixed-variant": "#92001f",
+            "on-background": "#dce1ff",
+            "inverse-surface": "#dce1ff",
+            "outline-variant": "#3b494b",
+            "on-tertiary-fixed": "#410008",
+            "surface-variant": "#2d344c",
+            "tertiary": "#fff4f3",
+            "primary-container": "#00f0ff",
+            "on-error-container": "#ffdad6",
+            "secondary": "#b3c5ff",
+            "surface-bright": "#323851",
+            "on-secondary-fixed": "#001849",
+            "surface-container-highest": "#2d344c",
+            "on-secondary-fixed-variant": "#003fa4",
+            "inverse-primary": "#006970",
+            "primary-fixed": "#7df4ff",
+            "on-surface-variant": "#b9cacb",
+            "tertiary-fixed-dim": "#ffb3b2",
+            "on-primary-fixed": "#002022",
+            "secondary-fixed-dim": "#b3c5ff",
+            "outline": "#849495"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "2.5rem",
+            "space-sm": "0.5rem",
+            "gutter": "1.5rem",
+            "gutter-mobile": "1rem",
+            "margin-mobile": "1.25rem",
+            "margin": "3rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "headline-lg": ["Space Grotesk"],
+            "display-sm": ["Space Grotesk"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "label-lg": ["Space Grotesk"],
+            "label-sm": ["Space Grotesk"],
+            "headline-sm": ["Space Grotesk"],
+            "body-md": ["Plus Jakarta Sans"],
+            "display-lg": ["Space Grotesk"],
+            "label-md": ["Space Grotesk"],
+            "body-sm": ["Plus Jakarta Sans"],
+            "display-lg-mobile": ["Space Grotesk"]
+          },
+          "fontSize": {
+            "headline-lg": ["1.75rem", { "lineHeight": "1.25", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "display-sm": ["2.25rem", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "body-lg": ["1.125rem", { "lineHeight": "1.6", "letterSpacing": "0em", "fontWeight": "400" }],
+            "label-lg": ["0.875rem", { "lineHeight": "1.2", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "label-sm": ["0.6875rem", { "lineHeight": "1.15", "letterSpacing": "0.08em", "fontWeight": "500" }],
+            "headline-sm": ["1.25rem", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+            "body-md": ["0.9375rem", { "lineHeight": "1.5", "letterSpacing": "0em", "fontWeight": "400" }],
+            "display-lg": ["3.5rem", { "lineHeight": "1.1", "letterSpacing": "-0.03em", "fontWeight": "700" }],
+            "label-md": ["0.75rem", { "lineHeight": "1.2", "letterSpacing": "0.06em", "fontWeight": "600" }],
+            "body-sm": ["0.8125rem", { "lineHeight": "1.45", "letterSpacing": "0.01em", "fontWeight": "400" }],
+            "display-lg-mobile": ["2.25rem", { "lineHeight": "1.15", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    
+    /* Cybernetic Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #060d24;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #181e36;
+      border-radius: 9999px;
+      border: 1px solid rgba(0, 240, 255, 0.2);
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #00f0ff;
+    }
+
+    /* Ambient Cosmic Radial Gradients */
+    .cosmic-void {
+      background-color: #060d24;
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(0, 102, 255, 0.18) 0%, transparent 45%),
+        radial-gradient(circle at 85% 25%, rgba(255, 42, 75, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 50% 75%, rgba(0, 240, 255, 0.08) 0%, transparent 55%);
+    }
+
+    /* Glassmorphism Classes */
+    .glass-tier-1 {
+      background: rgba(10, 17, 40, 0.65);
+      backdrop-filter: blur(16px) saturate(180%);
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.45);
+    }
+
+    .glass-tier-2 {
+      background: rgba(10, 17, 40, 0.82);
+      backdrop-filter: blur(24px) saturate(200%);
+      -webkit-backdrop-filter: blur(24px) saturate(200%);
+      border: 1px solid rgba(0, 240, 255, 0.35);
+      box-shadow: 0 12px 40px -4px rgba(0, 102, 255, 0.25), 0 0 20px 0 rgba(0, 240, 255, 0.15);
+    }
+
+    /* Holographic Orb Pulse */
+    @keyframes orb-pulse {
+      0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.85; filter: drop-shadow(0 0 30px #00f0ff); }
+      50% { transform: scale(1.08) rotate(180deg); opacity: 1; filter: drop-shadow(0 0 50px #ff2a4b); }
+    }
+    .animate-orb {
+      animation: orb-pulse 8s ease-in-out infinite;
+    }
+
+    /* Ticker animation */
+    @keyframes marquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee {
+      display: inline-flex;
+      white-space: nowrap;
+      animation: marquee 25s linear infinite;
+    }
+    .animate-marquee:hover {
+      animation-play-state: paused;
+    }
+  </style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface font-body-md antialiased selection:bg-primary-container selection:text-surface-container-lowest cosmic-void min-h-screen relative overflow-x-hidden">
+<!-- Scroll Progress Indicator -->
+<div class="fixed top-0 left-0 h-[2px] bg-gradient-to-r from-secondary-container via-primary-container to-on-tertiary-container z-[60] transition-all duration-75 w-0" id="scrollProgress"></div>
+<!-- Real-time Live Market Ticker Streamer -->
+<div class="fixed top-0 left-0 w-full z-50 bg-surface-container-lowest/90 border-b border-outline-variant/30 backdrop-blur-md text-[11px] font-label-sm tracking-wider text-on-surface-variant overflow-hidden py-1">
+<div class="animate-marquee flex items-center gap-12">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container animate-ping"></span>
+<span class="text-primary font-semibold">NIFTY FIN SERVICE:</span> 24,180.40 
+        <span class="text-primary-container font-mono">▲ 1.4%</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-outline">|</span>
+<span class="text-primary font-semibold">AI UNDERWRITING LATENCY:</span>
+<span class="text-primary-fixed-dim font-mono">1.2ms</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-outline">|</span>
+<span class="text-primary font-semibold">INSTANT APPROVAL RATIO:</span>
+<span class="text-on-secondary-container font-mono">99.4%</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-outline">|</span>
+<span class="text-primary font-semibold">CAPITAL DISBURSED 24H:</span>
+<span class="text-primary-container font-mono">₹412.8 Cr</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-outline">|</span>
+<span class="text-primary font-semibold">NEURAL INTEGRITY SCORE:</span>
+<span class="text-primary-container font-mono">99.98% OPTIMAL</span>
+</div>
+<!-- Duplicate for seamless looping -->
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container animate-ping"></span>
+<span class="text-primary font-semibold">NIFTY FIN SERVICE:</span> 24,180.40 
+        <span class="text-primary-container font-mono">▲ 1.4%</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-outline">|</span>
+<span class="text-primary font-semibold">AI UNDERWRITING LATENCY:</span>
+<span class="text-primary-fixed-dim font-mono">1.2ms</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-outline">|</span>
+<span class="text-primary font-semibold">INSTANT APPROVAL RATIO:</span>
+<span class="text-on-secondary-container font-mono">99.4%</span>
+</div>
+</div>
+</div>
+<!-- Top Navigation Bar (Glassmorphic Telemetry) -->
+<header class="fixed top-[26px] left-0 w-full z-40 bg-surface-container-lowest/80 backdrop-blur-xl border-b border-outline-variant/30 shadow-[0_8px_32px_0_rgba(0,0,0,0.45)] px-6 lg:px-12 py-3 transition-all duration-300">
+<div class="max-w-7xl mx-auto flex items-center justify-between">
+<!-- Brand Logo / Emblem -->
+<a class="font-headline-sm text-headline-sm font-bold tracking-tight text-primary flex items-center gap-3 group" href="#">
+<div class="relative w-9 h-9 rounded-xl bg-surface-container-high border border-outline-variant/50 flex items-center justify-center overflow-hidden shadow-[0_0_15px_rgba(0,240,255,0.3)]">
+<div class="absolute inset-0 bg-gradient-to-tr from-secondary-container/40 to-primary-container/20 group-hover:opacity-100 transition-opacity"></div>
+<span class="material-symbols-outlined text-primary-container text-xl" data-icon="token">token</span>
+<div class="absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-on-tertiary-container animate-pulse"></div>
+</div>
+<div class="flex flex-col">
+<span class="text-primary font-headline-sm tracking-tighter">BAJAJ FIN-AI</span>
+<span class="font-label-sm text-[10px] tracking-widest text-primary-container font-mono -mt-1">AUTONOMOUS CORE</span>
+</div>
+</a>
+<!-- Desktop Nav Links -->
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-primary-container font-semibold border-b-2 border-primary-container shadow-[0_0_12px_rgba(0,240,255,0.4)] pb-1 font-label-lg text-label-lg transition-all" href="#hero">Products</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors duration-200 font-label-lg text-label-lg" href="#emi-simulator">EMI Simulator</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors duration-200 font-label-lg text-label-lg flex items-center gap-1.5" href="#ai-assistant">
+          AI Advisor
+          <span class="px-1.5 py-0.5 rounded text-[9px] bg-on-tertiary-container/20 text-on-tertiary-container border border-on-tertiary-container/40 font-mono">v4.0</span>
+</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors duration-200 font-label-lg text-label-lg" href="#velocity-metrics">Velocity Score</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors duration-200 font-label-lg text-label-lg" href="#journey">Journey</a>
+</nav>
+<!-- Trailing Action Cluster -->
+<div class="flex items-center gap-3">
+<button class="p-2 rounded-lg text-on-surface-variant hover:text-primary-container hover:bg-surface-container-high/40 transition-all duration-200 hidden sm:flex items-center justify-center" title="Audio Diagnostic Telemetry">
+<span class="material-symbols-outlined" data-icon="graphic_eq">graphic_eq</span>
+</button>
+<button class="p-2 rounded-lg text-on-surface-variant hover:text-primary-container hover:bg-surface-container-high/40 transition-all duration-200 relative hidden sm:flex items-center justify-center" title="Real-time Alerts">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-on-tertiary-container"></span>
+</button>
+<button class="hidden lg:flex items-center gap-2 px-3.5 py-1.5 rounded-lg border border-primary-container/30 bg-surface-container-low/60 text-primary-fixed-dim hover:border-primary-container hover:shadow-[0_0_15px_rgba(0,240,255,0.25)] font-label-md text-label-md transition-all active:scale-95">
+<span class="material-symbols-outlined text-sm" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span>Connect Ledger</span>
+</button>
+<a class="relative group overflow-hidden px-4 py-2 rounded-lg bg-gradient-to-r from-secondary-container to-primary-container text-surface-container-lowest font-headline-sm text-sm font-bold shadow-[0_0_20px_rgba(0,240,255,0.4)] hover:shadow-[0_0_30px_rgba(0,240,255,0.6)] hover:scale-[1.02] transition-all active:scale-95 flex items-center gap-1.5" href="#products">
+<span>Execute Portal</span>
+<span class="material-symbols-outlined text-sm group-hover:translate-x-0.5 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</a>
+<!-- Mobile Menu Trigger -->
+<button class="md:hidden p-2 rounded-lg text-on-surface hover:bg-surface-container-high" id="mobileMenuBtn">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+</div>
+</div>
+<!-- Mobile Slideout -->
+<div class="hidden md:hidden pt-4 pb-2 border-t border-outline-variant/30 mt-3 flex flex-col gap-3 font-label-lg" id="mobileMenu">
+<a class="text-primary-container py-1" href="#hero">Products</a>
+<a class="text-on-surface-variant py-1" href="#emi-simulator">EMI Simulator</a>
+<a class="text-on-surface-variant py-1" href="#ai-assistant">AI Advisor</a>
+<a class="text-on-surface-variant py-1" href="#velocity-metrics">Velocity Score</a>
+<a class="text-on-surface-variant py-1" href="#journey">Journey</a>
+<div class="pt-2 flex gap-2">
+<button class="w-full py-2 rounded-lg border border-primary-container/30 text-primary-fixed-dim text-center text-sm">Connect Ledger</button>
+</div>
+</div>
+</header>
+<main class="relative z-10 pt-28">
+<!-- 1. CINEMATIC HERO SECTION -->
+<section class="relative min-h-[942px] flex items-center px-6 lg:px-12 py-12 overflow-hidden" id="hero">
+<!-- Glow Refractors in background -->
+<div class="absolute -top-40 -left-40 w-96 h-96 bg-secondary-container/20 rounded-full blur-[120px] pointer-events-none"></div>
+<div class="absolute bottom-10 right-0 w-[500px] h-[500px] bg-primary-container/10 rounded-full blur-[140px] pointer-events-none"></div>
+<div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<!-- Left Column: Copy & Command Triggers -->
+<div class="lg:col-span-6 flex flex-col items-start gap-6">
+<!-- Architecture Badge -->
+<div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-surface-container-high/80 border border-primary-container/40 shadow-[0_0_15px_rgba(0,240,255,0.2)]">
+<span class="w-2 h-2 rounded-full bg-primary-container animate-ping"></span>
+<span class="font-label-sm text-label-sm tracking-widest text-primary-container uppercase font-mono">GENERATION 4.0 FIN-AI ARCHITECTURE</span>
+</div>
+<!-- Main Headlines -->
+<h1 class="font-display-lg text-display-lg md:text-[4rem] text-primary tracking-tight leading-[1.05]">
+            Your Financial Future. <br/>
+<span class="text-transparent bg-clip-text bg-gradient-to-r from-primary-container via-secondary to-tertiary-fixed">Reimagined.</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
+            Experience hyper-personalized capital allocation, autonomous wealth optimization, and instant collateral-free disbursements governed by predictive neural underwriting matrices.
+          </p>
+<!-- Dual CTA Cluster -->
+<div class="flex flex-wrap items-center gap-4 w-full sm:w-auto pt-2">
+<a class="relative px-7 py-3.5 rounded-xl bg-gradient-to-r from-secondary-container via-primary-container to-primary text-surface-container-lowest font-headline-sm text-headline-sm font-bold shadow-[0_0_25px_rgba(0,240,255,0.45)] hover:shadow-[0_0_40px_rgba(0,240,255,0.7)] hover:scale-[1.02] transition-all flex items-center gap-2" href="#products">
+<span>Explore Products</span>
+<span class="material-symbols-outlined text-lg" data-icon="bolt">bolt</span>
+</a>
+<a class="px-6 py-3.5 rounded-xl glass-tier-1 text-on-surface border border-outline-variant hover:border-primary-container/70 hover:shadow-[0_0_20px_rgba(0,240,255,0.2)] font-headline-sm text-headline-sm font-semibold transition-all flex items-center gap-3" href="#ai-assistant">
+<span class="material-symbols-outlined text-on-tertiary-container animate-pulse" data-icon="psychology">psychology</span>
+<span>Talk to AI Assistant</span>
+</a>
+</div>
+<!-- Fast Telemetry HUD Stat Bar -->
+<div class="grid grid-cols-3 gap-6 pt-6 border-t border-outline-variant/30 w-full">
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-primary font-bold">₹1.85 L Cr+</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-mono">Disbursed Volume</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-primary-container font-bold">68.5M+</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-mono">Empowered Users</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-tertiary-container font-bold">0.02s</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-mono">Instant Eligibility</span>
+</div>
+</div>
+</div>
+<!-- Right Column: 3D Scene Visual & Holographic Telemetry Cards -->
+<div class="lg:col-span-6 relative flex justify-center items-center">
+<!-- Outer Decorative Circuit Lines -->
+<div class="absolute -inset-4 rounded-3xl border border-primary-container/20 pointer-events-none -rotate-1"></div>
+<div class="absolute -inset-8 rounded-3xl border border-outline-variant/20 pointer-events-none rotate-2"></div>
+<!-- Hero 3D Container Housing custom element -->
+<div class="w-full h-[520px] rounded-3xl relative overflow-hidden glass-tier-2 shadow-[0_0_50px_rgba(0,102,255,0.2)] border border-primary-container/40">
+<!-- Embedded ThreeJS Custom Element Tag -->
+<!-- STITCH_THREEJS_START:ANIMATION_2 class="w-full h-full absolute inset-0" -->
+<div class="w-full h-full absolute inset-0" style="display:block;">
+<script src="https://ajax.googleapis.com/ajax/libs/threejs/r125/three.min.js"></script>
+<div id="threejs-container-ANIMATION_2" style="width:100%;height:100%"></div>
+<script>
+(function() {
+  const container = document.getElementById('threejs-container-ANIMATION_2');
+  const devicePixelRatio = window.devicePixelRatio || 1;
+  // Three.js 3D Floating Bajaj Financial Orb & Digital Rings Scene
+const container = document.getElementById('hero-3d-canvas-container') || document.body;
+const width = container.clientWidth || window.innerWidth;
+const height = container.clientHeight || (window.innerHeight * 0.85);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
+camera.position.z = 24;
+
+const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: "high-performance" });
+renderer.setSize(width, height);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+container.appendChild(renderer.domElement);
+
+// Lighting
+const ambientLight = new THREE.AmbientLight(0xffffff, 0.8);
+scene.add(ambientLight);
+
+const pointLightBlue = new THREE.PointLight(0x00d2ff, 4, 50);
+pointLightBlue.position.set(10, 10, 15);
+scene.add(pointLightBlue);
+
+const pointLightRed = new THREE.PointLight(0xe60000, 3.5, 40);
+pointLightRed.position.set(-12, -8, 10);
+scene.add(pointLightRed);
+
+const centerGroup = new THREE.Group();
+scene.add(centerGroup);
+
+// Central Holographic Financial Core
+const coreGeo = new THREE.IcosahedronGeometry(4.2, 3);
+const coreMat = new THREE.MeshPhongMaterial({
+  color: 0x0066ff,
+  emissive: 0x001d4a,
+  specular: 0x00ffff,
+  shininess: 90,
+  wireframe: false,
+  transparent: true,
+  opacity: 0.85
+});
+const coreMesh = new THREE.Mesh(coreGeo, coreMat);
+centerGroup.add(coreMesh);
+
+// Outer Wireframe Lattice Cage
+const cageGeo = new THREE.IcosahedronGeometry(5.2, 1);
+const cageMat = new THREE.MeshBasicMaterial({
+  color: 0x00f0ff,
+  wireframe: true,
+  transparent: true,
+  opacity: 0.45
+});
+const cageMesh = new THREE.Mesh(cageGeo, cageMat);
+centerGroup.add(cageMesh);
+
+// Concentric Quantum Financial Rings (Bajaj Blue and Crimson Red)
+const createRing = (radius, tube, color, opacity) => {
+  const ringGeo = new THREE.TorusGeometry(radius, tube, 16, 100);
+  const ringMat = new THREE.MeshStandardMaterial({
+    color: color,
+    emissive: color,
+    emissiveIntensity: 0.6,
+    roughness: 0.2,
+    metalness: 0.8,
+    transparent: true,
+    opacity: opacity
+  });
+  return new THREE.Mesh(ringGeo, ringMat);
+};
+
+const ring1 = createRing(6.8, 0.12, 0x00d2ff, 0.85);
+ring1.rotation.x = Math.PI / 3;
+centerGroup.add(ring1);
+
+const ring2 = createRing(8.2, 0.09, 0xe60000, 0.8);
+ring2.rotation.y = Math.PI / 4;
+centerGroup.add(ring2);
+
+const ring3 = createRing(9.5, 0.07, 0xffffff, 0.65);
+ring3.rotation.x = -Math.PI / 5;
+ring3.rotation.z = Math.PI / 6;
+centerGroup.add(ring3);
+
+// Orbiting Financial Data Nodes (Digital Coin Satellites)
+const coinGroup = new THREE.Group();
+centerGroup.add(coinGroup);
+
+const coinGeo = new THREE.CylinderGeometry(0.7, 0.7, 0.18, 32);
+const coinMat = new THREE.MeshStandardMaterial({
+  color: 0xffd700,
+  emissive: 0xffaa00,
+  emissiveIntensity: 0.4,
+  metalness: 0.9,
+  roughness: 0.2
+});
+
+const numCoins = 6;
+const coins = [];
+for (let i = 0; i < numCoins; i++) {
+  const angle = (i / numCoins) * Math.PI * 2;
+  const radius = 7.5;
+  const coin = new THREE.Mesh(coinGeo, coinMat);
+  coin.position.set(Math.cos(angle) * radius, (Math.sin(i * 1.5) * 2), Math.sin(angle) * radius);
+  coin.rotation.x = Math.PI / 2;
+  coinGroup.add(coin);
+  coins.push(coin);
+}
+
+// Background Ambient Star / Digital Particle Swarm
+const particleCount = 700;
+const particleGeo = new THREE.BufferGeometry();
+const positions = new Float32Array(particleCount * 3);
+for (let i = 0; i < particleCount * 3; i += 3) {
+  positions[i] = (Math.random() - 0.5) * 70;
+  positions[i + 1] = (Math.random() - 0.5) * 60;
+  positions[i + 2] = (Math.random() - 0.5) * 40 - 5;
+}
+particleGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+const particleMat = new THREE.PointsMaterial({
+  color: 0x00f0ff,
+  size: 0.18,
+  transparent: true,
+  opacity: 0.75
+});
+const particles = new THREE.Points(particleGeo, particleMat);
+scene.add(particles);
+
+// Mouse parallax tracking
+let mouseX = 0;
+let mouseY = 0;
+let targetX = 0;
+let targetY = 0;
+window.addEventListener('mousemove', (e) => {
+  mouseX = (e.clientX - window.innerWidth / 2) * 0.0012;
+  mouseY = (e.clientY - window.innerHeight / 2) * 0.0012;
+});
+
+// Render Loop
+let clock = new THREE.Clock();
+function animate() {
+  requestAnimationFrame(animate);
+  const elapsedTime = clock.getElapsedTime();
+
+  // Smooth mouse interpolation
+  targetX += (mouseX - targetX) * 0.05;
+  targetY += (mouseY - targetY) * 0.05;
+
+  centerGroup.rotation.y = elapsedTime * 0.22 + targetX * 1.5;
+  centerGroup.rotation.x = Math.sin(elapsedTime * 0.3) * 0.15 + targetY * 1.5;
+
+  cageMesh.rotation.y = -elapsedTime * 0.35;
+  cageMesh.rotation.z = elapsedTime * 0.15;
+
+  ring1.rotation.z = elapsedTime * 0.4;
+  ring2.rotation.x = elapsedTime * 0.3;
+  ring3.rotation.y = -elapsedTime * 0.25;
+
+  coinGroup.rotation.y = -elapsedTime * 0.45;
+  coins.forEach((coin, idx) => {
+    coin.rotation.z += 0.02;
+    coin.position.y += Math.sin(elapsedTime * 2 + idx) * 0.015;
+  });
+
+  particles.rotation.y = elapsedTime * 0.03;
+  particles.rotation.x = elapsedTime * 0.01;
+
+  renderer.render(scene, camera);
+}
+animate();
+
+window.addEventListener('resize', () => {
+  const newWidth = container.clientWidth || window.innerWidth;
+  const newHeight = container.clientHeight || (window.innerHeight * 0.85);
+  camera.aspect = newWidth / newHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(newWidth, newHeight);
+});
+
+})();
+</script>
+</div>
+<!-- STITCH_THREEJS_END:ANIMATION_2 -->
+<!-- Holographic Telemetry Floating Card 1: Underwriting Match -->
+<div class="absolute top-6 left-6 glass-tier-2 p-3.5 rounded-xl border border-primary-container/40 shadow-xl max-w-[210px] animate-bounce duration-[6000ms]">
+<div class="flex items-center justify-between pb-1">
+<span class="font-label-sm text-[10px] text-primary-container font-mono tracking-widest">NEURAL VERDICT</span>
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+</div>
+<p class="font-headline-sm text-base text-primary font-bold">99.8% Match</p>
+<p class="font-body-sm text-[11px] text-on-surface-variant">Instant risk calibrated at prime rate</p>
+</div>
+<!-- Holographic Telemetry Floating Card 2: Instant Approval -->
+<div class="absolute bottom-8 right-6 glass-tier-2 p-4 rounded-xl border border-on-tertiary-container/50 shadow-2xl max-w-[230px]">
+<div class="flex items-center gap-2 pb-1 text-on-tertiary-container">
+<span class="material-symbols-outlined text-sm" data-icon="verified_user">verified_user</span>
+<span class="font-label-sm text-[10px] font-mono tracking-wider">PRE-SANCTIONED</span>
+</div>
+<p class="font-headline-sm text-lg text-primary font-bold">₹15,00,000</p>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full overflow-hidden mt-1.5">
+<div class="bg-gradient-to-r from-secondary-container to-primary-container h-full w-[92%]"></div>
+</div>
+<span class="font-label-sm text-[9px] text-on-surface-variant block mt-1">Disbursal in 90 seconds</span>
+</div>
+<!-- Subtle Live Telemetry Badge inside visual frame -->
+<div class="absolute bottom-4 left-6 flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-lowest/80 backdrop-blur-md border border-outline-variant/40">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container animate-pulse"></span>
+<span class="font-label-sm text-[9px] text-on-surface font-mono">SECURE TELEMETRY FEED // 256-BIT</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 2. FINANCIAL PRODUCTS SECTION (Interactive 3D Glass Cards) -->
+<section class="px-6 lg:px-12 py-20 relative" id="products">
+<div class="max-w-7xl mx-auto">
+<!-- Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+<div>
+<div class="inline-flex items-center gap-2 text-primary-container font-mono text-label-sm uppercase tracking-widest mb-2">
+<span class="material-symbols-outlined text-sm" data-icon="grid_view">grid_view</span>
+<span>Autonomous Lending Matrix</span>
+</div>
+<h2 class="font-display-sm text-display-sm text-primary">Intelligent Financial Products</h2>
+</div>
+<p class="font-body-md text-on-surface-variant max-w-md">
+            Algorithms calibrated in real-time against your transaction velocities, providing frictionless collateral-free capital.
+          </p>
+</div>
+<!-- 3D Bento-Grid Cards with Tilt Interaction -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Product Card 1: Personal Loan -->
+<div class="product-card group relative p-7 rounded-2xl glass-tier-1 hover:glass-tier-2 border border-outline-variant/30 hover:border-primary-container/60 transition-all duration-300 flex flex-col justify-between">
+<div class="absolute -top-3 right-6 px-3 py-0.5 rounded-full bg-on-tertiary-container/20 border border-on-tertiary-container/50 text-on-tertiary-container text-[11px] font-mono tracking-wider font-semibold">
+              90s DISBURSEMENT
+            </div>
+<div>
+<div class="w-12 h-12 rounded-xl bg-surface-container-high border border-outline-variant/40 flex items-center justify-center text-primary-container mb-6 group-hover:scale-110 group-hover:border-primary-container transition-all">
+<span class="material-symbols-outlined text-2xl" data-icon="person">person</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-2">Flexi Personal Loan</h3>
+<p class="font-body-md text-body-sm text-on-surface-variant mb-6">
+                Collateral-free liquidity up to ₹40 Lakhs with neural-adjusted floating interest and zero prepayment penalties.
+              </p>
+<div class="space-y-2 mb-6 font-label-md text-xs text-on-surface">
+<div class="flex items-center justify-between border-b border-outline-variant/20 pb-1.5">
+<span class="text-on-surface-variant">Limit Ceiling:</span>
+<span class="font-mono text-primary font-bold">₹40,00,000</span>
+</div>
+<div class="flex items-center justify-between border-b border-outline-variant/20 pb-1.5">
+<span class="text-on-surface-variant">Neural Rate:</span>
+<span class="font-mono text-primary-container font-bold">From 10.49% p.a.</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant">Disbursal Velocity:</span>
+<span class="font-mono text-on-tertiary-container font-bold">1.5 Minutes</span>
+</div>
+</div>
+</div>
+<button class="w-full py-2.5 rounded-lg border border-primary-container/40 bg-surface-container-low text-primary-container hover:bg-primary-container hover:text-surface-container-lowest font-headline-sm text-xs font-bold transition-all flex items-center justify-center gap-2" onclick="prefillEMI(2500000, 36, 11)">
+<span>Simulate Loan</span>
+<span class="material-symbols-outlined text-sm" data-icon="trending_up">trending_up</span>
+</button>
+</div>
+<!-- Product Card 2: Home Loan -->
+<div class="product-card group relative p-7 rounded-2xl glass-tier-1 hover:glass-tier-2 border border-outline-variant/30 hover:border-primary-container/60 transition-all duration-300 flex flex-col justify-between">
+<div class="absolute -top-3 right-6 px-3 py-0.5 rounded-full bg-primary-container/20 border border-primary-container/50 text-primary-container text-[11px] font-mono tracking-wider font-semibold">
+              PRE-APPROVED
+            </div>
+<div>
+<div class="w-12 h-12 rounded-xl bg-surface-container-high border border-outline-variant/40 flex items-center justify-center text-primary-container mb-6 group-hover:scale-110 group-hover:border-primary-container transition-all">
+<span class="material-symbols-outlined text-2xl" data-icon="home">home</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-2">Prime Home Capital</h3>
+<p class="font-body-md text-body-sm text-on-surface-variant mb-6">
+                Acquire prime real estate backed by digital title verification, automated property sanction, and transparent tenures.
+              </p>
+<div class="space-y-2 mb-6 font-label-md text-xs text-on-surface">
+<div class="flex items-center justify-between border-b border-outline-variant/20 pb-1.5">
+<span class="text-on-surface-variant">Interest Floor:</span>
+<span class="font-mono text-primary-container font-bold">8.50% p.a.*</span>
+</div>
+<div class="flex items-center justify-between border-b border-outline-variant/20 pb-1.5">
+<span class="text-on-surface-variant">Tenure Horizon:</span>
+<span class="font-mono text-primary font-bold">Up to 30 Years</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant">Paperwork:</span>
+<span class="font-mono text-on-surface font-bold">100% Paperless</span>
+</div>
+</div>
+</div>
+<button class="w-full py-2.5 rounded-lg border border-primary-container/40 bg-surface-container-low text-primary-container hover:bg-primary-container hover:text-surface-container-lowest font-headline-sm text-xs font-bold transition-all flex items-center justify-center gap-2" onclick="prefillEMI(4500000, 84, 8.5)">
+<span>Simulate Loan</span>
+<span class="material-symbols-outlined text-sm" data-icon="trending_up">trending_up</span>
+</button>
+</div>
+<!-- Product Card 3: Business Growth -->
+<div class="product-card group relative p-7 rounded-2xl glass-tier-1 hover:glass-tier-2 border border-outline-variant/30 hover:border-primary-container/60 transition-all duration-300 flex flex-col justify-between">
+<div class="absolute -top-3 right-6 px-3 py-0.5 rounded-full bg-secondary-container/20 border border-secondary-container/50 text-secondary text-[11px] font-mono tracking-wider font-semibold">
+              UNCAPPED
+            </div>
+<div>
+<div class="w-12 h-12 rounded-xl bg-surface-container-high border border-outline-variant/40 flex items-center justify-center text-primary-container mb-6 group-hover:scale-110 group-hover:border-primary-container transition-all">
+<span class="material-symbols-outlined text-2xl" data-icon="domain">domain</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-2">Enterprise Growth Line</h3>
+<p class="font-body-md text-body-sm text-on-surface-variant mb-6">
+                Predictive balance analysis unlocks flexible working capital lines aligned with cyclical vendor invoicing and cashflow.
+              </p>
+<div class="space-y-2 mb-6 font-label-md text-xs text-on-surface">
+<div class="flex items-center justify-between border-b border-outline-variant/20 pb-1.5">
+<span class="text-on-surface-variant">Credit Facility:</span>
+<span class="font-mono text-primary font-bold">Up to ₹75 Lakhs</span>
+</div>
+<div class="flex items-center justify-between border-b border-outline-variant/20 pb-1.5">
+<span class="text-on-surface-variant">Underwriting:</span>
+<span class="font-mono text-primary-container font-bold">GST &amp; Bank API</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant">Interest Type:</span>
+<span class="font-mono text-on-surface font-bold">Pay-Per-Drawdown</span>
+</div>
+</div>
+</div>
+<button class="w-full py-2.5 rounded-lg border border-primary-container/40 bg-surface-container-low text-primary-container hover:bg-primary-container hover:text-surface-container-lowest font-headline-sm text-xs font-bold transition-all flex items-center justify-center gap-2" onclick="prefillEMI(3500000, 48, 13.5)">
+<span>Simulate Loan</span>
+<span class="material-symbols-outlined text-sm" data-icon="trending_up">trending_up</span>
+</button>
+</div>
+<!-- Product Card 4: Insta EMI Card -->
+<div class="product-card group relative p-7 rounded-2xl glass-tier-1 hover:glass-tier-2 border border-outline-variant/30 hover:border-primary-container/60 transition-all duration-300 flex flex-col justify-between">
+<div>
+<div class="w-12 h-12 rounded-xl bg-surface-container-high border border-outline-variant/40 flex items-center justify-center text-primary-container mb-6 group-hover:scale-110 group-hover:border-primary-container transition-all">
+<span class="material-symbols-outlined text-2xl" data-icon="credit_card">credit_card</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-2">Insta EMI Card 4.0</h3>
+<p class="font-body-md text-body-sm text-on-surface-variant mb-6">
+                Pre-approved ₹2,00,000 credit limit with No Cost EMI across 1.5 million+ partner retail and e-commerce checkpoints.
+              </p>
+<div class="space-y-2 mb-6 font-label-md text-xs text-on-surface">
+<div class="flex items-center justify-between border-b border-outline-variant/20 pb-1.5">
+<span class="text-on-surface-variant">Pre-approved:</span>
+<span class="font-mono text-primary font-bold">₹2,00,000</span>
+</div>
+<div class="flex items-center justify-between border-b border-outline-variant/20 pb-1.5">
+<span class="text-on-surface-variant">Down Payment:</span>
+<span class="font-mono text-primary-container font-bold">Zero ₹0</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant">Partner Outlets:</span>
+<span class="font-mono text-on-surface font-bold">150,000+ Stores</span>
+</div>
+</div>
+</div>
+<button class="w-full py-2.5 rounded-lg border border-primary-container/40 bg-surface-container-low text-primary-container hover:bg-primary-container hover:text-surface-container-lowest font-headline-sm text-xs font-bold transition-all flex items-center justify-center gap-2" onclick="prefillEMI(150000, 12, 10)">
+<span>Activate Card</span>
+<span class="material-symbols-outlined text-sm" data-icon="contactless">contactless</span>
+</button>
+</div>
+<!-- Product Card 5: Digital Gold & Autonomous Wealth -->
+<div class="product-card group relative p-7 rounded-2xl glass-tier-1 hover:glass-tier-2 border border-outline-variant/30 hover:border-primary-container/60 transition-all duration-300 flex flex-col justify-between">
+<div>
+<div class="w-12 h-12 rounded-xl bg-surface-container-high border border-outline-variant/40 flex items-center justify-center text-primary-container mb-6 group-hover:scale-110 group-hover:border-primary-container transition-all">
+<span class="material-symbols-outlined text-2xl" data-icon="savings">savings</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-2">Digital Gold &amp; AI Yield</h3>
+<p class="font-body-md text-body-sm text-on-surface-variant mb-6">
+                24K 99.9% pure vault-backed gold with automated micro-hedging and systemic high-yield capital deployment.
+              </p>
+<div class="space-y-2 mb-6 font-label-md text-xs text-on-surface">
+<div class="flex items-center justify-between border-b border-outline-variant/20 pb-1.5">
+<span class="text-on-surface-variant">Purity Rating:</span>
+<span class="font-mono text-primary font-bold">24K (99.9%)</span>
+</div>
+<div class="flex items-center justify-between border-b border-outline-variant/20 pb-1.5">
+<span class="text-on-surface-variant">Starting Ingot:</span>
+<span class="font-mono text-primary-container font-bold">₹100</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant">Custody Audit:</span>
+<span class="font-mono text-on-surface font-bold">IDBI Trustee Backed</span>
+</div>
+</div>
+</div>
+<button class="w-full py-2.5 rounded-lg border border-primary-container/40 bg-surface-container-low text-primary-container hover:bg-primary-container hover:text-surface-container-lowest font-headline-sm text-xs font-bold transition-all flex items-center justify-center gap-2" onclick="prefillEMI(500000, 24, 12)">
+<span>View Vault</span>
+<span class="material-symbols-outlined text-sm" data-icon="lock">lock</span>
+</button>
+</div>
+<!-- Product Card 6: Insurance & Asset Shield -->
+<div class="product-card group relative p-7 rounded-2xl glass-tier-1 hover:glass-tier-2 border border-outline-variant/30 hover:border-primary-container/60 transition-all duration-300 flex flex-col justify-between">
+<div>
+<div class="w-12 h-12 rounded-xl bg-surface-container-high border border-outline-variant/40 flex items-center justify-center text-primary-container mb-6 group-hover:scale-110 group-hover:border-primary-container transition-all">
+<span class="material-symbols-outlined text-2xl" data-icon="security">security</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-2">Quantum Asset Shield</h3>
+<p class="font-body-md text-body-sm text-on-surface-variant mb-6">
+                Parametric insurance models with instantaneous claim resolution for health, life, and key digital operational vulnerabilities.
+              </p>
+<div class="space-y-2 mb-6 font-label-md text-xs text-on-surface">
+<div class="flex items-center justify-between border-b border-outline-variant/20 pb-1.5">
+<span class="text-on-surface-variant">Coverage Max:</span>
+<span class="font-mono text-primary font-bold">₹1 Crore</span>
+</div>
+<div class="flex items-center justify-between border-b border-outline-variant/20 pb-1.5">
+<span class="text-on-surface-variant">Claim Engine:</span>
+<span class="font-mono text-primary-container font-bold">Zero-Touch AI</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant">Cashless Grid:</span>
+<span class="font-mono text-on-surface font-bold">12,000+ Hospitals</span>
+</div>
+</div>
+</div>
+<button class="w-full py-2.5 rounded-lg border border-primary-container/40 bg-surface-container-low text-primary-container hover:bg-primary-container hover:text-surface-container-lowest font-headline-sm text-xs font-bold transition-all flex items-center justify-center gap-2" onclick="prefillEMI(1000000, 12, 10)">
+<span>Shield Assets</span>
+<span class="material-symbols-outlined text-sm" data-icon="shield">shield</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. INTERACTIVE REAL-TIME EMI CALCULATOR -->
+<section class="px-6 lg:px-12 py-20 relative bg-surface-container-lowest/50" id="emi-simulator">
+<div class="max-w-7xl mx-auto">
+<!-- Header -->
+<div class="text-center max-w-2xl mx-auto mb-16">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-container/10 border border-primary-container/30 text-primary-container font-mono text-label-sm uppercase tracking-widest mb-3">
+<span class="material-symbols-outlined text-sm" data-icon="calculate">calculate</span>
+<span>Predictive Telemetry Tool</span>
+</div>
+<h2 class="font-display-sm text-display-sm text-primary mb-3">Simulate Dynamic EMI</h2>
+<p class="font-body-md text-on-surface-variant">
+            Adjust parametric sliders to recalculate real-time cash flow allocations and repayment schedules.
+          </p>
+</div>
+<!-- Calculator Dashboard -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center glass-tier-2 p-8 lg:p-12 rounded-3xl border border-primary-container/30 shadow-[0_0_50px_rgba(0,102,255,0.15)]">
+<!-- Controls (Left 7 Cols) -->
+<div class="lg:col-span-7 space-y-8">
+<!-- Loan Amount Slider -->
+<div class="space-y-3">
+<div class="flex items-center justify-between">
+<label class="font-label-lg text-label-lg text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-base" data-icon="account_balance">account_balance</span>
+                  Loan Amount
+                </label>
+<div class="px-4 py-1.5 rounded-lg bg-surface-container-high border border-outline-variant/40 font-mono text-primary font-bold text-headline-sm" id="amountDisplay">
+                  ₹ 15,00,000
+                </div>
+</div>
+<input class="w-full h-2 bg-surface-container-high rounded-lg appearance-none cursor-pointer accent-primary-container" id="loanAmount" max="5000000" min="100000" step="50000" type="range" value="1500000"/>
+<div class="flex justify-between font-label-sm text-[11px] text-on-surface-variant font-mono">
+<span>₹ 1 Lakh</span>
+<span>₹ 25 Lakhs</span>
+<span>₹ 50 Lakhs</span>
+</div>
+</div>
+<!-- Tenure Slider -->
+<div class="space-y-3">
+<div class="flex items-center justify-between">
+<label class="font-label-lg text-label-lg text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-base" data-icon="calendar_month">calendar_month</span>
+                  Tenure Horizon
+                </label>
+<div class="px-4 py-1.5 rounded-lg bg-surface-container-high border border-outline-variant/40 font-mono text-primary font-bold text-headline-sm" id="tenureDisplay">
+                  36 Months
+                </div>
+</div>
+<input class="w-full h-2 bg-surface-container-high rounded-lg appearance-none cursor-pointer accent-primary-container" id="loanTenure" max="84" min="12" step="6" type="range" value="36"/>
+<div class="flex justify-between font-label-sm text-[11px] text-on-surface-variant font-mono">
+<span>12 Months (1 Yr)</span>
+<span>48 Months (4 Yrs)</span>
+<span>84 Months (7 Yrs)</span>
+</div>
+</div>
+<!-- Interest Rate Slider -->
+<div class="space-y-3">
+<div class="flex items-center justify-between">
+<label class="font-label-lg text-label-lg text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-base" data-icon="percent">percent</span>
+                  Annual Interest Rate
+                </label>
+<div class="px-4 py-1.5 rounded-lg bg-surface-container-high border border-outline-variant/40 font-mono text-primary-container font-bold text-headline-sm" id="rateDisplay">
+                  11.5% p.a.
+                </div>
+</div>
+<input class="w-full h-2 bg-surface-container-high rounded-lg appearance-none cursor-pointer accent-primary-container" id="loanRate" max="18.5" min="9.5" step="0.25" type="range" value="11.5"/>
+<div class="flex justify-between font-label-sm text-[11px] text-on-surface-variant font-mono">
+<span>9.5% (Prime)</span>
+<span>14.0%</span>
+<span>18.5%</span>
+</div>
+</div>
+<!-- Fast Quick Picks -->
+<div class="pt-2 flex flex-wrap items-center gap-2 font-label-sm">
+<span class="text-on-surface-variant text-xs">Quick Profiles:</span>
+<button class="px-2.5 py-1 rounded bg-surface-container-high hover:bg-surface-container-highest text-on-surface text-xs border border-outline-variant/30" onclick="setProfile(500000, 24, 12.0)">Emergency Cash</button>
+<button class="px-2.5 py-1 rounded bg-surface-container-high hover:bg-surface-container-highest text-on-surface text-xs border border-outline-variant/30" onclick="setProfile(2000000, 48, 10.5)">Auto Capital</button>
+<button class="px-2.5 py-1 rounded bg-surface-container-high hover:bg-surface-container-highest text-on-surface text-xs border border-outline-variant/30" onclick="setProfile(4000000, 72, 9.5)">Executive Expansion</button>
+</div>
+</div>
+<!-- Dynamic Output & Donut Breakdown (Right 5 Cols) -->
+<div class="lg:col-span-5 flex flex-col items-center justify-center p-6 rounded-2xl bg-surface-container-low/80 border border-outline-variant/30 relative">
+<div class="text-center mb-6">
+<span class="font-label-sm text-[11px] text-primary-container uppercase font-mono tracking-widest block mb-1">CALCULATED MONTHLY EMI</span>
+<div class="font-display-sm text-4xl text-primary font-bold tracking-tight font-mono" id="monthlyEMIResult">
+                ₹ 49,461
+              </div>
+</div>
+<!-- Interactive SVG Donut Chart -->
+<div class="relative w-48 h-48 flex items-center justify-center my-2">
+<svg class="w-full h-full -rotate-90 transform" viewbox="0 0 100 100">
+<circle cx="50" cy="50" fill="transparent" r="38" stroke="#181e36" stroke-width="12"></circle>
+<circle class="transition-all duration-500" cx="50" cy="50" fill="transparent" id="donutPrincipal" r="38" stroke="#00f0ff" stroke-dasharray="238.76" stroke-dashoffset="60" stroke-linecap="round" stroke-width="12"></circle>
+<circle class="transition-all duration-500" cx="50" cy="50" fill="transparent" id="donutInterest" r="38" stroke="#ff2a4b" stroke-dasharray="238.76" stroke-dashoffset="180" stroke-linecap="round" stroke-width="12"></circle>
+</svg>
+<div class="absolute flex flex-col items-center justify-center text-center">
+<span class="font-label-sm text-[10px] text-on-surface-variant font-mono">SPLIT</span>
+<span class="font-headline-sm text-sm font-bold text-primary" id="splitRatio">82% / 18%</span>
+</div>
+</div>
+<!-- Breakdown Legends -->
+<div class="w-full space-y-2 mt-4 font-label-md text-xs">
+<div class="flex items-center justify-between p-2 rounded bg-surface-container-lowest/60 border border-outline-variant/20">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-primary-container"></span>
+<span class="text-on-surface-variant">Principal Amount</span>
+</div>
+<span class="font-mono text-primary font-bold" id="totalPrincipal">₹ 15,00,000</span>
+</div>
+<div class="flex items-center justify-between p-2 rounded bg-surface-container-lowest/60 border border-outline-variant/20">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-on-tertiary-container"></span>
+<span class="text-on-surface-variant">Total Interest</span>
+</div>
+<span class="font-mono text-on-tertiary-container font-bold" id="totalInterest">₹ 2,80,596</span>
+</div>
+<div class="flex items-center justify-between p-2 rounded bg-surface-container-lowest/60 border border-outline-variant/20">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
+<span class="text-on-surface-variant">Total Payable</span>
+</div>
+<span class="font-mono text-primary font-bold" id="totalPayable">₹ 17,80,596</span>
+</div>
+</div>
+<!-- Execution Action -->
+<button class="w-full mt-6 py-3.5 rounded-xl bg-gradient-to-r from-secondary-container via-primary-container to-primary text-surface-container-lowest font-headline-sm font-bold shadow-[0_0_20px_rgba(0,240,255,0.4)] hover:shadow-[0_0_30px_rgba(0,240,255,0.6)] hover:scale-[1.01] transition-all flex items-center justify-center gap-2">
+<span>Apply Instantly in 3 Clicks</span>
+<span class="material-symbols-outlined text-base" data-icon="electric_bolt">electric_bolt</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- 4. AI FINANCIAL ASSISTANT (Holographic Conversational Experience) -->
+<section class="px-6 lg:px-12 py-20 relative" id="ai-assistant">
+<!-- Ambient Glow Behind Orb -->
+<div class="absolute top-1/2 left-1/4 -translate-y-1/2 w-80 h-80 bg-primary-container/15 rounded-full blur-[100px] pointer-events-none"></div>
+<div class="max-w-7xl mx-auto">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<!-- Holographic Orb & Autonomous Diagnostic (Left 5 Cols) -->
+<div class="lg:col-span-5 flex flex-col items-center text-center">
+<div class="relative w-64 h-64 flex items-center justify-center mb-8">
+<!-- Concentric Rings -->
+<div class="absolute inset-0 rounded-full border border-primary-container/30 border-dashed animate-spin" style="animation-duration: 30s;"></div>
+<div class="absolute -inset-4 rounded-full border border-secondary/20 animate-spin" style="animation-duration: 45s; animation-direction: reverse;"></div>
+<!-- Radiant Orb Core -->
+<div class="w-40 h-40 rounded-full bg-gradient-to-tr from-secondary-container via-primary-container to-on-tertiary-container animate-orb flex items-center justify-center shadow-[0_0_60px_rgba(0,240,255,0.6)]">
+<span class="material-symbols-outlined text-surface-container-lowest text-6xl" data-icon="neurology">neurology</span>
+</div>
+</div>
+<!-- Status Indicator -->
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-high border border-primary-container/40 mb-3 shadow-[0_0_15px_rgba(0,240,255,0.2)]">
+<span class="w-2 h-2 rounded-full bg-primary-container animate-ping"></span>
+<span class="font-label-sm text-xs font-mono text-primary tracking-widest">NEURAL ENGINE ONLINE</span>
+</div>
+<h3 class="font-headline-sm text-display-sm text-primary mb-2">Cognitive Financial Underwriter</h3>
+<p class="font-body-md text-on-surface-variant max-w-sm">
+              Query our autonomous risk matrix for custom loan structures, pre-qualification criteria, or rate optimization advice.
+            </p>
+</div>
+<!-- Interactive Holographic Chat Terminal (Right 7 Cols) -->
+<div class="lg:col-span-7 glass-tier-2 rounded-3xl p-6 lg:p-8 border border-primary-container/30 flex flex-col h-[520px]">
+<!-- Terminal Header -->
+<div class="flex items-center justify-between pb-4 border-b border-outline-variant/30 mb-4">
+<div class="flex items-center gap-3">
+<div class="w-3 h-3 rounded-full bg-primary-container"></div>
+<span class="font-label-sm text-xs font-mono text-primary tracking-wider">FIN-AI TELEMETRY CHAT // SESSION ACTIVE</span>
+</div>
+<span class="font-label-sm text-[10px] text-on-surface-variant font-mono">LATENCY: 0.8ms</span>
+</div>
+<!-- Chat Message Thread -->
+<div class="flex-1 overflow-y-auto space-y-4 pr-2 font-body-md text-sm" id="chatMessages">
+<!-- AI Message -->
+<div class="flex items-start gap-3">
+<div class="w-8 h-8 rounded-lg bg-surface-container-high border border-primary-container/50 flex items-center justify-center text-primary-container shrink-0">
+<span class="material-symbols-outlined text-base" data-icon="smart_toy">smart_toy</span>
+</div>
+<div class="p-4 rounded-2xl rounded-tl-none bg-surface-container-high/90 border border-outline-variant/40 text-on-surface max-w-md">
+                  Greetings. I am calibrated to analyze your creditworthiness across 1,400 non-traditional behavioral telemetry nodes. How can I optimize your capital structure today?
+                </div>
+</div>
+</div>
+<!-- Suggested Prompt Chips -->
+<div class="py-3 flex flex-wrap gap-2">
+<button class="text-xs px-3 py-1.5 rounded-full bg-surface-container-high hover:bg-surface-container-highest text-primary-container border border-primary-container/30 hover:border-primary-container transition-all" onclick="sendPrompt('What is my personal loan eligibility?')">
+                "What is my personal loan eligibility?"
+              </button>
+<button class="text-xs px-3 py-1.5 rounded-full bg-surface-container-high hover:bg-surface-container-highest text-on-surface border border-outline-variant/40 hover:border-primary-container transition-all" onclick="sendPrompt('How to reduce my home loan EMI?')">
+                "How to reduce home loan EMI?"
+              </button>
+<button class="text-xs px-3 py-1.5 rounded-full bg-surface-container-high hover:bg-surface-container-highest text-on-surface border border-outline-variant/40 hover:border-primary-container transition-all" onclick="sendPrompt('Check Bajaj Insta EMI card limit')">
+                "Check Insta EMI card limit"
+              </button>
+</div>
+<!-- Input Bar -->
+<form class="flex items-center gap-2 pt-2 border-t border-outline-variant/30" id="chatForm">
+<input class="flex-1 bg-surface-container-lowest/80 border border-outline-variant/50 rounded-xl px-4 py-3 text-sm text-primary placeholder-outline focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-all" id="userInput" placeholder="Ask anything regarding loans, interest shifts, or pre-approvals..." type="text"/>
+<button class="px-5 py-3 rounded-xl bg-gradient-to-r from-secondary-container to-primary-container text-surface-container-lowest font-headline-sm font-bold hover:shadow-[0_0_20px_rgba(0,240,255,0.5)] transition-all flex items-center justify-center" type="submit">
+<span class="material-symbols-outlined" data-icon="send">send</span>
+</button>
+</form>
+</div>
+</div>
+</div>
+</section>
+<!-- 5. SMART FINANCIAL JOURNEY TIMELINE -->
+<section class="px-6 lg:px-12 py-20 relative bg-surface-container-lowest/40" id="journey">
+<div class="max-w-7xl mx-auto">
+<div class="text-center max-w-2xl mx-auto mb-16">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary-container/15 border border-secondary-container/30 text-secondary font-mono text-label-sm uppercase tracking-widest mb-3">
+<span class="material-symbols-outlined text-sm" data-icon="route">route</span>
+<span>Zero-Friction Capital Rail</span>
+</div>
+<h2 class="font-display-sm text-display-sm text-primary mb-3">Smart Financial Journey</h2>
+<p class="font-body-md text-on-surface-variant">
+            From initial telemetry intake to instant wallet disbursal in 4 autonomous stages.
+          </p>
+</div>
+<!-- 4-Step Road -->
+<div class="relative grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+<!-- Connecting Glowing Line (Desktop Only) -->
+<div class="hidden lg:block absolute top-1/2 left-12 right-12 h-0.5 bg-gradient-to-r from-secondary-container via-primary-container to-on-tertiary-container -translate-y-6 z-0"></div>
+<!-- Step 1 -->
+<div class="relative z-10 glass-tier-1 p-6 rounded-2xl border border-outline-variant/40 hover:border-primary-container transition-all duration-300 group">
+<div class="w-12 h-12 rounded-xl bg-surface-container-high border border-primary-container/40 flex items-center justify-center text-primary-container font-mono font-bold mb-6 group-hover:scale-110 transition-transform shadow-[0_0_15px_rgba(0,240,255,0.2)]">
+              01
+            </div>
+<span class="font-label-sm text-[10px] text-primary-container font-mono tracking-widest block mb-1">DIGITAL IDENTITY</span>
+<h4 class="font-headline-sm text-lg text-primary font-bold mb-2">Facial Biometrics &amp; KYC</h4>
+<p class="font-body-sm text-on-surface-variant">
+              Instant DigiLocker credential handshake and 3D facial liveness verification via decentralized protocol.
+            </p>
+</div>
+<!-- Step 2 -->
+<div class="relative z-10 glass-tier-1 p-6 rounded-2xl border border-outline-variant/40 hover:border-primary-container transition-all duration-300 group">
+<div class="w-12 h-12 rounded-xl bg-surface-container-high border border-primary-container/40 flex items-center justify-center text-primary-container font-mono font-bold mb-6 group-hover:scale-110 transition-transform shadow-[0_0_15px_rgba(0,240,255,0.2)]">
+              02
+            </div>
+<span class="font-label-sm text-[10px] text-primary-container font-mono tracking-widest block mb-1">DATA SYNTHESIS</span>
+<h4 class="font-headline-sm text-lg text-primary font-bold mb-2">AI Credit Scoring</h4>
+<p class="font-body-sm text-on-surface-variant">
+              Cross-examination of cashflow telemetry, utility repayment velocity, and spending stability.
+            </p>
+</div>
+<!-- Step 3 -->
+<div class="relative z-10 glass-tier-1 p-6 rounded-2xl border border-outline-variant/40 hover:border-primary-container transition-all duration-300 group">
+<div class="w-12 h-12 rounded-xl bg-surface-container-high border border-primary-container/40 flex items-center justify-center text-primary-container font-mono font-bold mb-6 group-hover:scale-110 transition-transform shadow-[0_0_15px_rgba(0,240,255,0.2)]">
+              03
+            </div>
+<span class="font-label-sm text-[10px] text-primary-container font-mono tracking-widest block mb-1">AUTONOMOUS UNDERWRITE</span>
+<h4 class="font-headline-sm text-lg text-primary font-bold mb-2">0.02s Decision Engine</h4>
+<p class="font-body-sm text-on-surface-variant">
+              Zero human intervention. Instant risk-weighted terms and personalized interest sanction issued.
+            </p>
+</div>
+<!-- Step 4 -->
+<div class="relative z-10 glass-tier-1 p-6 rounded-2xl border border-outline-variant/40 hover:border-primary-container transition-all duration-300 group">
+<div class="w-12 h-12 rounded-xl bg-surface-container-high border border-on-tertiary-container/50 flex items-center justify-center text-on-tertiary-container font-mono font-bold mb-6 group-hover:scale-110 transition-transform shadow-[0_0_15px_rgba(255,42,75,0.3)]">
+              04
+            </div>
+<span class="font-label-sm text-[10px] text-on-tertiary-container font-mono tracking-widest block mb-1">CAPITAL DISPERSAL</span>
+<h4 class="font-headline-sm text-lg text-primary font-bold mb-2">Instant Disbursal</h4>
+<p class="font-body-sm text-on-surface-variant">
+              Immediate liquidity dispatched directly to your designated bank account via high-frequency UPI/IMPS rails.
+            </p>
+</div>
+</div>
+</div>
+</section>
+<!-- 6. FINANCIAL STATISTICS & VELOCITY METRICS -->
+<section class="px-6 lg:px-12 py-20 relative" id="velocity-metrics">
+<div class="max-w-7xl mx-auto">
+<div class="glass-tier-2 p-8 lg:p-12 rounded-3xl border border-primary-container/30 relative overflow-hidden">
+<div class="absolute -right-20 -bottom-20 w-80 h-80 bg-secondary-container/10 rounded-full blur-3xl pointer-events-none"></div>
+<div class="text-center max-w-xl mx-auto mb-12">
+<span class="font-label-sm text-primary-container font-mono tracking-widest uppercase block mb-1">SYSTEM VELOCITY TELEMETRY</span>
+<h3 class="font-headline-sm text-headline-lg text-primary font-bold">Unrivaled Scale. Engineered Certainty.</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+<div class="flex flex-col items-center text-center p-6 rounded-2xl bg-surface-container-lowest/60 border border-outline-variant/30">
+<span class="material-symbols-outlined text-primary-container text-3xl mb-2" data-icon="account_balance">account_balance</span>
+<div class="font-display-sm text-3xl lg:text-4xl text-primary font-bold font-mono tracking-tight my-1">
+                ₹<span class="counter" data-target="185">0</span>K Cr+
+              </div>
+<span class="font-label-sm text-on-surface-variant font-mono">Assets Under Management</span>
+</div>
+<div class="flex flex-col items-center text-center p-6 rounded-2xl bg-surface-container-lowest/60 border border-outline-variant/30">
+<span class="material-symbols-outlined text-primary-container text-3xl mb-2" data-icon="group">group</span>
+<div class="font-display-sm text-3xl lg:text-4xl text-primary font-bold font-mono tracking-tight my-1">
+<span class="counter" data-target="68">0</span>.5M+
+              </div>
+<span class="font-label-sm text-on-surface-variant font-mono">Empowered Customers</span>
+</div>
+<div class="flex flex-col items-center text-center p-6 rounded-2xl bg-surface-container-lowest/60 border border-outline-variant/30">
+<span class="material-symbols-outlined text-primary-container text-3xl mb-2" data-icon="verified">verified</span>
+<div class="font-display-sm text-3xl lg:text-4xl text-primary-container font-bold font-mono tracking-tight my-1">
+<span class="counter" data-target="99">0</span>.85%
+              </div>
+<span class="font-label-sm text-on-surface-variant font-mono">Algorithmic Precision</span>
+</div>
+<div class="flex flex-col items-center text-center p-6 rounded-2xl bg-surface-container-lowest/60 border border-outline-variant/30">
+<span class="material-symbols-outlined text-on-tertiary-container text-3xl mb-2" data-icon="speed">speed</span>
+<div class="font-display-sm text-3xl lg:text-4xl text-on-tertiary-container font-bold font-mono tracking-tight my-1">
+                &lt; <span class="counter" data-target="90">0</span>s
+              </div>
+<span class="font-label-sm text-on-surface-variant font-mono">Approval to Disbursal</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer (Enterprise Deep Console from Blueprint) -->
+<footer class="w-full px-6 lg:px-12 py-12 max-w-7xl mx-auto flex flex-col gap-8 border-t border-outline-variant/20 bg-gradient-to-b from-surface-container-lowest/50 to-surface-container-lowest relative z-10">
+<div class="flex flex-col lg:flex-row items-start justify-between gap-8 pb-8 border-b border-outline-variant/20">
+<!-- Brand & Mission Statement -->
+<div class="max-w-md">
+<a class="font-headline-sm text-headline-sm font-bold text-primary flex items-center gap-2 mb-3" href="#">
+<span class="material-symbols-outlined text-primary-container" data-icon="token">token</span>
+<span>BAJAJ FIN-AI</span>
+</a>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          Pioneering high-frequency algorithmic finance, cognitive underwriting, and automated consumer balance management for next-generation digital economies.
+        </p>
+</div>
+<!-- Footer Quick Links Matrix -->
+<div class="grid grid-cols-2 sm:grid-cols-3 gap-8">
+<div>
+<h5 class="font-label-sm text-xs font-mono text-primary uppercase mb-3">Lending Protocol</h5>
+<ul class="space-y-2 font-label-sm text-on-surface-variant">
+<li><a class="hover:text-primary-container transition-colors duration-150" href="#products">Autonomous Underwriting</a></li>
+<li><a class="hover:text-primary-container transition-colors duration-150" href="#products">Neural Risk Protocol</a></li>
+<li><a class="hover:text-primary-container transition-colors duration-150" href="#emi-simulator">EMI Simulator</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-label-sm text-xs font-mono text-primary uppercase mb-3">Infrastructure</h5>
+<ul class="space-y-2 font-label-sm text-on-surface-variant">
+<li><a class="hover:text-primary-container transition-colors duration-150" href="#">API Terminal</a></li>
+<li><a class="hover:text-primary-container transition-colors duration-150" href="#">Regulatory Matrix</a></li>
+<li><a class="hover:text-primary-container transition-colors duration-150" href="#">System Diagnostics</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-label-sm text-xs font-mono text-primary uppercase mb-3">Security &amp; Trust</h5>
+<ul class="space-y-2 font-label-sm text-on-surface-variant">
+<li><a class="hover:text-primary-container transition-colors duration-150" href="#">Privacy Vault</a></li>
+<li><a class="hover:text-primary-container transition-colors duration-150" href="#">256-Bit Ledger</a></li>
+<li><a class="hover:text-primary-container transition-colors duration-150" href="#">RBI Compliance Core</a></li>
+</ul>
+</div>
+</div>
+</div>
+<!-- Bottom Bar -->
+<div class="flex flex-col sm:flex-row items-center justify-between gap-4 font-body-sm text-body-sm text-on-surface-variant">
+<p>© 2025 Bajaj Finance AI Core Systems. Calibrated for Enterprise Capital Telemetry. All rights reserved.</p>
+<!-- Back to Top Button -->
+<button class="p-2.5 rounded-xl bg-surface-container-high hover:bg-surface-container-highest border border-outline-variant/40 text-primary-container flex items-center gap-2 text-xs font-mono transition-all" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+<span>RETURN TO ORBIT</span>
+<span class="material-symbols-outlined text-sm" data-icon="arrow_upward">arrow_upward</span>
+</button>
+</div>
+</footer>
+<!-- Vanilla JavaScript Logic -->
+<script>
+    // 1. Scroll Progress Bar
+    window.addEventListener('scroll', () => {
+      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      document.getElementById('scrollProgress').style.width = scrolled + '%';
+    });
+
+    // 2. Mobile Menu Toggle
+    const mobileBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    if (mobileBtn && mobileMenu) {
+      mobileBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+    }
+
+    // 3. EMI Calculator Real-time Engine
+    const loanAmountInput = document.getElementById('loanAmount');
+    const loanTenureInput = document.getElementById('loanTenure');
+    const loanRateInput = document.getElementById('loanRate');
+
+    const amountDisplay = document.getElementById('amountDisplay');
+    const tenureDisplay = document.getElementById('tenureDisplay');
+    const rateDisplay = document.getElementById('rateDisplay');
+
+    const monthlyEMIResult = document.getElementById('monthlyEMIResult');
+    const totalPrincipal = document.getElementById('totalPrincipal');
+    const totalInterest = document.getElementById('totalInterest');
+    const totalPayable = document.getElementById('totalPayable');
+    const donutPrincipal = document.getElementById('donutPrincipal');
+    const donutInterest = document.getElementById('donutInterest');
+    const splitRatio = document.getElementById('splitRatio');
+
+    function calculateEMI() {
+      const P = parseFloat(loanAmountInput.value);
+      const N = parseFloat(loanTenureInput.value);
+      const R = parseFloat(loanRateInput.value) / (12 * 100);
+
+      // Monthly EMI Formula: P * r * (1 + r)^n / ((1 + r)^n - 1)
+      const emi = (P * R * Math.pow(1 + R, N)) / (Math.pow(1 + R, N) - 1);
+      const totalAmount = emi * N;
+      const totalInt = totalAmount - P;
+
+      // Update Texts
+      amountDisplay.textContent = '₹ ' + P.toLocaleString('en-IN');
+      tenureDisplay.textContent = N + ' Months';
+      rateDisplay.textContent = parseFloat(loanRateInput.value).toFixed(1) + '% p.a.';
+
+      monthlyEMIResult.textContent = '₹ ' + Math.round(emi).toLocaleString('en-IN');
+      totalPrincipal.textContent = '₹ ' + P.toLocaleString('en-IN');
+      totalInterest.textContent = '₹ ' + Math.round(totalInt).toLocaleString('en-IN');
+      totalPayable.textContent = '₹ ' + Math.round(totalAmount).toLocaleString('en-IN');
+
+      // Update SVG Donut Stroke Offsets
+      // Circumference = 2 * PI * 38 = ~238.76
+      const circumference = 238.76;
+      const principalRatio = P / totalAmount;
+      const interestRatio = totalInt / totalAmount;
+
+      const pOffset = circumference * (1 - principalRatio);
+      donutPrincipal.style.strokeDashoffset = pOffset;
+
+      const intOffset = circumference * (1 - interestRatio);
+      donutInterest.style.strokeDashoffset = intOffset;
+
+      splitRatio.textContent = Math.round(principalRatio * 100) + '% / ' + Math.round(interestRatio * 100) + '%';
+    }
+
+    [loanAmountInput, loanTenureInput, loanRateInput].forEach(slider => {
+      slider.addEventListener('input', calculateEMI);
+    });
+
+    window.setProfile = function(amount, tenure, rate) {
+      loanAmountInput.value = amount;
+      loanTenureInput.value = tenure;
+      loanRateInput.value = rate;
+      calculateEMI();
+    };
+
+    window.prefillEMI = function(amount, tenure, rate) {
+      setProfile(amount, tenure, rate);
+      const emiSection = document.getElementById('emi-simulator');
+      if (emiSection) {
+        emiSection.scrollIntoView({ behavior: 'smooth' });
+      }
+    };
+
+    // Run initial EMI calculation
+    calculateEMI();
+
+    // 4. Holographic AI Assistant Chat Engine
+    const chatForm = document.getElementById('chatForm');
+    const userInput = document.getElementById('userInput');
+    const chatMessages = document.getElementById('chatMessages');
+
+    const cannedResponses = {
+      "What is my personal loan eligibility?": "Based on algorithmic telemetry evaluation, you qualify for an instant pre-approved unsecured capital line up to ₹18,50,000 at 10.49% p.a. with zero physical paperwork.",
+      "How to reduce my home loan EMI?": "You can optimize your home loan tenure from 20 to 25 years or initiate our autonomous Balance Transfer facility to slash your APR from current market rates to a calibrated 8.50% p.a.",
+      "Check Bajaj Insta EMI card limit": "Your Insta EMI Card shows an active digital spending limit of ₹2,00,000 ready for immediate zero-downpayment activation across 150,000+ verified merchants."
+    };
+
+    function addMessage(sender, text) {
+      const msgDiv = document.createElement('div');
+      msgDiv.className = 'flex items-start gap-3';
+
+      if (sender === 'user') {
+        msgDiv.innerHTML = `
+          <div class="p-4 rounded-2xl rounded-tr-none bg-surface-container-high/60 border border-primary-container/30 text-on-surface ml-auto max-w-md">
+            ${text}
+          </div>
+          <div class="w-8 h-8 rounded-lg bg-surface-container-high border border-outline flex items-center justify-center text-primary shrink-0">
+            <span class="material-symbols-outlined text-base" data-icon="person">person</span>
+          </div>
+        `;
+      } else {
+        msgDiv.innerHTML = `
+          <div class="w-8 h-8 rounded-lg bg-surface-container-high border border-primary-container/50 flex items-center justify-center text-primary-container shrink-0">
+            <span class="material-symbols-outlined text-base" data-icon="smart_toy">smart_toy</span>
+          </div>
+          <div class="p-4 rounded-2xl rounded-tl-none bg-surface-container-high/90 border border-outline-variant/40 text-on-surface max-w-md">
+            ${text}
+          </div>
+        `;
+      }
+      chatMessages.appendChild(msgDiv);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    window.sendPrompt = function(promptText) {
+      addMessage('user', promptText);
+      setTimeout(() => {
+        const reply = cannedResponses[promptText] || "Neural evaluation complete: We have matched your query against our tier-1 liquidity reserve. You are pre-cleared for prime interest rate reductions.";
+        addMessage('ai', reply);
+      }, 500);
+    };
+
+    if (chatForm) {
+      chatForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const text = userInput.value.trim();
+        if (!text) return;
+        addMessage('user', text);
+        userInput.value = '';
+        setTimeout(() => {
+          addMessage('ai', "Diagnostic processing: Telemetry indicates an optimal portfolio path with instant eligibility. Contacting our credit routing nodes to prepare sanction parameters.");
+        }, 600);
+      });
+    }
+
+    // 5. 3D Tilt Card Interaction
+    const cards = document.querySelectorAll('.product-card');
+    cards.forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const rotateX = ((y - centerY) / centerY) * -6;
+        const rotateY = ((x - centerX) / centerX) * 6;
+        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+      });
+    });
+
+    // 6. Statistics Counter Animation
+    const counters = document.querySelectorAll('.counter');
+    let hasAnimated = false;
+
+    function runCounters() {
+      counters.forEach(counter => {
+        const target = +counter.getAttribute('data-target');
+        let count = 0;
+        const speed = target / 40;
+        const updateCount = () => {
+          count += speed;
+          if (count < target) {
+            counter.innerText = Math.ceil(count);
+            setTimeout(updateCount, 30);
+          } else {
+            counter.innerText = target;
+          }
+        };
+        updateCount();
+      });
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && !hasAnimated) {
+          runCounters();
+          hasAnimated = true;
+        }
+      });
+    }, { threshold: 0.4 });
+
+    const statsSection = document.getElementById('velocity-metrics');
+    if (statsSection) {
+      observer.observe(statsSection);
+    }
+  </script>
+</body></html>

@@ -1,0 +1,17 @@
+@model IEnumerable<Banking.Models.DebitCard>
+
+@{
+	ViewData["Title"] = "Debit Cards";
+}
+
+<h2>Debit Card List</h2>
+@if (TempData["SuccessMessage"] != null) { <div class="alert alert-success">@TempData["SuccessMessage"]</div> }
+@if (TempData["ErrorMessage"] != null) { <div class="alert alert-danger">@TempData["ErrorMessage"]</div> }
+<p><a asp-action="Create" class="btn btn-primary">Add Debit Card</a></p>
+<table class="table table-bordered table-striped"><thead><tr><th>Card Number</th><th>Card Holder</th><th>Account Holder</th><th>Expiry Date</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+@foreach (var item in Model)
+{
+	var maskedNumber = item.CardNumber.Length > 4 ? new string('*', item.CardNumber.Length - 4) + item.CardNumber[^4..] : "****";
+	<tr><td>@maskedNumber</td><td>@item.CardHolderName</td><td>@item.Account.Customer.FirstName @item.Account.Customer.LastName</td><td>@item.ExpiryDate.ToShortDateString()</td><td>@(item.IsActive ? item.CardStatus : "Inactive")</td><td><a asp-action="Edit" asp-route-id="@item.DebitCardId" class="btn btn-warning btn-sm">Edit</a> <a asp-action="Details" asp-route-id="@item.DebitCardId" class="btn btn-info btn-sm">Details</a> <a asp-action="Delete" asp-route-id="@item.DebitCardId" class="btn btn-danger btn-sm">Deactivate</a></td></tr>
+}
+</tbody></table>

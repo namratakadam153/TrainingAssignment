@@ -1,0 +1,324 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #E65B35;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}
+
+
+/* SoleStyle Authentication Navigation */
+
+.sole-account-link {
+    color: #ffffff !important;
+    font-weight: 500;
+}
+
+    .sole-account-link:hover {
+        color: #E65B35 !important;
+    }
+
+.sole-login-btn {
+    background: #E65B35;
+    color: #ffffff !important;
+    border: 1px solid #E65B35;
+    border-radius: 7px;
+    padding: 8px 20px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+    .sole-login-btn:hover {
+        background: #c94727;
+        border-color: #c94727;
+    }
+
+.sole-register-btn {
+    background: transparent;
+    color: #E65B35 !important;
+    border: 1px solid #E65B35;
+    border-radius: 7px;
+    padding: 8px 20px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+    .sole-register-btn:hover {
+        background: #E65B35;
+        color: #ffffff !important;
+    }
+
+/* SOLESTYLE MAIN NAVBAR */
+
+.sole-navbar {
+    background: #252525;
+    padding: 14px 0;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+}
+
+.sole-brand {
+    color: #fff !important;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.brand-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    margin-right: 7px;
+    background: #E65B35;
+    color: white;
+    border-radius: 8px;
+}
+
+.sole-nav-link {
+    color: #fff !important;
+    font-weight: 500;
+    padding: 10px 16px !important;
+    transition: 0.3s;
+}
+
+    .sole-nav-link:hover {
+        color: #E65B35 !important;
+    }
+
+.sole-auth-links .navbar-nav {
+    gap: 10px;
+}
+
+.sole-navbar .navbar-toggler {
+    border-color: #E65B35;
+}
+
+.sole-navbar .navbar-toggler-icon {
+    filter: invert(1);
+}
+
+@media (max-width: 991px) {
+    .sole-auth-links {
+        padding: 12px 0;
+    }
+}
+
+:root {
+    --sole-ink: #252321;
+    --sole-muted: #77716c;
+    --sole-accent: #c85b3f;
+    --sole-accent-dark: #a94630;
+    --sole-accent-soft: #fbefeb;
+    --sole-surface: #ffffff;
+    --sole-canvas: #f7f6f4;
+    --sole-border: #e9e5e1;
+    --sole-shadow: 0 16px 45px rgba(37, 35, 33, 0.08);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    background: var(--sole-surface);
+    color: var(--sole-ink);
+    font-family: "Segoe UI", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+.sole-navbar {
+    position: relative;
+    z-index: 20;
+    padding: 12px 0;
+    background: rgba(255, 255, 255, 0.97);
+    border-bottom: 1px solid var(--sole-border);
+    box-shadow: 0 4px 20px rgba(37, 35, 33, 0.04);
+}
+
+.sole-brand {
+    color: var(--sole-ink) !important;
+    font-size: 24px;
+    letter-spacing: -0.8px;
+}
+
+.brand-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    background: var(--sole-accent);
+}
+
+.sole-nav-link {
+    color: var(--sole-ink) !important;
+    font-size: 14px;
+    font-weight: 600;
+    transition: color 180ms ease;
+}
+
+.sole-nav-link:hover,
+.sole-account-link:hover {
+    color: var(--sole-accent) !important;
+}
+
+.sole-account-link {
+    color: var(--sole-ink) !important;
+}
+
+.sole-login-btn,
+.sole-register-btn {
+    min-height: 42px;
+    padding: 9px 18px;
+    border-radius: 999px;
+    transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.sole-login-btn {
+    background: var(--sole-ink);
+    border-color: var(--sole-ink);
+}
+
+.sole-login-btn:hover {
+    background: var(--sole-accent);
+    border-color: var(--sole-accent);
+    transform: translateY(-1px);
+}
+
+.sole-register-btn {
+    color: var(--sole-ink) !important;
+    border-color: var(--sole-border);
+}
+
+.sole-register-btn:hover {
+    color: #fff !important;
+    background: var(--sole-ink);
+    border-color: var(--sole-ink);
+}
+
+.sole-navbar .navbar-toggler {
+    border-color: var(--sole-border);
+    border-radius: 10px;
+}
+
+.sole-navbar .navbar-toggler-icon {
+    filter: none;
+}
+
+main[role="main"] {
+    min-height: calc(100vh - 180px);
+}
+
+.footer {
+    padding: 20px 0;
+    background: #fcfbfa;
+    border-color: var(--sole-border) !important;
+    color: var(--sole-muted) !important;
+}
+
+.footer a,
+a:not([class]) {
+    color: var(--sole-accent);
+}
+
+.form-control,
+.form-select {
+    border-color: var(--sole-border);
+    border-radius: 10px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--sole-accent);
+    box-shadow: 0 0 0 0.2rem rgba(200, 91, 63, 0.13);
+}
+
+.btn-primary {
+    background-color: var(--sole-accent);
+    border-color: var(--sole-accent);
+}
+
+.btn-primary:hover {
+    background-color: var(--sole-accent-dark);
+    border-color: var(--sole-accent-dark);
+}
+
+@media (max-width: 991px) {
+    .sole-navbar .navbar-collapse {
+        padding-top: 12px;
+    }
+
+    .sole-navbar .navbar-nav {
+        align-items: flex-start !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+.admin-page {
+    min-height: 65vh;
+    display: grid;
+    place-items: center;
+    padding: 48px 20px;
+    background: var(--sole-canvas);
+}
+
+.admin-empty-card {
+    width: min(100%, 720px);
+    padding: clamp(28px, 5vw, 56px);
+    border: 1px solid var(--sole-border);
+    border-radius: 22px;
+    background: var(--sole-surface);
+    box-shadow: var(--sole-shadow);
+    text-align: center;
+}
+
+.admin-kicker {
+    color: var(--sole-accent);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.admin-empty-card h1 {
+    margin: 12px 0;
+    font-weight: 750;
+    letter-spacing: -0.5px;
+}
+
+.admin-empty-card p {
+    color: var(--sole-muted);
+}

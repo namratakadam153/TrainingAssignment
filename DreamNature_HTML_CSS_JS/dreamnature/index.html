@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070a09" />
+  <meta name="description" content="DreamNature — Nature Beyond Reality." />
+  <title>DreamNature — Nature Beyond Reality</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="loader" id="loader"><span class="loader-mark">✦</span><p>Entering the dream...</p></div>
+  <header class="site-header">
+    <a class="brand" href="#home"><span class="brand-symbol">✳</span> DREAM<span>NATURE</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav class="nav" id="nav">
+      <a href="#home" class="nav-link active">Home</a><a href="#animations" class="nav-link">Animations</a>
+      <a href="#gallery" class="nav-link">Gallery</a><a href="#about" class="nav-link">About</a>
+    </nav>
+    <a class="header-cta" href="#animations">Enter the dream <span>↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero section" id="home">
+      <div class="hero-noise"></div><div class="hero-orb orb-one"></div><div class="hero-orb orb-two"></div>
+      <div class="hero-copy reveal">
+        <p class="eyebrow"><span class="eyebrow-line"></span> A DIGITAL NATURE EXPERIENCE</p>
+        <h1>Nature Beyond<br><em>Reality.</em></h1>
+        <p class="hero-description">Explore the beauty of nature through surreal animations. A little escape into worlds that only dreams can grow.</p>
+        <div class="hero-actions"><a class="button button-primary" href="#animations">Explore animations <span>↘</span></a><button class="button button-ghost" id="watchBtn"><span class="play-icon">▶</span> Watch experience</button></div>
+        <div class="hero-foot"><span>SCROLL TO EXPLORE</span><span class="scroll-line"></span><span>01 / 04</span></div>
+      </div>
+      <div class="hero-art" aria-label="Surreal floating forest artwork">
+        <div class="hero-image image-layer" data-depth="0.08"></div><div class="hero-image-glow"></div>
+        <div class="hero-caption"><span>01 — THE FLOATING WORLD</span><span>Where earth meets imagination</span></div>
+        <div class="hero-stamp">DREAM<br>INTO<br>NATURE</div>
+      </div>
+      <div class="hero-bottom-note">IMAGINED WORLDS · REAL FEELINGS</div>
+    </section>
+
+    <section class="intro section" id="about">
+      <div class="section-kicker reveal">01 / THE IDEA</div>
+      <div class="intro-content reveal"><h2>Step outside the<br><em>ordinary.</em></h2><p>DreamNature is a visual journey through impossible landscapes. Let the quiet movement of light, water and wilderness slow the world down for a moment.</p></div>
+      <div class="intro-aside reveal"><span class="asterisk">✳</span><p>TAKE A BREATH.<br>LET YOUR IMAGINATION<br>WANDER.</p></div>
+    </section>
+
+    <section class="worlds section" id="animations">
+      <div class="section-heading reveal"><div><p class="eyebrow">02 / IMMERSIVE WORLDS</p><h2>Choose your <em>dream.</em></h2></div><p>Two living landscapes.<br>Infinite ways to get lost.</p></div>
+      <article class="world-card forest-card reveal" id="forest">
+        <div class="world-scene forest-scene">
+          <div class="scene-sun"></div><div class="scene-cloud cloud-a"></div><div class="scene-cloud cloud-b"></div>
+          <div class="scene-island island-back"></div><div class="scene-island island-front"></div><div class="scene-waterfall"></div>
+          <div class="scene-birds">⌁　⌁　⌁</div><canvas class="particle-canvas" aria-hidden="true"></canvas>
+          <div class="scene-label"><span>WORLD 01</span><span>FLOATING FOREST</span></div>
+        </div>
+        <div class="world-info"><div><p class="eyebrow">A LAND ABOVE THE CLOUDS</p><h3>Floating Forest</h3><p>Ancient trees drift through a sky of endless possibility.</p></div><button class="round-play scene-toggle" aria-label="Pause forest animation">Ⅱ</button></div>
+      </article>
+      <article class="world-card ocean-card reveal" id="ocean">
+        <div class="world-scene ocean-scene">
+          <div class="moon"></div><div class="ocean-mountain mountain-a"></div><div class="ocean-mountain mountain-b"></div>
+          <div class="ocean-glow"></div><div class="wave wave-one"></div><div class="wave wave-two"></div><div class="wave wave-three"></div>
+          <div class="floating-flower flower-a">✿</div><div class="floating-flower flower-b">✾</div><canvas class="particle-canvas" aria-hidden="true"></canvas>
+          <div class="scene-label"><span>WORLD 02</span><span>DREAM OCEAN</span></div>
+        </div>
+        <div class="world-info"><div><p class="eyebrow">A TIDE OF LIGHT</p><h3>Dream Ocean</h3><p>Moonlit waters hold secrets from another universe.</p></div><button class="round-play scene-toggle" aria-label="Pause ocean animation">Ⅱ</button></div>
+      </article>
+    </section>
+
+    <section class="frame-section section" id="frames">
+      <div class="section-heading reveal"><div><p class="eyebrow">03 / SCROLL IN MOTION</p><h2>A moment, in<br><em>many frames.</em></h2></div><p>Scroll to move through a sample<br>sequence frame by frame.</p></div>
+      <div class="frame-stage reveal" id="frameStage"><canvas id="frameCanvas" aria-label="Scroll controlled sample landscape animation"></canvas><div class="frame-overlay"><span>FRAME STUDY / 001</span><span id="frameCounter">01 — 24</span></div><div class="frame-hint">SCROLL TO REVEAL <span>↓</span></div></div>
+      <p class="frame-note">This demo draws its sample frames in canvas. Replace it with your own image sequence for a cinematic video-to-frames effect.</p>
+    </section>
+
+    <section class="gallery section" id="gallery">
+      <div class="section-heading reveal"><div><p class="eyebrow">04 / THE COLLECTION</p><h2>Dream <em>gallery.</em></h2></div><p>Little windows into<br>worlds beyond reality.</p></div>
+      <div class="filters" role="group" aria-label="Filter gallery">
+        <button class="filter active" data-filter="all">All visions</button><button class="filter" data-filter="forest">Forest</button><button class="filter" data-filter="ocean">Ocean</button><button class="filter" data-filter="mountains">Mountains</button><button class="filter" data-filter="fantasy">Fantasy</button><button class="filter" data-filter="surreal">Surreal</button>
+      </div>
+      <div class="gallery-grid" id="galleryGrid">
+        <article class="gallery-item tall" data-category="forest"><img src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=900&q=85" alt="Misty forest" loading="lazy"><div class="gallery-overlay"><span>FOREST / 01</span><h3>Quiet Canopy</h3></div></article>
+        <article class="gallery-item" data-category="ocean"><img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=900&q=85" alt="Ocean waves" loading="lazy"><div class="gallery-overlay"><span>OCEAN / 02</span><h3>Blue Reverie</h3></div></article>
+        <article class="gallery-item tall" data-category="fantasy"><img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=900&q=85" alt="Cosmic fantasy" loading="lazy"><div class="gallery-overlay"><span>FANTASY / 03</span><h3>Cosmic Garden</h3></div></article>
+        <article class="gallery-item" data-category="mountains"><img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=85" alt="Mountain landscape" loading="lazy"><div class="gallery-overlay"><span>MOUNTAINS / 04</span><h3>Above the Clouds</h3></div></article>
+        <article class="gallery-item" data-category="surreal"><img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=900&q=85" alt="Dreamlike lake" loading="lazy"><div class="gallery-overlay"><span>SURREAL / 05</span><h3>Stillwater</h3></div></article>
+        <article class="gallery-item" data-category="forest"><img src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=900&q=85" alt="Sunlit forest" loading="lazy"><div class="gallery-overlay"><span>FOREST / 06</span><h3>Golden Passage</h3></div></article>
+      </div>
+    </section>
+
+    <section class="closing section reveal"><p class="eyebrow">A SMALL ESCAPE FROM THE REAL</p><h2>Stay a little<br><em>dreamier.</em></h2><a href="#home" class="button button-primary">Back to the beginning ↑</a></section>
+  </main>
+  <footer><a class="brand" href="#home">✳ DREAM<span>NATURE</span></a><p>Made for the imagination. © <span id="year"></span></p><a href="#home">BACK TO TOP ↑</a></footer>
+  <script src="js/main.js"></script>
+</body>
+</html>

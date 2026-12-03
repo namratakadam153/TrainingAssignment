@@ -1,0 +1,5 @@
+@model IEnumerable<Entities.Shipper>
+@{ ViewData["Title"] = "Shippers"; }
+<div class="d-flex justify-content-between mb-3"><h1>Shippers</h1><a asp-action="Create" class="btn btn-primary">Create shipper</a></div><table class="table table-striped"><thead><tr><th>Company</th><th>Phone</th><th>Orders</th><th></th></tr></thead><tbody>
+@foreach (var item in Model) { <tr><td>@item.CompanyName</td><td>@item.Phone</td><td>@item.Orders.Count</td><td class="text-end"><a asp-action="Details" asp-route-id="@item.ShipperId">Details</a> | <a asp-action="Edit" asp-route-id="@item.ShipperId">Edit</a> | <a asp-action="Delete" asp-route-id="@item.ShipperId">Delete</a></td></tr> }
+</tbody></table>

@@ -1,0 +1,3 @@
+@model Entities.OrderDetails
+@{ ViewData["Title"] = "Delete order detail"; }
+<h1>Delete order detail</h1><div class="alert alert-warning">Are you sure you want to delete line #@Model.OrderDetailsId from order #@Model.OrderId?</div><p>Product: @Model.Product.ProductName — Quantity: @Model.Quantity</p><form asp-action="Delete" asp-route-id="@Model.OrderDetailsId" method="post"><button type="submit" class="btn btn-danger">Delete</button> <a asp-action="Index" class="btn btn-secondary">Cancel</a></form>

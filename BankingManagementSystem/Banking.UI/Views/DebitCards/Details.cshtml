@@ -1,0 +1,11 @@
+@model Banking.Models.DebitCard
+
+@{
+	ViewData["Title"] = "Debit Card Details";
+	var maskedNumber = Model.CardNumber.Length > 4 ? new string('*', Model.CardNumber.Length - 4) + Model.CardNumber[^4..] : "****";
+}
+
+<h2>Debit Card Details</h2>
+<hr />
+<dl class="row"><dt class="col-sm-3">Card Number</dt><dd class="col-sm-9">@maskedNumber</dd><dt class="col-sm-3">Card Holder</dt><dd class="col-sm-9">@Model.CardHolderName</dd><dt class="col-sm-3">Account Holder</dt><dd class="col-sm-9">@Model.Account.Customer.FirstName @Model.Account.Customer.LastName</dd><dt class="col-sm-3">Issue Date</dt><dd class="col-sm-9">@Model.IssueDate.ToShortDateString()</dd><dt class="col-sm-3">Expiry Date</dt><dd class="col-sm-9">@Model.ExpiryDate.ToShortDateString()</dd><dt class="col-sm-3">Status</dt><dd class="col-sm-9">@(Model.IsActive ? Model.CardStatus : "Inactive")</dd></dl>
+<a asp-action="Edit" asp-route-id="@Model.DebitCardId" class="btn btn-warning">Edit</a> <a asp-action="Index" class="btn btn-secondary">Back to List</a>
